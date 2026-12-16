@@ -44,3 +44,25 @@ discarded work. Tiny pilot estimates are feasibility diagnostics only.
 Related context: [agent-rules-bench pointer ablation](https://github.com/clirimajeti/agent-rules-bench/blob/main/studies/ablation-pointer.md)
 already compares early rule availability with checks present; timing and
 feedback delay are still only proposed here, not a novelty or result claim.
+
+## Auditing designated check input
+
+For a recorded intervention, add a top-level
+`intervention: {checkpoint, checkId, deliveryPhase}`. Both IDs and the expected
+phase come from a predeclared plan rather than agent response. Use
+`checkpoint {id}` at the designated stable edited snapshot. This is not
+every low-level file write. Add `resultId` to a feedback cue to associate
+it with the specific delivered check result.
+
+The summary compares the designated check's actual input to the designated
+checkpoint even if the check fails or never returns. It separately reports
+observed delivery phase, feedback binding and protocol deviations. A mismatch
+does not erase the assignment or change a hidden grader status. Compare the
+assigned arms, report deviations separately, and keep unverified observations
+in the denominator. Existing traces without an intervention are unchanged.
+
+A development regression has the same first rejection and final pass in
+both traces. One late result pertains to the intended first edited candidate,
+the other to a later edit. Previously the two summaries were identical.
+With designated checkpoints, the latter is now marked as a mismatch without
+relabeling either failed check as successful.

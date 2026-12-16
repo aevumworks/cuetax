@@ -6,7 +6,12 @@ import {pathToFileURL} from "node:url";
 const grades = new Set(["pass", "fail", "error"]);
 const sources = new Set(["upfront", "lookup", "feedback"]);
 
-export function summarizeTrace({initial, required, events}) {
+export function summarizeTrace({initial, required, events, intervention}) {
+  const label = value => typeof value === "string" && value.length > 0;
+  if (intervention !== undefined && (!intervention || !label(intervention.checkpoint)
+      || !label(intervention.checkId) || !["before_first_submission","after_first_submission"].includes(intervention.deliveryPhase))) {
+    throw Error("invalid intervention");
+  }
   if (!initial || typeof initial !== "object" || Array.isArray(initial)
       || !Array.isArray(required) || !Array.isArray(events)) throw Error("invalid trace");
   const fingerprint = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
@@ -17,7 +22,7 @@ export function summarizeTrace({initial, required, events}) {
   const final = new Map(baseline), early = new Map(), touched = new Map();
   const snapshot = () => createHash("sha256").update(JSON.stringify([...final].sort(
     ([a],[b]) => a < b ? -1 : a > b ? 1 : 0))).digest("hex");
-  const starts = new Map(), checkResults = [];
+  const starts = new Map(), checkpoints = new Map(), checkResults = [];
   let cue = null, first = null, finalStatus = null, lastMs = -1;
 
   for (const [index, event] of events.entries()) {
@@ -28,7 +33,7 @@ export function summarizeTrace({initial, required, events}) {
       case "cue":
         if (!sources.has(event.source) || cue !== null || (event.source === "upfront" && index !== 0)
             || (event.source === "feedback" && !checkResults.length)) throw Error("invalid cue");
-        cue = {index, source:event.source};
+        cue = {index, source:event.source, resultId:event.resultId};
         break;
       case "edit":
         if (!baseline.has(event.path) || !fingerprint(event.hash)) throw Error("invalid artifact edit");
@@ -40,15 +45,19 @@ export function summarizeTrace({initial, required, events}) {
         }
         final.set(event.path, event.hash);
         break;
+      case "checkpoint":
+        if (!label(event.id) || checkpoints.has(event.id)) throw Error("invalid checkpoint");
+        checkpoints.set(event.id, {index, snapshot:snapshot()});
+        break;
       case "check_start":
         if (typeof event.id !== "string" || !event.id || starts.has(event.id)) throw Error("invalid check start");
-        starts.set(event.id, {snapshot:snapshot(), returned:false});
+        starts.set(event.id, {index, snapshot:snapshot(), returned:false});
         break;
       case "check_result": {
         const started = starts.get(event.id);
         if (!started || started.returned || !grades.has(event.status)) throw Error("invalid visible check result");
         started.returned = true;
-        checkResults.push({index, status:event.status, snapshot:started.snapshot});
+        checkResults.push({id:event.id, index, status:event.status, snapshot:started.snapshot});
         break;
       }
       case "first":
@@ -70,7 +79,7 @@ export function summarizeTrace({initial, required, events}) {
     touched.has(path) && touched.get(path) > cue.index && final.get(path) !== baseline.get(path)).length;
   const check = checkResults[0];
   const beforeFirst = checkResults.filter(row => row.index < first.index && row.status === "pass");
-  return {
+  const summary = {
     firstStatus:first.status,
     finalStatus,
     cueSource:cue?.source ?? null,
@@ -86,6 +95,28 @@ export function summarizeTrace({initial, required, events}) {
     preCueDistinctRevisionsNotInFinal:notRetained,
     requiredPathsFirstChangedAfterCueAndRetained:firstRequiredAfterCue,
   };
+  if (intervention !== undefined) {
+    const designated = checkpoints.get(intervention.checkpoint);
+    const started = starts.get(intervention.checkId);
+    const result = checkResults.find(row => row.id === intervention.checkId);
+    const deviations = [];
+    if (!designated) deviations.push("CHECKPOINT_MISSING");
+    if (!started) deviations.push("DESIGNATED_CHECK_NOT_STARTED");
+    if (started && !result) deviations.push("DESIGNATED_RESULT_NOT_RETURNED");
+    const same = designated && started ? designated.snapshot === started.snapshot : null;
+    if (same === false) deviations.push("DESIGNATED_SNAPSHOT_MISMATCH");
+    if (designated && started && started.index < designated.index) deviations.push("CHECK_STARTED_BEFORE_CHECKPOINT");
+    const phase = result ? (result.index < first.index ? "before_first_submission" : "after_first_submission") : null;
+    if (phase && phase !== intervention.deliveryPhase) deviations.push("RESULT_DELIVERED_IN_WRONG_PHASE");
+    if (result?.status === "error") deviations.push("CHECK_ERRORED");
+    const feedbackLinked = cue?.source === "feedback" ?
+      (cue.resultId === intervention.checkId && Boolean(result && result.index < cue.index)) : null;
+    if (feedbackLinked === false) deviations.push("FEEDBACK_NOT_LINKED_TO_DESIGNATED_RESULT");
+    summary.intervention = {checkpointSeen:Boolean(designated), checkStarted:Boolean(started),
+      checkedDesignatedSnapshot:same, designatedStatus:result?.status ?? null,
+      deliveryPhase:phase, feedbackLinked, deviations};
+  }
+  return summary;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

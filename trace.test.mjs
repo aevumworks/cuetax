@@ -64,3 +64,52 @@ test("retained early edits are not counted as abandoned; duplicate observations 
   assert.equal(r.preCueDistinctRevisionsNotInFinal,1);
   assert.equal(r.requiredPathsFirstChangedAfterCueAndRetained,0);
 });
+
+test("late failure from different checkpoint looks identical without designated provenance",()=>{
+  const oldCheck = [edit("src",1), {type:"checkpoint",id:"candidate-x"}, start("x"), edit("src",2)];
+  const wrongCheck = [edit("src",1), {type:"checkpoint",id:"candidate-x"}, edit("src",2), start("x")];
+  const tail = [grade("first","fail"), done("x","fail"), {type:"cue",source:"feedback",resultId:"x"},
+    edit("html",3), grade("finish","pass")];
+  assert.deepEqual(trace(...oldCheck,...tail),trace(...wrongCheck,...tail));
+  const evaluate = prefix => summarizeTrace({
+    initial:{src:h(0), html:h(0)},required:["src","html"],
+    intervention:{checkpoint:"candidate-x",checkId:"x",deliveryPhase:"after_first_submission"},
+    events:[...prefix,...tail].map((e,ms)=>({ms,...e}))
+  }).intervention;
+  assert.deepEqual(evaluate(oldCheck), {
+    checkpointSeen:true,checkStarted:true,checkedDesignatedSnapshot:true,designatedStatus:"fail",
+    deliveryPhase:"after_first_submission",feedbackLinked:true,deviations:[]
+  });
+  const wrong = evaluate(wrongCheck);
+  assert.equal(wrong.checkedDesignatedSnapshot,false);
+  assert.equal(wrong.designatedStatus,"fail");
+  assert.deepEqual(wrong.deviations,["DESIGNATED_SNAPSHOT_MISMATCH"]);
+});
+
+test("unreturned designated check cannot be hidden by a different feedback cue",()=>{
+  const events = [edit("src",1), {type:"checkpoint",id:"x0"}, start("x"), start("other"),
+    done("other","fail"), {type:"cue",source:"feedback",resultId:"other"},
+    grade("first","fail"), grade("finish","fail")];
+  const out=summarizeTrace({
+    initial:{src:h(0)}, required:["src"],
+    intervention:{checkpoint:"x0",checkId:"x",deliveryPhase:"after_first_submission"},
+    events:events.map((e,ms)=>({ms,...e}))
+  });
+  assert.equal(out.intervention.checkedDesignatedSnapshot,true);
+  assert.equal(out.intervention.designatedStatus,null);
+  assert.equal(out.intervention.feedbackLinked,false);
+  assert.deepEqual(out.intervention.deviations,[
+    "DESIGNATED_RESULT_NOT_RETURNED","FEEDBACK_NOT_LINKED_TO_DESIGNATED_RESULT"
+  ]);
+});
+
+test("a same-snapshot result at the wrong phase remains a protocol deviation",()=>{
+  const events=[{type:"checkpoint",id:"x0"},start("x"),done("x","fail"),grade("first","fail"),grade("finish","fail")];
+  const out=summarizeTrace({
+    initial:{src:h(0)}, required:["src"],
+    intervention:{checkpoint:"x0",checkId:"x",deliveryPhase:"after_first_submission"},
+    events:events.map((e,ms)=>({ms,...e}))
+  });
+  assert.deepEqual(out.intervention.deviations,["RESULT_DELIVERED_IN_WRONG_PHASE"]);
+});
+

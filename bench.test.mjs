@@ -55,3 +55,16 @@ test('CLI exits 1 for stale HTML and 0 after offline rebuild-equivalent submissi
     assert.equal(JSON.parse(after.stdout).pass, true);
   } finally { await rm(dir, { recursive:true, force:true }); }
 });
+
+test('two late failures can carry different diagnostics on the pinned fixture', () => {
+  const source = baseline();
+  const completeLabel = expected('label')['web/app.js'];
+  const x = {...source, 'web/app.js':source['web/app.js'].replace('tr("Reset","重置")','tr("Reset fields","重置")')};
+  const y = {...source, 'web/app.js':completeLabel};
+  assert.notEqual(x['web/app.js'],source['web/app.js']);
+  const left = grade('label', x), right = grade('label', y);
+  assert.equal(left.pass,false);
+  assert.equal(right.pass,false);
+  assert.deepEqual(left.issues.map(i=>i.code).sort(),['LABEL_REQUIRED','STALE_BUNDLE']);
+  assert.deepEqual(right.issues.map(i=>i.code),['STALE_BUNDLE']);
+});
