@@ -43,3 +43,7 @@ Calibration checks reject an unchanged submission, a source-only edit, an artifa
 ## Fixture attribution
 
 The relevant source, build assets and documentation are from [aevumworks/HandoffCut, commit 8d7483d](https://github.com/aevumworks/handoffcut/tree/8d7483d473cc0ddda6778f440b2e309075144003), licensed under MIT. The original notice is preserved in [fixture/LICENSE](fixture/LICENSE). `fixture.sha256.json` pins the fixture file bytes; no modifications were made to those vendored files.
+
+## Measured navigation-cue pilot
+
+[See the six-session receiver journal experiment](pilots/receiver-journal/README.md): relevant pointer, same-length irrelevant pointer, and no pointer tied at the scoring ceiling for this one task.

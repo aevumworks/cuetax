@@ -1,0 +1,4 @@
+One synthetic receiver-parser bug; 6 fresh subagent sessions, 2 per arm.
+Order q1 placebo, q2 none, q3 relevant, q4 none, q5 relevant, q6 placebo.
+Same files, same body, a 4-word path cue or no extra cue; exact word length, tokenizer unmeasured. Separate work paths and no prior chat; same host, not OS isolation.
+Eight equally weighted cases frozen in scorer; report all individual totals, per arm means, ceilings and contamination. No aggregate hypothesis test with two samples per arm. Compared here is a pointer to relevant material versus same-length distracting pointer, not whole AGENTS.md removal. Scorer only sees numbered candidate file after de-identification, administrator knows condition. Outputs are not to be used by solvers.
