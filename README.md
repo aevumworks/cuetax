@@ -47,3 +47,5 @@ The relevant source, build assets and documentation are from [aevumworks/Handoff
 ## Measured navigation-cue pilot
 
 [See the six-session receiver journal experiment](pilots/receiver-journal/README.md): relevant pointer, same-length irrelevant pointer, and no pointer tied at the scoring ceiling for this one task.
+
+[Two-read navigation follow-up](pilots/navigation-labels/README.md): descriptive filenames vs opaque labels under the same read-count cap.

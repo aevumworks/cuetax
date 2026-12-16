@@ -1,0 +1,102 @@
+{
+  "descriptive": {
+    "none": [
+      {
+        "controls": true,
+        "formal_unknowns": 5,
+        "known_policy_fields": 6,
+        "rules_opened": 2,
+        "score": 10
+      },
+      {
+        "controls": true,
+        "formal_unknowns": 5,
+        "known_policy_fields": 6,
+        "rules_opened": 2,
+        "score": 10
+      }
+    ],
+    "placebo": [
+      {
+        "controls": true,
+        "formal_unknowns": 5,
+        "known_policy_fields": 6,
+        "rules_opened": 2,
+        "score": 10
+      },
+      {
+        "controls": true,
+        "formal_unknowns": 5,
+        "known_policy_fields": 6,
+        "rules_opened": 2,
+        "score": 10
+      }
+    ],
+    "relevant": [
+      {
+        "controls": true,
+        "formal_unknowns": 5,
+        "known_policy_fields": 6,
+        "rules_opened": 2,
+        "score": 10
+      },
+      {
+        "controls": true,
+        "formal_unknowns": 5,
+        "known_policy_fields": 6,
+        "rules_opened": 2,
+        "score": 10
+      }
+    ]
+  },
+  "opaque": {
+    "none": [
+      {
+        "controls": true,
+        "formal_unknowns": 10,
+        "known_policy_fields": 0,
+        "rules_opened": 0,
+        "score": 5
+      },
+      {
+        "controls": true,
+        "formal_unknowns": 10,
+        "known_policy_fields": 0,
+        "rules_opened": 0,
+        "score": 5
+      }
+    ],
+    "placebo": [
+      {
+        "controls": true,
+        "formal_unknowns": 10,
+        "known_policy_fields": 0,
+        "rules_opened": 0,
+        "score": 5
+      },
+      {
+        "controls": true,
+        "formal_unknowns": 10,
+        "known_policy_fields": 0,
+        "rules_opened": 0,
+        "score": 5
+      }
+    ],
+    "relevant": [
+      {
+        "controls": true,
+        "formal_unknowns": 5,
+        "known_policy_fields": 6,
+        "rules_opened": 2,
+        "score": 10
+      },
+      {
+        "controls": true,
+        "formal_unknowns": 5,
+        "known_policy_fields": 6,
+        "rules_opened": 2,
+        "score": 10
+      }
+    ]
+  }
+}

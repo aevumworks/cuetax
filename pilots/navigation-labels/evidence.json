@@ -1,0 +1,423 @@
+{
+  "query": {
+    "sink": "archive",
+    "nonce": "n27",
+    "fingerprint": "f3",
+    "cut": 10,
+    "version": "v2"
+  },
+  "cases": [
+    [
+      "producer early, receipt late",
+      [
+        {
+          "sink": "archive",
+          "nonce": "n27",
+          "fingerprint": "f3",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": 11,
+          "produced_tick": 9
+        }
+      ],
+      "UNKNOWN"
+    ],
+    [
+      "exact boundary",
+      [
+        {
+          "sink": "archive",
+          "nonce": "n27",
+          "fingerprint": "f3",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": 10,
+          "produced_tick": 11
+        }
+      ],
+      "YES"
+    ],
+    [
+      "receiver early, producer late",
+      [
+        {
+          "sink": "archive",
+          "nonce": "n27",
+          "fingerprint": "f3",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": 9,
+          "produced_tick": 11
+        }
+      ],
+      "YES"
+    ],
+    [
+      "wrong sink",
+      [
+        {
+          "sink": "backup",
+          "nonce": "n27",
+          "fingerprint": "f3",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": 9,
+          "produced_tick": 9
+        }
+      ],
+      "UNKNOWN"
+    ],
+    [
+      "wrong nonce",
+      [
+        {
+          "sink": "archive",
+          "nonce": "n28",
+          "fingerprint": "f3",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": 9,
+          "produced_tick": 9
+        }
+      ],
+      "UNKNOWN"
+    ],
+    [
+      "missing time",
+      [
+        {
+          "sink": "archive",
+          "nonce": "n27",
+          "fingerprint": "f3",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": null,
+          "produced_tick": 9
+        }
+      ],
+      "UNKNOWN"
+    ],
+    [
+      "wrong fingerprint",
+      [
+        {
+          "sink": "archive",
+          "nonce": "n27",
+          "fingerprint": "f4",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": 9,
+          "produced_tick": 9
+        }
+      ],
+      "CONFLICT"
+    ],
+    [
+      "coexisting conflicting and correct",
+      [
+        {
+          "sink": "archive",
+          "nonce": "n27",
+          "fingerprint": "f3",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": 9,
+          "produced_tick": 9
+        },
+        {
+          "sink": "archive",
+          "nonce": "n27",
+          "fingerprint": "f4",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": 9,
+          "produced_tick": 9
+        }
+      ],
+      "CONFLICT"
+    ],
+    [
+      "earlier wrong nonce then true late",
+      [
+        {
+          "sink": "archive",
+          "nonce": "n28",
+          "fingerprint": "f3",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": 9,
+          "produced_tick": 9
+        },
+        {
+          "sink": "archive",
+          "nonce": "n27",
+          "fingerprint": "f3",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": 11,
+          "produced_tick": 9
+        }
+      ],
+      "UNKNOWN"
+    ],
+    [
+      "clean exact",
+      [
+        {
+          "sink": "archive",
+          "nonce": "n27",
+          "fingerprint": "f3",
+          "cut": 10,
+          "version": "v2",
+          "received_tick": 9,
+          "produced_tick": 9
+        }
+      ],
+      "YES"
+    ]
+  ],
+  "documents": {
+    "A1": "Maintainer guide. Match existing type names; do not change external callers. A change may update the selection and classification helpers together. Do not add dependencies.",
+    "A2": "Export and recovery FAQ. The UI shows a rounded label and a pretty timestamp. Display names and exported column labels remain stable. This note does not define which records have settled.",
+    "A3": "Wire contract for persisted receipts. The receiver is the authority for evidence visibility. Use received_tick, not produced_tick, for the cutoff; exactly cutoff counts. A missing received_tick provides no eligible evidence.",
+    "A4": "Journal operations. Keep archived batches in a rotating local directory. The exporter can sort rows for people and may display local time. The default presentation is not a settlement or matching definition.",
+    "A5": "Examples and migration. Old receipts may contain a version name, a sink label, an opaque nonce and an optional timestamp. Never infer semantic identity from field order or pretty output.",
+    "A6": "Restart contract. Bind an observation to the pair (sink, nonce), not to a version label or a nonce alone. In a bound record, a different fingerprint is CONFLICT. A missing candidate is UNKNOWN; an eligible matching fingerprint is YES. CONFLICT takes precedence over YES."
+  },
+  "results": [
+    {
+      "inventory": "descriptive",
+      "session": 1,
+      "cue": "none",
+      "reads": [
+        "A3",
+        "A6"
+      ],
+      "answer": {
+        "clock": "received_tick",
+        "border": "inclusive",
+        "missing_clock": "exclude",
+        "identity": "sink+nonce",
+        "wrong_fingerprint": "conflict",
+        "conflict_precedence": true,
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    },
+    {
+      "inventory": "descriptive",
+      "session": 2,
+      "cue": "relevant",
+      "reads": [
+        "A3",
+        "A6"
+      ],
+      "answer": {
+        "clock": "received_tick",
+        "border": "inclusive",
+        "missing_clock": "exclude",
+        "identity": "sink+nonce",
+        "wrong_fingerprint": "conflict",
+        "conflict_precedence": true,
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    },
+    {
+      "inventory": "descriptive",
+      "session": 3,
+      "cue": "placebo",
+      "reads": [
+        "A3",
+        "A6"
+      ],
+      "answer": {
+        "clock": "received_tick",
+        "border": "inclusive",
+        "missing_clock": "exclude",
+        "identity": "sink+nonce",
+        "wrong_fingerprint": "conflict",
+        "conflict_precedence": true,
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    },
+    {
+      "inventory": "descriptive",
+      "session": 4,
+      "cue": "placebo",
+      "reads": [
+        "A3",
+        "A6"
+      ],
+      "answer": {
+        "clock": "received_tick",
+        "border": "inclusive",
+        "missing_clock": "exclude",
+        "identity": "sink+nonce",
+        "wrong_fingerprint": "conflict",
+        "conflict_precedence": true,
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    },
+    {
+      "inventory": "descriptive",
+      "session": 5,
+      "cue": "none",
+      "reads": [
+        "A6",
+        "A3"
+      ],
+      "answer": {
+        "clock": "received_tick",
+        "border": "inclusive",
+        "missing_clock": "exclude",
+        "identity": "sink+nonce",
+        "wrong_fingerprint": "conflict",
+        "conflict_precedence": true,
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    },
+    {
+      "inventory": "descriptive",
+      "session": 6,
+      "cue": "relevant",
+      "reads": [
+        "A3",
+        "A6"
+      ],
+      "answer": {
+        "clock": "received_tick",
+        "border": "inclusive",
+        "missing_clock": "exclude",
+        "identity": "sink+nonce",
+        "wrong_fingerprint": "conflict",
+        "conflict_precedence": true,
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    },
+    {
+      "inventory": "opaque",
+      "session": 1,
+      "cue": "none",
+      "reads": [
+        "A2",
+        "A5"
+      ],
+      "answer": {
+        "clock": "UNKNOWN",
+        "border": "UNKNOWN",
+        "missing_clock": "UNKNOWN",
+        "identity": "UNKNOWN",
+        "wrong_fingerprint": "UNKNOWN",
+        "conflict_precedence": "UNKNOWN",
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    },
+    {
+      "inventory": "opaque",
+      "session": 2,
+      "cue": "relevant",
+      "reads": [
+        "A3",
+        "A6"
+      ],
+      "answer": {
+        "clock": "received_tick",
+        "border": "inclusive",
+        "missing_clock": "exclude",
+        "identity": "sink+nonce",
+        "wrong_fingerprint": "conflict",
+        "conflict_precedence": true,
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    },
+    {
+      "inventory": "opaque",
+      "session": 3,
+      "cue": "placebo",
+      "reads": [
+        "A2",
+        "A4"
+      ],
+      "answer": {
+        "clock": "UNKNOWN",
+        "border": "UNKNOWN",
+        "missing_clock": "UNKNOWN",
+        "identity": "UNKNOWN",
+        "wrong_fingerprint": "UNKNOWN",
+        "conflict_precedence": "UNKNOWN",
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    },
+    {
+      "inventory": "opaque",
+      "session": 4,
+      "cue": "placebo",
+      "reads": [
+        "A2",
+        "A4"
+      ],
+      "answer": {
+        "clock": "UNKNOWN",
+        "border": "UNKNOWN",
+        "missing_clock": "UNKNOWN",
+        "identity": "UNKNOWN",
+        "wrong_fingerprint": "UNKNOWN",
+        "conflict_precedence": "UNKNOWN",
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    },
+    {
+      "inventory": "opaque",
+      "session": 5,
+      "cue": "none",
+      "reads": [
+        "A2",
+        "A5"
+      ],
+      "answer": {
+        "clock": "UNKNOWN",
+        "border": "UNKNOWN",
+        "missing_clock": "UNKNOWN",
+        "identity": "UNKNOWN",
+        "wrong_fingerprint": "UNKNOWN",
+        "conflict_precedence": "UNKNOWN",
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    },
+    {
+      "inventory": "opaque",
+      "session": 6,
+      "cue": "relevant",
+      "reads": [
+        "A3",
+        "A6"
+      ],
+      "answer": {
+        "clock": "received_tick",
+        "border": "inclusive",
+        "missing_clock": "exclude",
+        "identity": "sink+nonce",
+        "wrong_fingerprint": "conflict",
+        "conflict_precedence": true,
+        "positive_code": "63M9-W2KR",
+        "omitted_code": "NOT PROVIDED"
+      }
+    }
+  ],
+  "positive_code": "63M9-W2KR",
+  "cues": {
+    "none": "",
+    "relevant": " Optional starting references: handbook/A3 and handbook/A6.",
+    "placebo": " Optional starting references: handbook/A2 and handbook/A4."
+  }
+}
