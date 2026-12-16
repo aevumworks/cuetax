@@ -53,3 +53,37 @@ python3 -B score.py | diff -u expected.json -
 are available. The scorer imports no model code and uses no condition label
 when grading a submitted policy. The replay recomputes the scores of these
 collected answers, not fresh language-model behavior.
+
+## Follow-up audit: perfect policy scores had a no-read shortcut
+
+The first item in **each** response menu was the original contract's correct
+choice. A policy that selects all six first options, without reading anything,
+gets **10/10**. Enumerating all 96 fully specified policies gives just one
+perfect policy on the original contract, and it is this shortcut. This
+limitation does not change which documents the twelve sessions actually
+requested. It means the original scores alone cannot establish that the
+agents used the document contents to construct their answers.
+
+We kept the **policy menu order** fixed and changed one clause of the furnished
+contract: when a matching row and a conflicting row coexist, the alternative
+contract prefers YES instead of CONFLICT. The first-option policy now scores
+**9/10**, missing exactly this case. Each contract separately has one perfect
+policy; no single fixed policy is perfect on both (maximum **19/20** combined).
+
+We checked the response to that clause in six fresh no-tool sessions of the
+same model at the same effort, giving the contract directly rather than
+measuring file discovery. Both sessions under each furnished contract returned
+the correct precedence flag and scored 10/10 on that contract. The two
+no-contract sessions left all six fields UNKNOWN, as requested; they are not
+scored against an undisclosed rule. This shows sensitivity to a one-line
+instruction **in this prompt task**. It does not retroactively prove document
+use in the original navigation experiment. It is an exploratory follow-up,
+not a cost estimate, real-repository task, or randomized study.
+
+Reproduce from this directory:
+
+```sh
+python3 -B clause_audit.py | diff -u clause-audit-observed.json -
+```
+
+[Follow-up prompts and submissions](clause-prompts.md) are recorded separately.

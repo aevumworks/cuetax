@@ -1,0 +1,47 @@
+{
+  "best_fixed_policy_both_contracts": 19,
+  "first_choice": {
+    "alternative": 9,
+    "alternative_missed": [
+      "coexisting conflicting and correct"
+    ],
+    "original": 10
+  },
+  "fresh_session_submissions": {
+    "conflict": [
+      {
+        "flag": true,
+        "score": 10
+      },
+      {
+        "flag": true,
+        "score": 10
+      }
+    ],
+    "omitted": [
+      {
+        "flag": "UNKNOWN",
+        "score": null
+      },
+      {
+        "flag": "UNKNOWN",
+        "score": null
+      }
+    ],
+    "yes": [
+      {
+        "flag": false,
+        "score": 10
+      },
+      {
+        "flag": false,
+        "score": 10
+      }
+    ]
+  },
+  "perfect_by_contract": {
+    "alternative": 1,
+    "original": 1
+  },
+  "policies": 96
+}
