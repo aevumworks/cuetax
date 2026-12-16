@@ -1,0 +1,26 @@
+{
+  "1": {
+    "committed": 19437857,
+    "interrupted_tail": 16777420
+  },
+  "2": {
+    "committed": 19437857,
+    "interrupted_tail": 16777420
+  },
+  "3": {
+    "committed": 19437857,
+    "interrupted_tail": 16777420
+  },
+  "4": {
+    "committed": 19437857,
+    "interrupted_tail": 16777420
+  },
+  "5": {
+    "committed": 19437857,
+    "interrupted_tail": 16777420
+  },
+  "6": {
+    "committed": 569455,
+    "interrupted_tail": 17031988
+  }
+}
