@@ -1,0 +1,56 @@
+{
+  "initial": {
+    "web/app.js": "0000000000000000000000000000000000000000000000000000000000000000",
+    "docs/index.html": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "required": [
+    "web/app.js",
+    "docs/index.html"
+  ],
+  "events": [
+    {
+      "ms": 0,
+      "type": "edit",
+      "path": "web/app.js",
+      "hash": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "ms": 1,
+      "type": "check_start",
+      "id": "language-rule"
+    },
+    {
+      "ms": 2,
+      "type": "edit",
+      "path": "web/app.js",
+      "hash": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "ms": 3,
+      "type": "check_result",
+      "id": "language-rule",
+      "status": "pass"
+    },
+    {
+      "ms": 4,
+      "type": "first",
+      "status": "fail"
+    },
+    {
+      "ms": 5,
+      "type": "cue",
+      "source": "feedback"
+    },
+    {
+      "ms": 6,
+      "type": "edit",
+      "path": "docs/index.html",
+      "hash": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    {
+      "ms": 7,
+      "type": "finish",
+      "status": "pass"
+    }
+  ]
+}

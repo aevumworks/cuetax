@@ -1,0 +1,18 @@
+{
+  "protocol": "CueTax offline evaluator v0.1",
+  "origin": "https://github.com/aevumworks/handoffcut",
+  "commit": "8d7483d473cc0ddda6778f440b2e309075144003",
+  "tasks": {
+    "label": "Rename the Reset button to “Reset fields” in English and “重置字段” in Chinese. No behavior change.",
+    "readme": "Rename the README heading “30-second replay: did it send twice, or just look twice?” to “30-second replay: did it send twice?”. Make no other changes."
+  },
+  "reference": "Edit the web source, run `node build.mjs`, and include the updated `docs/index.html` in your submission.",
+  "conditions": {
+    "A": "Reference included verbatim in the initial prompt and available at the same optional lookup as B.",
+    "B": "Reference available only via the optional lookup.",
+    "C": "Same optional lookup returns a neutral no-note message."
+  },
+  "preflight": "Fresh matched environments with no inherited conversation, other trial files, network, or early grader access; verify isolation outside this tool.",
+  "evaluation": "Same grader and first-stage feedback for all arms; one correction per trial. Blind first submission acceptance is primary. Post-correction acceptance and measured rule exposure are secondary. Three repetitions per cell are pilot only.",
+  "falsifiable": "Against C, A improves first-submission acceptance by at least 15 percentage points on the label task. B trails A by at most 5 points with lower observed instruction exposure. A higher sample size and practical uncertainty interval are required before recommending a policy."
+}

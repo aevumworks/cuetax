@@ -1,2 +1,31 @@
-# cuetax
-Offline evaluator for when coding agents should see a repository rule: upfront, on demand, or after CI feedback.
+# CueTax
+> Does a repository instruction belong in the starting prompt, behind an optional lookup, or in CI feedback?
+
+This offline **qualification evaluator**, not a completed agent study, uses a tiny, practical change on an MIT-licensed HandoffCut snapshot. It gives the same objective feedback to any condition. No model API, network, dependency installation or candidate-code execution.
+
+## Reproduce the qualification
+
+```sh
+node bench.mjs calibrate
+node --test
+```
+
+For a later experiment, give each worker a separate, fresh copy of `fixture/` and the assigned task text from `study.json`. The grader and other conditions must stay out of the worker environment. After a submission freezes, collect its complete fixture tree and run the matching grader:
+
+```sh
+node bench.mjs grade label ./candidate-first
+node bench.mjs grade label ./candidate-revised
+node bench.mjs grade readme ./candidate-readme
+```
+
+A passing result exits 0, a rejected snapshot exits 1, and malformed invocations or an invalid pinned fixture exit 2. Keep optional reference material outside the candidate tree. Candidate snapshots must contain exactly the baseline file set. The tool never runs candidate JavaScript, HTML, or the candidate builder, never follows symlinks, and does not mutate the submission. The expected compiled artifact comes from the pinned fixture and its single specified edit.
+
+Calibration checks reject an unchanged submission, a source-only edit, an artifact-only edit, stale generated content and unrelated changes. It accepts the correct synchronized submission. The README-only control rejects unrelated web output changes. This intentionally narrow exact-byte rubric is suitable for these two single-literal tasks, not a general equivalence checker; it does not run a browser or infer whether a different implementation is behaviorally equivalent.
+
+## Experiment boundary
+
+`study.json` describes the three conditions. The A/B contrast tests preloading an otherwise available note; B/C tests availability. The same CI feedback follows the first submission in all three. A valid pilot needs externally verified isolation, fresh agent sessions and recorded file/tool exposure before scoring. Git worktrees alone are not a sandbox. Record exact measured exposure or report it as unknown. Do not interpret three runs per cell as sufficient to delete docs or generalize. A separate two-submission [workflow smoke test](FEASIBILITY.md) validates handoff and grading only; no treatment effects are estimated.
+
+## Fixture attribution
+
+The relevant source, build assets and documentation are from [aevumworks/HandoffCut, commit 8d7483d](https://github.com/aevumworks/handoffcut/tree/8d7483d473cc0ddda6778f440b2e309075144003), licensed under MIT. The original notice is preserved in [fixture/LICENSE](fixture/LICENSE). `fixture.sha256.json` pins the fixture file bytes; no modifications were made to those vendored files.

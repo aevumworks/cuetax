@@ -1,0 +1,16 @@
+{
+  "firstStatus": "fail",
+  "finalStatus": "pass",
+  "cueSource": "feedback",
+  "firstCheckStatus": "pass",
+  "firstCheckPhase": "before_first_submission",
+  "checkResults": 1,
+  "unreturnedChecks": 0,
+  "firstAndFinalSameSnapshot": false,
+  "visiblePassOnFirstSnapshot": false,
+  "visiblePassOnlyOnOtherSnapshot": true,
+  "firstFailThenPass": true,
+  "visiblePassOnFirstSnapshotButHiddenReject": false,
+  "preCueDistinctRevisionsNotInFinal": 1,
+  "requiredPathsFirstChangedAfterCueAndRetained": 1
+}

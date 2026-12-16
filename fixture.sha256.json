@@ -1,0 +1,18 @@
+{
+  "LICENSE": "59d0f98a78bfdbe27209ff2562bb64ecd1879fe1aca9330cfbec4a8796d6b662",
+  "README.md": "8dcac4a34a7536926551a93800a2ce58bcadec2a43799b57535855c24826e986",
+  "build.mjs": "b2b26b71ff7eca5c1ad65537446e58b12e6006c19ccd833fb87adcdb240166d9",
+  "core.mjs": "fae03120a8bb0ebd1d6e5288bb51a888aa0548a3488f07fa8772d0ad65339294",
+  "docs/index.html": "4b1b76f55358d2e5fd16f9fa57adcd2e3070cc596d1506f6ec4a5e1dd5e985dd",
+  "examples/cross.json": "03478dde2ea19c9c90d41570bfd90906f89041afb4e5f24b20e85eb4f798b4c2",
+  "examples/formats.json": "8da88dce5dcf72a7032da99bc151be7b4e982b9f3c2ce38b5a2dab2c6b2e0e0f",
+  "examples/missing.json": "ab76f8227c0192fb40b2654e67f53bac7c0336b0daf35ce46e1fa95160ba5974",
+  "examples/pocketflow.json": "e6787aeefdd5f36e5a3d8f98cba1166747e0434cd06e9eabce91aab8ec947ebb",
+  "examples/receipt-at-least.json": "256fe700b29f227f23de00cab85a1a292fc50f80558faf03fc6db3dabe585110",
+  "examples/receipt-once.json": "75766697f09933a4e1b8b7c8e65702becdd716659af6598a7f646824c6010ab0",
+  "examples/release.json": "11823678e3c1faf777eda361841097dd045e797653bae2f402e7b590b8d10fbc",
+  "study/ceilings.json": "06bb5a0d08bf7d5376f1dafff20a4af5563a6efff0d320bdf0d6c490685ec6ba",
+  "web/app.js": "34c8c8c4434ad3fc92a5df67781ceb459f94d451a6bc6c8136bd8c421480b464",
+  "web/page.html": "76b3dbe8c0d6e708a90bdd11c5a93f9f2402cc73ca3ea7776452cc6fd0a100f4",
+  "web/style.css": "471a43f27d37a5dce90f9d670d815fd49598f0236d3fa655c3b58388048231c2"
+}
