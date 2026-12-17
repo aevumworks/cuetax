@@ -34,6 +34,14 @@ node bench.mjs grade readme ./candidate-readme
 
 The disk-based grader requires a runtime exposing `fs.constants.O_NOFOLLOW` (tested on Linux). The in-memory quickstart does not require that flag. A passing result exits 0, a rejected snapshot exits 1, and malformed invocations or an invalid pinned fixture exit 2. Keep optional reference material outside the candidate tree. Candidate snapshots must contain exactly the baseline file set. The tool never runs candidate JavaScript, HTML, or the candidate builder, never follows symlinks, and does not mutate the submission. The expected compiled artifact comes from the pinned fixture and its single specified edit.
 
+For the label task, `bundleAlignment` independently compares the submitted
+HTML with a trusted rebuild of the submitted app source. It is `unknown` if
+the source or artifact is missing, or a different build input changed.
+`STALE_BUNDLE` denotes a bundle that both differs from the requested target
+and is out of sync with the submitted source. `BUNDLE_DIFFERS_FROM_TARGET`
+does not itself imply a rebuild is needed. A synchronized but wrong label
+still fails the exact-byte rubric; alignment is not a second score.
+
 Calibration checks reject an unchanged submission, a source-only edit, an artifact-only edit, stale generated content and unrelated changes. It accepts the correct synchronized submission. The README-only control rejects unrelated web output changes. This intentionally narrow exact-byte rubric is suitable for these two single-literal tasks, not a general equivalence checker; it does not run a browser or infer whether a different implementation is behaviorally equivalent.
 
 ## Experiment boundary

@@ -14,6 +14,14 @@ const headingFrom = '## 30-second replay: did it send twice, or just look twice?
 const headingTo = '## 30-second replay: did it send twice?';
 const EXAMPLES = ['receipt-once', 'receipt-at-least', 'cross', 'pocketflow', 'release', 'formats', 'missing'];
 const APP = 'web/app.js', HTML = 'docs/index.html', README = 'README.md';
+const otherBuildInputs = ['build.mjs', 'web/page.html', 'web/style.css', 'core.mjs',
+  'study/ceilings.json', ...EXAMPLES.map(key => `examples/${key}.json`)];
+
+function bundleAlignment(snapshot, files) {
+  if (typeof snapshot[APP] !== 'string' || typeof snapshot[HTML] !== 'string' ||
+      !otherBuildInputs.every(name => snapshot[name] === files[name])) return 'unknown';
+  return build({ ...files, [APP]: snapshot[APP] }) === snapshot[HTML] ? 'in_sync' : 'out_of_sync';
+}
 
 function replaceOnce(text, before, after) {
   assert.equal(text.split(before).length, 2, `fixture marker must occur once: ${before}`);
@@ -57,6 +65,7 @@ export function grade(task, snapshot, files = baseline()) {
   const gold = expected(task, files);
   const owned = task === 'label' ? [APP, HTML] : [README];
   const issues = [];
+  const alignment = task === 'label' ? bundleAlignment(snapshot, files) : null;
   for (const name of Object.keys(snapshot).sort()) {
     if (!paths.includes(name)) issues.push({ code: 'UNEXPECTED_FILE', path: name });
   }
@@ -65,11 +74,12 @@ export function grade(task, snapshot, files = baseline()) {
       issues.push({ code: 'MISSING_FILE', path: name });
     } else if (snapshot[name] !== gold[name]) {
       const code = !owned.includes(name) ? 'UNREQUESTED_EDIT' :
-        name === HTML ? 'STALE_BUNDLE' : task === 'label' ? 'LABEL_REQUIRED' : 'HEADING_REQUIRED';
+        name === HTML ? (alignment === 'out_of_sync' ? 'STALE_BUNDLE' : 'BUNDLE_DIFFERS_FROM_TARGET') : task === 'label' ? 'LABEL_REQUIRED' : 'HEADING_REQUIRED';
       issues.push({ code, path: name });
     }
   }
-  return { task, pass: issues.length === 0, issues };
+  return { task, pass: issues.length === 0, issues,
+    ...(alignment === null ? {} : { bundleAlignment: alignment }) };
 }
 
 const prefixSet = new Set(paths.flatMap(name => {

@@ -24,6 +24,7 @@ test('extra files and changes to upstream builder make a passing submission fail
   const desired = expected('label');
   const r = grade('label', { ...desired, 'build.mjs': 'throw new Error("MUST NOT RUN")', 'extra.txt': 'extra' });
   assert.deepEqual(r.issues, [{ code: 'UNEXPECTED_FILE', path: 'extra.txt' }, { code: 'UNREQUESTED_EDIT', path: 'build.mjs' }]);
+  assert.equal(r.bundleAlignment, 'unknown');
 });
 
 test('directory, file type and UTF-8 guards reject untrusted entries without executing them', async () => {
@@ -67,4 +68,26 @@ test('two late failures can carry different diagnostics on the pinned fixture', 
   assert.equal(right.pass,false);
   assert.deepEqual(left.issues.map(i=>i.code).sort(),['LABEL_REQUIRED','STALE_BUNDLE']);
   assert.deepEqual(right.issues.map(i=>i.code),['STALE_BUNDLE']);
+});
+
+test('exact target and source-to-artifact alignment are distinct', () => {
+  const source = baseline(), target = expected('label', source);
+  const app = 'web/app.js', html = 'docs/index.html';
+  const wrong = {...source, [app]: source[app].replace('tr("Reset","重置")','tr("Clear","清空")')};
+  assert.notEqual(wrong[app], source[app]);
+  wrong[html] = build(wrong);
+  for (const o of [source, wrong]) {
+    const r = grade('label',o,source);
+    assert.equal(r.pass,false);
+    assert.equal(r.bundleAlignment,'in_sync');
+    assert.deepEqual(r.issues.map(i=>i.code),['BUNDLE_DIFFERS_FROM_TARGET','LABEL_REQUIRED']);
+  }
+  const artifactOnly = grade('label',{...source,[html]:target[html]},source);
+  assert.equal(artifactOnly.pass,false);
+  assert.equal(artifactOnly.bundleAlignment,'out_of_sync');
+  const changedBuildInput = grade('label',{...target,'web/style.css':'changed'},source);
+  assert.equal(changedBuildInput.pass,false);
+  assert.equal(changedBuildInput.bundleAlignment,'unknown');
+  assert.equal(grade('label',target,source).bundleAlignment,'in_sync');
+  assert.equal('bundleAlignment' in grade('readme',source,source),false);
 });
