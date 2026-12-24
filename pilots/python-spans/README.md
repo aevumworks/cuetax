@@ -37,6 +37,32 @@ occurred in this file and were corrected by splitting only on LF.
 The other 441 files had equivalent physical and splitlines boundaries.
 These are extraction-policy errors, not SDK defects.
 
+## Independent standard-library holdout
+
+The same qualification was run on installed CPython 3.12.16 standard
+library source files, with the following explicit file selection:
+`ast.py`, `dataclasses.py`, `pathlib.py`, `functools.py`, `typing.py`,
+`inspect.py`, `tokenize.py`, plus the immediate `*.py` files in `asyncio/`,
+`unittest/` and `concurrent/futures/`. No selected source was imported or
+executed. 57 files, 1,306,355 bytes and 2,607 definitions (157 decorated). SHA-256 of the manifest (`relative path`, a space,
+file SHA-256, LF, the seven files in order above followed by globally sorted glob paths):
+`9570036ba3a1511095c056f74a4e1d63f78782d3986a5aba12117d3451320d53`.
+
+Results:
+
+| Selection policy | Exact AST |
+| --- | ---: |
+| Naive | 2,450 |
+| Include decorator expression | 2,607 |
+| Physical lines with decorator expression | 2,607 |
+| Physical lines with lexical decorator marker | 2,607 |
+
+The holdout had no observed line-boundary disagreement or additional
+loss fixed by the lexical marker: the latter is a demonstrated synthetic
+edge-case correction, not an improved score on this holdout. The older
+static token-cost study deliberately retains its original retrieval
+policies and results. No agent-task scores were measured.
+
 ## Reproduce
 
 From the CueTax checkout, obtain that exact public SDK revision in a
@@ -60,9 +86,14 @@ stable trusted source checkout, not a filesystem sandbox.
 Even AST equality of the fragment is not semantic equivalence:
 imports, enclosing scope, other definitions and comments can matter.
 The earliest decorator **expression** can begin after its physical
-`@` token (e.g. a parenthesized multilined decorator). The tests include
-this counterexample; the current policies conservatively report a
-nonexact result. These aggregate counts do not establish how much
+`@` token (e.g. a parenthesized multiline decorator). The original
+three policies report this counterexample as nonexact. The added
+`token_decorators` policy locates statement-leading lexical `@` tokens
+at the definition indentation and still requires independently parsed
+AST equality. It recovers the synthetic parenthesized and nested/multiple
+decorator fixtures without mistaking a matrix-multiplication operator
+inside a continued expression for a decorator. It is not guaranteed to
+recover every valid source layout. These aggregate counts do not establish how much
 context an agent needs, how many tokens can be saved, or whether an
 AST-aware tool will improve task performance. No upstream code is
 modified, no contributor request is made, and no source snippets

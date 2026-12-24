@@ -21,9 +21,16 @@ class SpanTests(unittest.TestCase):
         self.assertEqual(result["physical_decorators_exact"], 2)
         self.assertEqual(result["naive_not_exact"], 1)
 
-    def test_parenthesized_decorator_is_a_limitation(self):
+    def test_parenthesized_decorator_is_recovered_by_token_marker(self):
         result = audit(["@(\n    mark\n)\ndef f(): pass\n"])
         self.assertEqual(result["physical_decorators_not_exact"], 1)
+        self.assertEqual(result["token_decorators_exact"], 1)
+
+    def test_nested_and_multiple_markers_do_not_use_matrix_operator(self):
+        source = "class C:\n    @first\n    @(\n        a @ b\n    )\n    async def f(self): pass\n    v = (a\n         @ b)\n    @second\n    def g(self): pass\n"
+        result = audit([source])
+        self.assertEqual(result["definitions"], 3)
+        self.assertEqual(result["token_decorators_exact"], 3)
 
     def test_source_is_parsed_not_executed(self):
         self.assertEqual(audit(["raise RuntimeError('not run')\ndef f(): pass\n"])["physical_decorators_exact"], 1)

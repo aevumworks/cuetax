@@ -1,7 +1,10 @@
-"""Compare three AST-guided source-span selection policies without execution."""
+"""Compare AST-guided source-span selection policies without execution."""
 import argparse
 import ast
-from collections import Counter
+from bisect import bisect_left
+import io
+import tokenize
+from collections import Counter, defaultdict
 import json
 from pathlib import Path, PurePosixPath
 import sys
@@ -24,6 +27,32 @@ def exact_fragment(node, lines, start, expected):
         return False
 
 
+def decorator_markers(text):
+    """Map statement-leading @ tokens by indentation; ignore @ in expressions."""
+    markers = defaultdict(list)
+    first = True
+    for tok in tokenize.generate_tokens(io.StringIO(text).readline):
+        if tok.type == tokenize.NEWLINE:
+            first = True
+        elif tok.type in (tokenize.NL, tokenize.COMMENT, tokenize.INDENT, tokenize.DEDENT, tokenize.ENDMARKER):
+            continue
+        else:
+            if first and tok.type == tokenize.OP and tok.string == "@":
+                line, column = tok.start
+                markers[column].append(line)
+            first = False
+    return markers
+
+
+def token_start(node, markers):
+    if not node.decorator_list:
+        return node.lineno
+    candidates = markers.get(node.col_offset, [])
+    end = bisect_left(candidates, node.lineno)
+    count = len(node.decorator_list)
+    return candidates[end-count] if end >= count else node.lineno
+
+
 def audit(sources):
     counts = Counter()
     for src in sources:
@@ -32,6 +61,7 @@ def audit(sources):
         counts["files"] += 1
         naive = src.splitlines(keepends=True)
         physical = physical_lines(src)
+        markers = decorator_markers(src)
         counts["different_line_boundaries"] += naive != physical
         for node in ast.walk(tree):
             if not isinstance(node, DEFINITIONS):
@@ -45,6 +75,7 @@ def audit(sources):
                 ("naive", naive, node.lineno),
                 ("decorators", naive, start),
                 ("physical_decorators", physical, start),
+                ("token_decorators", physical, token_start(node, markers)),
             ):
                 matched = exact_fragment(node, lines, begin, expected)
                 counts[name + ("_exact" if matched else "_not_exact")] += 1
@@ -89,7 +120,7 @@ def main(argv=None):
         if paths[-1] == "":
             paths.pop()
         print(json.dumps(audit(read_sources(args.root, paths)), sort_keys=True))
-    except (OSError, UnicodeError, ValueError, SyntaxError) as exc:
+    except (OSError, UnicodeError, ValueError, SyntaxError, tokenize.TokenError) as exc:
         print(f"audit could not complete: {type(exc).__name__}", file=sys.stderr)
         return 2
     return 0
