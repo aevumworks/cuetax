@@ -179,3 +179,39 @@ enumerated policy menu, not a general protocol-verification method.
 It does not assert that prose is never necessary, or that these cases
 cover defects outside the modeled rule choices. No new agent trial
 was conducted.
+
+### Minimal is not resilient to a skipped check
+
+The separation guarantee above assumes every retained test returns an
+observation. A test that is skipped, times out, or is unavailable is not
+the same as an explicit UNKNOWN result from the tested policy.
+
+```sh
+python resilience_suite.py | diff -u resilience-observed.json -
+python -m unittest test_resilience_suite -v
+```
+
+For the original ten-column table of 45 observable signature classes,
+there are 990 unordered pairs. Count a pair as fragile if the two
+signatures differ on exactly one retained test. That pair becomes
+indistinguishable if that one observation is absent. The audit compares
+all subsets that still separate the 45 classes, using pairwise difference
+bit masks. A direct-projection oracle independently checks the frontier:
+
+| Retained test count | Fewest fragile class pairs |
+| --- | ---: |
+| 7 (minimum) | 105 |
+| 8 | 87 |
+| 9 | 84 |
+| 10 (full) | 84 |
+
+Even the full suite cannot tolerate an arbitrary single missing test:
+omitting either `exact boundary` or `missing time` collapses 18 classes
+(45 to 27). The nine-case optimum matches the full suite on this
+single-omission metric, while the minimal seven-case suites are more
+fragile. These are exact properties of the declared finite table,
+not estimates of real CI skip rates or language-model behavior.
+The audit separates duplicate full signatures from distinctions that
+become ambiguous only after omissions. For a real CI suite, keep
+explicit evidence that required checks actually ran; do not automatically
+remove a rule or test based on these synthetic counts.

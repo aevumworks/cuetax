@@ -1,0 +1,131 @@
+{
+  "class_pairs": 990,
+  "full_suite_fragile_pairs": 84,
+  "full_suite_one_test_loss": {
+    "clean exact": {
+      "classes_lost_if_omitted": 0,
+      "pairs_separated_only_by_this_test": 0
+    },
+    "coexisting conflicting and correct": {
+      "classes_lost_if_omitted": 15,
+      "pairs_separated_only_by_this_test": 15
+    },
+    "earlier wrong nonce then true late": {
+      "classes_lost_if_omitted": 0,
+      "pairs_separated_only_by_this_test": 0
+    },
+    "exact boundary": {
+      "classes_lost_if_omitted": 18,
+      "pairs_separated_only_by_this_test": 18
+    },
+    "missing time": {
+      "classes_lost_if_omitted": 18,
+      "pairs_separated_only_by_this_test": 18
+    },
+    "producer early, receipt late": {
+      "classes_lost_if_omitted": 0,
+      "pairs_separated_only_by_this_test": 0
+    },
+    "receiver early, producer late": {
+      "classes_lost_if_omitted": 0,
+      "pairs_separated_only_by_this_test": 0
+    },
+    "wrong fingerprint": {
+      "classes_lost_if_omitted": 15,
+      "pairs_separated_only_by_this_test": 15
+    },
+    "wrong nonce": {
+      "classes_lost_if_omitted": 3,
+      "pairs_separated_only_by_this_test": 3
+    },
+    "wrong sink": {
+      "classes_lost_if_omitted": 15,
+      "pairs_separated_only_by_this_test": 15
+    }
+  },
+  "minimum_fragile_pairs_by_separating_suite_size": {
+    "7": {
+      "best_suites": [
+        [
+          "producer early, receipt late",
+          "exact boundary",
+          "wrong sink",
+          "wrong nonce",
+          "missing time",
+          "wrong fingerprint",
+          "coexisting conflicting and correct"
+        ],
+        [
+          "exact boundary",
+          "receiver early, producer late",
+          "wrong sink",
+          "wrong nonce",
+          "missing time",
+          "wrong fingerprint",
+          "coexisting conflicting and correct"
+        ]
+      ],
+      "fragile_pairs": 105
+    },
+    "8": {
+      "best_suites": [
+        [
+          "producer early, receipt late",
+          "exact boundary",
+          "wrong sink",
+          "wrong nonce",
+          "missing time",
+          "wrong fingerprint",
+          "coexisting conflicting and correct",
+          "earlier wrong nonce then true late"
+        ],
+        [
+          "exact boundary",
+          "receiver early, producer late",
+          "wrong sink",
+          "wrong nonce",
+          "missing time",
+          "wrong fingerprint",
+          "coexisting conflicting and correct",
+          "earlier wrong nonce then true late"
+        ]
+      ],
+      "fragile_pairs": 87
+    },
+    "9": {
+      "best_suites": [
+        [
+          "producer early, receipt late",
+          "exact boundary",
+          "receiver early, producer late",
+          "wrong sink",
+          "wrong nonce",
+          "missing time",
+          "wrong fingerprint",
+          "coexisting conflicting and correct",
+          "earlier wrong nonce then true late"
+        ]
+      ],
+      "fragile_pairs": 84
+    },
+    "10": {
+      "best_suites": [
+        [
+          "producer early, receipt late",
+          "exact boundary",
+          "receiver early, producer late",
+          "wrong sink",
+          "wrong nonce",
+          "missing time",
+          "wrong fingerprint",
+          "coexisting conflicting and correct",
+          "earlier wrong nonce then true late",
+          "clean exact"
+        ]
+      ],
+      "fragile_pairs": 84
+    }
+  },
+  "observable_classes": 45,
+  "tolerates_any_one_missing_test": false
+}

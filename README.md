@@ -59,3 +59,8 @@ The relevant source, build assets and documentation are from [aevumworks/Handoff
 [Two-read navigation follow-up](pilots/navigation-labels/README.md): descriptive filenames vs opaque labels under the same read-count cap.
 
 [Finite test-suite minimization audit](pilots/navigation-labels/README.md#which-tests-actually-distinguish-the-supplied-rules): for the existing 96 synthetic policies, exactly seven of the ten rubric cases suffice to preserve all 45 distinguishable signatures. A smaller suite can identify one target, but not necessarily a different target.
+
+[Single-missing-check sensitivity](pilots/navigation-labels/README.md#minimal-is-not-resilient-to-a-skipped-check):
+the seven-test separating minimum leaves 105 class pairs dependent on
+one test, versus 84 in the original ten. Even all ten do not guarantee
+separation when a required check is absent.
