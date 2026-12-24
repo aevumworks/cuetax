@@ -1,0 +1,57 @@
+{
+  "all_observable_classes": {
+    "minimal_suites": [
+      [
+        "producer early, receipt late",
+        "exact boundary",
+        "wrong sink",
+        "wrong nonce",
+        "missing time",
+        "wrong fingerprint",
+        "coexisting conflicting and correct"
+      ],
+      [
+        "exact boundary",
+        "receiver early, producer late",
+        "wrong sink",
+        "wrong nonce",
+        "missing time",
+        "wrong fingerprint",
+        "coexisting conflicting and correct"
+      ]
+    ],
+    "minimum_tests": 7
+  },
+  "alternative": {
+    "minimal_suites": [
+      [
+        "exact boundary",
+        "wrong sink",
+        "missing time",
+        "wrong fingerprint",
+        "coexisting conflicting and correct"
+      ]
+    ],
+    "minimum_tests": 5
+  },
+  "class_size_histogram": {
+    "1": 24,
+    "2": 12,
+    "4": 6,
+    "8": 3
+  },
+  "full_test_count": 10,
+  "hypotheses": 96,
+  "observable_signature_classes": 45,
+  "original": {
+    "minimal_suites": [
+      [
+        "exact boundary",
+        "wrong sink",
+        "missing time",
+        "coexisting conflicting and correct"
+      ]
+    ],
+    "minimum_tests": 4
+  }
+}

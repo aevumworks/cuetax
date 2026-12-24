@@ -87,3 +87,47 @@ python3 -B clause_audit.py | diff -u clause-audit-observed.json -
 ```
 
 [Follow-up prompts and submissions](clause-prompts.md) are recorded separately.
+
+## Which tests actually distinguish the supplied rules?
+
+This follows the clause audit without running any new agent sessions.
+We enumerate the existing 96 fully specified policies, evaluate all ten
+existing cases, and exhaustively consider every subset of those cases.
+Each policy has a signature: the ordered list of its ten verdicts.
+This is a finite test-suite reduction exercise, not a claim that these
+tests prove equivalence of arbitrary implementations.
+
+| Objective | Minimum cases | Number of minimum subsets |
+| --- | ---: | ---: |
+| Identify just the original target policy | 4 | 1 |
+| Identify just the alternative precedence policy | 5 | 1 |
+| Preserve every distinction among all ten-case signatures | 7 | 2 |
+
+The ten-case rubric yields 45 distinct signatures from 96 hypotheses.
+Only 24 hypotheses have a unique signature; the other 72 share a
+signature with at least one alternative. Thus even the full suite is
+not a universal identifier of these six rules.
+
+The original-target minimum contains the exact-boundary, wrong-sink,
+missing-time, and coexisting-conflicting-and-correct cases. The
+alternative-target minimum also needs the wrong-fingerprint case.
+This matters: a minimal suite for one target cannot automatically
+serve as a proof that another contract is uniquely specified.
+
+The global seven-case minimum preserves all 45 original signature
+classes; it cannot split classes the ten original cases fail to split.
+An independent pair-separation check verifies all 990 distinguishable
+class pairs and proves no six-case subset suffices. The same monotonic
+minimum check is applied to both targets.
+
+```sh
+python3 -B minimum_suite.py | diff -u minimum-suite-observed.json -
+python3 -B -m unittest test_minimum_suite -v
+```
+
+The full [observed report](minimum-suite-observed.json) names every
+minimum subset. Use this type of check to see whether executable tests
+can distinguish a *defined set* of plausible rules before removing prose.
+It does not measure agent effectiveness, prompt cost or real-world
+regression coverage. Retain a clause or add a new distinguishing test
+if the supplied observations do not uniquely identify the intended policy.

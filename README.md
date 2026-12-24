@@ -57,3 +57,5 @@ The relevant source, build assets and documentation are from [aevumworks/Handoff
 [See the six-session receiver journal experiment](pilots/receiver-journal/README.md): relevant pointer, same-length irrelevant pointer, and no pointer tied at the scoring ceiling for this one task.
 
 [Two-read navigation follow-up](pilots/navigation-labels/README.md): descriptive filenames vs opaque labels under the same read-count cap.
+
+[Finite test-suite minimization audit](pilots/navigation-labels/README.md#which-tests-actually-distinguish-the-supplied-rules): for the existing 96 synthetic policies, exactly seven of the ten rubric cases suffice to preserve all 45 distinguishable signatures. A smaller suite can identify one target, but not necessarily a different target.
