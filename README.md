@@ -24,6 +24,26 @@ node bench.mjs calibrate
 node --test
 ```
 
+The Node suite does not discover the separate Python research pilots.
+From a clean checkout, install their pinned validation dependencies
+and run the aggregate receipt:
+
+```sh
+python -m pip install markdown-it-py==3.0.0 mdurl==0.1.2 packaging==26.4
+python -B verify_pilots.py
+```
+
+The runner discovers each directory containing Python pilot tests and
+runs it in a separate process, avoiding import-name collisions.
+It reports per-pilot counts, failures, errors and skips; missing known
+pilots, fewer than their declared minimum tests, zero tests in new pilots,
+and missing summaries are errors. The baseline is a coverage receipt,
+not proof that an unrelated test cannot replace a meaningful one. To require optional Go and Bash/Zsh
+integration checks, use `--require-no-skips`; this is also the CI
+configuration. A local runtime without the actual Go toolchain can
+run the other pilots, but the skipped Go check is reported explicitly.
+The tests do not run model calls or evaluate live agent performance.
+
 For a later experiment, give each worker a separate, fresh copy of `fixture/` and the assigned task text from `study.json`. The grader and other conditions must stay out of the worker environment. After a submission freezes, collect its complete fixture tree and run the matching grader:
 
 ```sh
