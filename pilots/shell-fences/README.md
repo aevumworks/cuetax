@@ -59,3 +59,34 @@ This supplies one example of an objective check replacing a narrow
 part of a prose instruction; no model sessions or instruction
 ablation runs were conducted, and no claim is made about retention or
 deletion of the broader documentation.
+
+## A syntax pass can still lose an argument
+
+[OpenAI Python SDK issue #4457](https://github.com/openai/openai-python/issues/4457)
+reports an unquoted package extra. The public README blob
+`aa8bce77bede99b6cf238d8574de7d66de0baed5` contains
+`pip install openai[aiohttp]`. A fixed local replay uses a shell function
+named `pip` that only prints its arguments. No package installation,
+network request, upstream shell script or arbitrary Markdown is executed.
+
+| Shell and temporary directory | Bare extra | Single-quoted extra |
+| --- | --- | --- |
+| Bash 5.2.37, empty | Exact | Exact |
+| Bash 5.2.37, contains `openaia` | Wrong argument | Exact |
+| Zsh 5.9, empty | No match, exit 1 | Exact |
+| Zsh 5.9, contains `openaia` | Wrong argument | Exact |
+
+All eight scripts pass their shell's syntax-only check. Three of the four
+bare cases fail exact argument delivery; all four quoted cases pass. The
+matching filename is a deliberately controlled fixture, not an assertion
+about any user's directories.
+
+Run the fixed replay with both shells installed:
+```sh
+python pilots/shell-fences/extra_replay.py
+```
+
+This illustrates why a narrowly specified argument contract can supplement
+syntax checking. It is not a generic command executor or an evaluation of
+arbitrary shell snippets. The upstream issue already exists; no duplicate
+contribution was submitted.
