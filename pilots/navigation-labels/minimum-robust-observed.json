@@ -1,0 +1,251 @@
+{
+  "candidate_columns": 155,
+  "certificate": {
+    "pair_weights": {
+      "0": 2,
+      "158": 1,
+      "761": 1,
+      "1178": 2,
+      "1382": 1,
+      "1655": 1,
+      "1925": 1,
+      "2012": 1,
+      "2490": 2,
+      "2501": 2,
+      "2540": 1
+    },
+    "scale": 2,
+    "upper_weights": {
+      "6": 2,
+      "7": 2
+    }
+  },
+  "classes": 72,
+  "minimum_robust_suite_size": 13,
+  "minimum_selected_distance": 2,
+  "pairs": 2556,
+  "selected_cases": [
+    {
+      "column": 1,
+      "name": "exact boundary",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "f3",
+          "nonce": "n27",
+          "produced_tick": 11,
+          "received_tick": 10,
+          "sink": "archive",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "column": 3,
+      "name": "wrong sink",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "f3",
+          "nonce": "n27",
+          "produced_tick": 9,
+          "received_tick": 9,
+          "sink": "backup",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "column": 6,
+      "name": "wrong fingerprint",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "f4",
+          "nonce": "n27",
+          "produced_tick": 9,
+          "received_tick": 9,
+          "sink": "archive",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "column": 7,
+      "name": "coexisting conflicting and correct",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "f3",
+          "nonce": "n27",
+          "produced_tick": 9,
+          "received_tick": 9,
+          "sink": "archive",
+          "version": "v2"
+        },
+        {
+          "cut": 10,
+          "fingerprint": "f4",
+          "nonce": "n27",
+          "produced_tick": 9,
+          "received_tick": 9,
+          "sink": "archive",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "column": 29,
+      "name": "single row 30",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "different",
+          "nonce": "n27",
+          "produced_tick": 9,
+          "received_tick": null,
+          "sink": "archive",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "column": 39,
+      "name": "single row 47",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "f3",
+          "nonce": "n27",
+          "produced_tick": 10,
+          "received_tick": null,
+          "sink": "archive",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "column": 62,
+      "name": "single row 85",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "f3",
+          "nonce": "n27",
+          "produced_tick": 9,
+          "received_tick": 9,
+          "sink": "different",
+          "version": "different"
+        }
+      ]
+    },
+    {
+      "column": 65,
+      "name": "single row 93",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "f3",
+          "nonce": "n27",
+          "produced_tick": 9,
+          "received_tick": 9,
+          "sink": "archive",
+          "version": "different"
+        }
+      ]
+    },
+    {
+      "column": 84,
+      "name": "single row 126",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "different",
+          "nonce": "n27",
+          "produced_tick": 11,
+          "received_tick": 9,
+          "sink": "archive",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "column": 94,
+      "name": "single row 143",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "f3",
+          "nonce": "n27",
+          "produced_tick": null,
+          "received_tick": 10,
+          "sink": "archive",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "column": 152,
+      "name": "single row 239",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "f3",
+          "nonce": "n27",
+          "produced_tick": 10,
+          "received_tick": 11,
+          "sink": "archive",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "column": 153,
+      "name": "mixed extension 1",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "different",
+          "nonce": "n27",
+          "produced_tick": 9,
+          "received_tick": null,
+          "sink": "archive",
+          "version": "v2"
+        },
+        {
+          "cut": 10,
+          "fingerprint": "f3",
+          "nonce": "n27",
+          "produced_tick": 9,
+          "received_tick": null,
+          "sink": "archive",
+          "version": "v2"
+        }
+      ]
+    },
+    {
+      "column": 154,
+      "name": "mixed extension 2",
+      "rows": [
+        {
+          "cut": 10,
+          "fingerprint": "different",
+          "nonce": "n27",
+          "produced_tick": null,
+          "received_tick": 9,
+          "sink": "archive",
+          "version": "v2"
+        },
+        {
+          "cut": 10,
+          "fingerprint": "f3",
+          "nonce": "n27",
+          "produced_tick": null,
+          "received_tick": 9,
+          "sink": "archive",
+          "version": "v2"
+        }
+      ]
+    }
+  ]
+}

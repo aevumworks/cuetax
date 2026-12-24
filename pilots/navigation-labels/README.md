@@ -249,3 +249,38 @@ catalog and distinct-column rule**, not a minimum-size robust overall
 suite. It is a finite toy proof, not evidence that real CI failures
 are statistically independent, that all policies outside the menu
 are covered, or that agents can safely ignore prose.
+
+### Thirteen cases, with a solver-independent optimality certificate
+
+The 155 semantic columns are a candidate catalog, not a proposed CI
+suite. Binary set multicover asks for a smallest subset in which every
+pair of the 72 classes is distinguished at least twice. A SciPy 1.17.0
+MILP search selected 13 columns. All 13 single-omission projections
+independently retain 72 signatures; removing any column permanently
+makes that smaller suite fail the two-observation requirement.
+
+The lower bound is also **exactly 13**. We save a compact integer dual
+certificate, so SciPy, floating-point optimization and an exhaustive
+155-column subset search are not needed to verify the result:
+
+- Assign nonnegative weights to 11 class pairs, scaled by two. Their
+  weights sum to 15.
+- For each catalog column, sum the weights of the pairs it distinguishes.
+  The sum is at most two, except two columns granted an additional
+  allowance of two each. The verifier checks all 155 inequalities.
+- A robust suite distinguishes every weighted pair at least twice,
+  requiring at least 30 weighted observations. A suite of `k` distinct
+  columns contributes at most `2k+4`. Thus `k >= 13`.
+
+The saved 13-case witness and this lower bound establish the minimum
+within the declared catalog, including the two mixed cases from the
+previous section. The certificate uses exact Python integers.
+
+```sh
+python -B minimum_robust.py | diff -u minimum-robust-observed.json -
+python -B -m unittest test_minimum_robust -v
+```
+
+This demonstrates how to distinguish a compact executable policy
+rubric from a resilient one without claiming statistical independence
+or generalizing to unseen rules, production failures, or real agents.
