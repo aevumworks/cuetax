@@ -1,0 +1,62 @@
+{
+  "augmented_classes": 72,
+  "baseline_classes": 45,
+  "baseline_semantic_class_sizes": {
+    "1": 36,
+    "4": 9
+  },
+  "candidate_single_rows": 256,
+  "chosen_cases": [
+    [
+      {
+        "cut": 10,
+        "fingerprint": "f3",
+        "nonce": "n27",
+        "produced_tick": null,
+        "received_tick": null,
+        "sink": "archive",
+        "version": "v2"
+      }
+    ],
+    [
+      {
+        "cut": 10,
+        "fingerprint": "f3",
+        "nonce": "n27",
+        "produced_tick": 10,
+        "received_tick": null,
+        "sink": "archive",
+        "version": "v2"
+      }
+    ]
+  ],
+  "hypotheses": 96,
+  "maximal_masks": 2,
+  "minimum_additional_ternary_tests": 2,
+  "minimum_augmented_suite_size": 8,
+  "minimum_augmented_suites": [
+    [
+      "producer early, receipt late",
+      "exact boundary",
+      "wrong sink",
+      "wrong nonce",
+      "wrong fingerprint",
+      "coexisting conflicting and correct",
+      "extension 1",
+      "extension 2"
+    ],
+    [
+      "exact boundary",
+      "receiver early, producer late",
+      "wrong sink",
+      "wrong nonce",
+      "wrong fingerprint",
+      "coexisting conflicting and correct",
+      "extension 1",
+      "extension 2"
+    ]
+  ],
+  "semantic_upper_bound": 72,
+  "unique_coverage_masks": 20,
+  "unseparated_distinct_pairs": 108
+}

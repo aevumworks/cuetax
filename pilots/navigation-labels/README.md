@@ -131,3 +131,51 @@ can distinguish a *defined set* of plausible rules before removing prose.
 It does not measure agent effectiveness, prompt cost or real-world
 regression coverage. Retain a clause or add a new distinguishing test
 if the supplied observations do not uniquely identify the intended policy.
+
+## Repair the missing distinctions, then minimize the stronger suite
+
+The earlier 45 classes are not all of the distinguishable behavior in
+this finite rule menu. When wrong fingerprints are ignored, conflict
+precedence cannot affect the result: the evaluator never sets its
+corrupt flag. Consequently the 96 fully specified hypotheses have at
+most 72 distinct behaviors, even if any valid row list is supplied.
+
+The original ten-case suite contains nine signature groups with four
+distinct canonical policies each; the other 36 groups each contain
+one. Because one additional case returns only one of three verdicts,
+it cannot split a four-policy group into four. At least two new cases
+are necessary, even if the case contains many rows.
+
+We exhaustively evaluate 256 single-row candidates: both clock fields
+independently missing, below, exactly at, or above the cutoff, with
+sink, nonce, version and fingerprint each matching or not matching.
+The compact audit tracks the 108 distinct-semantic policy pairs that
+the existing cases fail to separate. Two new single-row tests suffice:
+
+- A matching identity and fingerprint with both clocks missing.
+- A matching identity and fingerprint with receive time missing and
+  production time exactly at the cutoff.
+
+Adding these to the original ten cases reaches 72 distinct signatures,
+matching the semantic upper bound. Thus equality of the extended
+signatures coincides with the specific equivalence in the evaluator,
+for the finite policy menu. The two-case extension is minimal by the
+three-verdict lower bound. Exhaustive minimization of the resulting
+12 cases yields two eight-case suites preserving all 72 classes, one
+more case than the prior seven-case minimum that preserved only 45.
+
+```sh
+python3 -B extend_suite.py | diff -u extension-observed.json -
+python3 -B -m unittest test_extend_suite -v
+```
+
+The [observed report](extension-observed.json) contains the full
+candidate rows and eight-case sets. An independent pair oracle
+verifies all 2,556 pairs of distinct augmented signatures and confirms
+no seven-case subset of the augmented twelve suffices.
+
+This is a proof about the existing synthetic evaluator and its
+enumerated policy menu, not a general protocol-verification method.
+It does not assert that prose is never necessary, or that these cases
+cover defects outside the modeled rule choices. No new agent trial
+was conducted.
