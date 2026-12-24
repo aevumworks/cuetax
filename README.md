@@ -46,6 +46,8 @@ Calibration checks reject an unchanged submission, a source-only edit, an artifa
 
 [Executable documentation qualification](pilots/shell-fences/README.md): an actual public shell-fence syntax regression and one-line control, using established parsers without running the commands. No agent treatment comparison.
 
+[Python fence execution-context qualification](pilots/python-fences/README.md): ordinary-script compilation and explicit top-level-await context distinguish real Markdown examples without running them.
+
 [Python support-floor qualification](pilots/python-floor/README.md): actual published wheel metadata and an offline resolver check distinguish an advertised Python target from a selected dependency that rejects it. No package code is run.
 
 ## Experiment boundary
