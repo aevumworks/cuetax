@@ -44,6 +44,8 @@ still fails the exact-byte rubric; alignment is not a second score.
 
 Calibration checks reject an unchanged submission, a source-only edit, an artifact-only edit, stale generated content and unrelated changes. It accepts the correct synchronized submission. The README-only control rejects unrelated web output changes. This intentionally narrow exact-byte rubric is suitable for these two single-literal tasks, not a general equivalence checker; it does not run a browser or infer whether a different implementation is behaviorally equivalent.
 
+[Executable documentation qualification](pilots/shell-fences/README.md): an actual public shell-fence syntax regression and one-line control, using established parsers without running the commands. No agent treatment comparison.
+
 ## Experiment boundary
 
 `study.json` describes the three conditions. The A/B contrast tests preloading an otherwise available note; B/C tests availability. The same CI feedback follows the first submission in all three. A valid pilot needs externally verified isolation, fresh agent sessions and recorded file/tool exposure before scoring. Git worktrees alone are not a sandbox. Record exact measured exposure or report it as unknown. Do not interpret three runs per cell as sufficient to delete docs or generalize. A separate two-submission [workflow smoke test](FEASIBILITY.md) validates handoff and grading only; no treatment effects are estimated.
