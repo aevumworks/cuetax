@@ -1,0 +1,165 @@
+{
+  "scope_files": 28,
+  "scope_source_bytes": 110524,
+  "min_inline_bytes": 40,
+  "cross_file_duplicate_groups": 1,
+  "repeated_inline_occurrence_bytes": 135,
+  "files": [
+    {
+      "file": "skills/google-antigravity-sdk/SKILL.md",
+      "source_bytes": 8549,
+      "paragraphs": 42
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/agent_skills.md",
+      "source_bytes": 1620,
+      "paragraphs": 7
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/app_data_dir_override.md",
+      "source_bytes": 1028,
+      "paragraphs": 3
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/budget_limits.md",
+      "source_bytes": 3364,
+      "paragraphs": 13
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/cancellation.md",
+      "source_bytes": 2102,
+      "paragraphs": 7
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/compaction.md",
+      "source_bytes": 1478,
+      "paragraphs": 4
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/custom_tool.md",
+      "source_bytes": 3770,
+      "paragraphs": 7
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/customizing_retries.md",
+      "source_bytes": 2631,
+      "paragraphs": 8
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/hello_world.md",
+      "source_bytes": 2666,
+      "paragraphs": 15
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/hooks.md",
+      "source_bytes": 4324,
+      "paragraphs": 12
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/local_models.md",
+      "source_bytes": 6202,
+      "paragraphs": 18
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/mcp_tools.md",
+      "source_bytes": 4233,
+      "paragraphs": 9
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/multimodal.md",
+      "source_bytes": 1845,
+      "paragraphs": 4
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/periodic_trigger.md",
+      "source_bytes": 2749,
+      "paragraphs": 1
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/persistence.md",
+      "source_bytes": 1448,
+      "paragraphs": 3
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/persona_config.md",
+      "source_bytes": 2249,
+      "paragraphs": 6
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/structured_output.md",
+      "source_bytes": 1378,
+      "paragraphs": 3
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/subagents.md",
+      "source_bytes": 3329,
+      "paragraphs": 6
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/web_tools.md",
+      "source_bytes": 2206,
+      "paragraphs": 5
+    },
+    {
+      "file": "skills/google-antigravity-sdk/examples/getting_started/workflows.md",
+      "source_bytes": 5445,
+      "paragraphs": 7
+    },
+    {
+      "file": "skills/google-antigravity-sdk/references/agent_configuration.md",
+      "source_bytes": 13057,
+      "paragraphs": 43
+    },
+    {
+      "file": "skills/google-antigravity-sdk/references/architecture.md",
+      "source_bytes": 3354,
+      "paragraphs": 19
+    },
+    {
+      "file": "skills/google-antigravity-sdk/references/built_in_tools.md",
+      "source_bytes": 3664,
+      "paragraphs": 7
+    },
+    {
+      "file": "skills/google-antigravity-sdk/references/error_handling.md",
+      "source_bytes": 3409,
+      "paragraphs": 13
+    },
+    {
+      "file": "skills/google-antigravity-sdk/references/local_models.md",
+      "source_bytes": 7821,
+      "paragraphs": 32
+    },
+    {
+      "file": "skills/google-antigravity-sdk/references/mcp_integration.md",
+      "source_bytes": 5907,
+      "paragraphs": 18
+    },
+    {
+      "file": "skills/google-antigravity-sdk/references/observability.md",
+      "source_bytes": 2980,
+      "paragraphs": 9
+    },
+    {
+      "file": "skills/google-antigravity-sdk/references/safety_policies.md",
+      "source_bytes": 7716,
+      "paragraphs": 36
+    }
+  ],
+  "duplicates": [
+    {
+      "inline_content_bytes": 135,
+      "occurrences": [
+        {
+          "file": "skills/google-antigravity-sdk/examples/getting_started/app_data_dir_override.md",
+          "line": 12
+        },
+        {
+          "file": "skills/google-antigravity-sdk/references/agent_configuration.md",
+          "line": 228
+        }
+      ],
+      "repeated_occurrence_bytes": 135
+    }
+  ]
+}

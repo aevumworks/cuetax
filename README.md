@@ -44,6 +44,8 @@ still fails the exact-byte rubric; alignment is not a second score.
 
 Calibration checks reject an unchanged submission, a source-only edit, an artifact-only edit, stale generated content and unrelated changes. It accepts the correct synchronized submission. The README-only control rejects unrelated web output changes. This intentionally narrow exact-byte rubric is suitable for these two single-literal tasks, not a general equivalence checker; it does not run a browser or infer whether a different implementation is behaviorally equivalent.
 
+[Declared instruction inventory](pilots/inventory/README.md): on 28 public SDK skill documents, a conservative exact-paragraph check finds little literal repetition. This is a negative control, not a deletion rule or context-cost measurement.
+
 [Executable documentation qualification](pilots/shell-fences/README.md): an actual public shell-fence syntax regression and one-line control, using established parsers without running the commands. No agent treatment comparison.
 
 [Python fence execution-context qualification](pilots/python-fences/README.md): ordinary-script compilation and explicit top-level-await context distinguish real Markdown examples without running them.
