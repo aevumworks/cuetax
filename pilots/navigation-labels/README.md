@@ -215,3 +215,37 @@ The audit separates duplicate full signatures from distinctions that
 become ambiguous only after omissions. For a real CI suite, keep
 explicit evidence that required checks actually ran; do not automatically
 remove a rule or test based on these synthetic counts.
+
+### Distinct mixed cases can repair the single-omission gap
+
+The single-row catalog from the earlier extension contains 256 rows.
+Together with the ten original tests, it gives 153 distinct outcome
+columns on the 72 semantic classes. Yet 24 class pairs differ in only
+one column; all differ solely in conflict precedence. A correct row
+and a conflicting row must coexist to reveal this interaction.
+
+We enumerate all 16,384 two-row candidates with opposite fingerprint
+match statuses. Same-kind pairs cannot reveal precedence. To avoid
+counting a repeat of the same semantic test as redundancy, discard a
+column if its verdicts on all 72 classes equal an existing column.
+There are 119 nonempty distinct coverage masks for the fragile pairs.
+No single new distinct column separates all 24 pairs. Two suffice:
+one mixed case with receive time absent and production time early,
+and the reverse clock pattern. They add two distinct outcome columns
+and each covers 18 of the 24 pairs, with twelve in common.
+
+The resulting 155-column catalog distinguishes all 72 classes even
+when any one column is absent. An independent direct-projection
+check verifies all 155 omissions, rather than relying only on the
+pairwise-distance calculation.
+
+```sh
+python -B mixed_resilience.py | diff -u mixed-resilience-observed.json -
+python -B -m unittest test_mixed_resilience -v
+```
+
+The two-case extension is minimal **within the enumerated two-row
+catalog and distinct-column rule**, not a minimum-size robust overall
+suite. It is a finite toy proof, not evidence that real CI failures
+are statistically independent, that all policies outside the menu
+are covered, or that agents can safely ignore prose.

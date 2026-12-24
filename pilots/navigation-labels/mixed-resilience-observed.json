@@ -1,0 +1,56 @@
+{
+  "class_pairs": 2556,
+  "distinct_extended_outcome_columns": 155,
+  "distinct_starting_outcome_columns": 153,
+  "minimum_extended_pairwise_distance": 2,
+  "minimum_extension_size_in_catalog": 2,
+  "new_nonzero_fragility_masks": 119,
+  "one_new_distinct_column_suffices": false,
+  "one_test_pairs_differ_only_in_precedence": true,
+  "original_and_single_row_cases": 266,
+  "selected_two_row_cases": [
+    [
+      {
+        "cut": 10,
+        "fingerprint": "different",
+        "nonce": "n27",
+        "produced_tick": 9,
+        "received_tick": null,
+        "sink": "archive",
+        "version": "v2"
+      },
+      {
+        "cut": 10,
+        "fingerprint": "f3",
+        "nonce": "n27",
+        "produced_tick": 9,
+        "received_tick": null,
+        "sink": "archive",
+        "version": "v2"
+      }
+    ],
+    [
+      {
+        "cut": 10,
+        "fingerprint": "different",
+        "nonce": "n27",
+        "produced_tick": null,
+        "received_tick": 9,
+        "sink": "archive",
+        "version": "v2"
+      },
+      {
+        "cut": 10,
+        "fingerprint": "f3",
+        "nonce": "n27",
+        "produced_tick": null,
+        "received_tick": 9,
+        "sink": "archive",
+        "version": "v2"
+      }
+    ]
+  ],
+  "semantic_classes": 72,
+  "starting_pairs_at_distance_one": 24,
+  "two_row_candidates_checked": 16384
+}
