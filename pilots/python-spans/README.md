@@ -67,3 +67,7 @@ context an agent needs, how many tokens can be saved, or whether an
 AST-aware tool will improve task performance. No upstream code is
 modified, no contributor request is made, and no source snippets
 are bundled.
+
+[Static token-cost follow-up](TOKEN-COST.md): measure literal source
+costs under explicit per-definition and per-file read scenarios using
+one real tokenizer, without claiming model context or task quality.
