@@ -85,3 +85,38 @@ def measure(repo):
 if __name__ == "__main__":
     print(json.dumps([measure(Path(p)) for p in sys.argv[1:]],indent=2))
 ```
+
+## Reusable, independently checked definition reader
+
+The existing [Python span qualification](../python-spans/README.md)
+found that the decorator expression's AST start may be after its lexical
+`@` marker and that a Unicode line separator inside a string is not a
+Python physical line. Rather than ship the measurement's simpler
+decorator span as a reader, this pilot reuses the tested lexical
+marker policy and verifies each selected fragment by parsing and
+comparing its AST with the original definition.
+
+From the CueTax checkout:
+
+    python pilots/python-spans/definition_read.py /path/to/file.py --list
+    python pilots/python-spans/definition_read.py /path/to/file.py --name Class.method
+    python pilots/python-spans/definition_read.py /path/to/file.py --name Class.method --line 42
+
+The list shows AST-qualified function names and physical positions;
+the selected result includes normalized-LF source and a SHA-256
+of the original file bytes. The exact `def` line disambiguates repeated
+names, including conditional definitions. The reader supports nested and
+async functions and Python source encoding declarations. Missing,
+ambiguous or structurally unverified selection exits 2 without source
+output. The input must be one explicitly selected Python file (up to
+1 MiB); keep source output private where necessary. The reader never
+imports or executes the selected Python code. This is not a sandbox,
+a dependency resolver, an edit tool or a task-completion guarantee.
+
+Actual replay over the exact three pinned snapshots: 361, 227 and 132
+functions were all returned with AST-equal fragments; there were zero
+changes to the earlier measured start lines on these corpora. The
+synthetic parenthesized-decorator counterexample requires the lexical
+marker and passed. The 14 local Python span tests passed, including
+five new CLI/selection tests. The aggregate pilot runner now requires
+at least 14 tests in this existing pilot.

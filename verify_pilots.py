@@ -12,7 +12,7 @@ REQUIRED_MINIMUM = {
     "pilots/navigation-labels": 14,
     "pilots/python-fences": 5,
     "pilots/python-floor": 2,
-    "pilots/python-spans": 9,
+    "pilots/python-spans": 14,
     "pilots/shell-fences": 5,
 }
 REPORT_PREFIX="CUE_TEST_SUMMARY "
