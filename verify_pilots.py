@@ -7,6 +7,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parent
 REQUIRED_MINIMUM = {
+    "pilots/ast-read-boundaries": 4,
     "pilots/go-command-scope": 1,
     "pilots/inventory": 3,
     "pilots/navigation-labels": 14,

@@ -156,3 +156,54 @@ def main():
 if __name__=="__main__":
     main()
 ```
+
+## Offline receipt checker
+
+The reusable `range_receipt.py` command accepts a JSON object with
+one request and a list of externally declared delivered-range
+records. It does not read the named source path or maintain a cache.
+
+```json
+{
+  "request": {
+    "reader": "A", "epoch": "1", "path": "demo.py",
+    "source_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "start_line": 1, "end_line": 6
+  },
+  "delivered": [
+    {
+      "reader": "A", "epoch": "1", "path": "demo.py",
+      "source_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "start_line": 1, "end_line": 2
+    },
+    {
+      "reader": "A", "epoch": "1", "path": "demo.py",
+      "source_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "start_line": 4, "end_line": 6
+    }
+  ]
+}
+```
+
+    python pilots/ast-read-boundaries/range_receipt.py request.json
+
+This invented receipt reports `missing_ranges: [[3,3]]` and
+`covered_by_declared_receipts: false`. A fully covered requested
+interval exits 0; any gap exits 1; malformed input or unsupported
+budget exits 2. Intervals are inclusive one-based physical lines.
+All four identity fields must match exactly; the path is an opaque
+caller-defined identity, not normalized or opened. Duplicate member
+names are rejected. The limits are 4,096 delivered receipts, 2 MiB
+JSON input, and positions at most 1,000,000.
+
+The checker reports only coverage **given the caller's declarations**,
+not actual source possession, reader memory, a verified hash, implicit
+whole-file delivery, or permission to omit code. The application must
+supply truthful receipts, a stable path namespace, and invalidate the
+epoch when its retention evidence is no longer known.
+
+Four local tests pass, including 32,802 comparisons of small interval
+sets against an independent explicit line-set oracle, mixed identity
+refusal, gaps/adjacency and malformed input. The aggregate pilot
+runner requires all four tests. No source file or receipt input is
+modified.
