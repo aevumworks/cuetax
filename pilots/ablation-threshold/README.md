@@ -49,3 +49,61 @@ ties, score order, threshold monotonicity and invalid input.
 cd pilots/ablation-threshold
 python -m unittest -v
 ```
+
+## The same budget, randomized triplets
+
+If the nine runs are actually assigned in three independent blocks,
+with one session per arm in each, the assignment space is smaller but
+not equivalent to the unblocked design. Preregister the task, rubric,
+session conditions, and assignment mechanism. Randomize which fresh
+session gets A, B or C independently within each block, then retain
+the assignment log separately from blind grading.
+
+For illustration, fix the global statistic before collecting scores:
+
+`T = max(sum(A - C), sum(B - C))`
+
+Under the sharp no-effect null and uniform independent permutations
+within each block, enumerate all six orderings per block, retaining
+multiplicity when scores tie. Count assignments with T at least the
+observed T; divide by the exact assignment count. This is a one-sided
+global test for the maximum of the two contrasts, **not** two
+arm-specific significance tests. It cannot identify the better arm.
+
+The tool accepts 1–6 blocks, integer scores 0–8, and a separate
+integer practical median cutoff (default 2).
+
+```sh
+python pilots/ablation-threshold/blocked_audit.py '[[8,6,4],[7,5,3],[6,4,2]]'
+python pilots/ablation-threshold/blocked_audit.py '[[8,6,4],[5,7,3],[4,6,2]]'
+```
+
+| Invented A/B/C triplets | At least observed / assignments | Global exact p |
+| --- | ---: | ---: |
+| (8,6,4), (7,5,3) | 2 / 36 | 1/18 |
+| (8,6,4), (7,5,3), (6,4,2) | 2 / 216 | 1/108 |
+| (8,6,4), (7,5,3), (8,8,8) | 12 / 216 | 1/18 |
+| (8,6,4), (5,7,3), (4,6,2) | 14 / 216 | 7/108 |
+| Three (8,8,8) triplets | 216 / 216 | 1 |
+
+In the fourth case both A and B cross the two-point median threshold,
+yet even the global test does not meet a hypothetical predeclared
+0.05 cutoff. Two complete triplets cannot reach that cutoff under this
+statistic: swapping A and B in every block gives an equally extreme
+distinct assignment, so the minimum possible p is at least 2/36. An
+all-ceiling block adds six equiprobable permutations without changing
+the statistic or its p-value. These are synthetic fixed-score
+calibrations, not measured AI effects or a prospective power estimate.
+
+Independent assignment enumeration over all 729 two-triplet score
+arrays with values in {0,1,2} verified the counts and the attainable
+minimum 2/36. The controls also verify score ties, offsets within a
+block, symmetric arm labels and cutoff/evidence disagreement.
+
+This design must be used prospectively: results from earlier
+nonrandomized pilots cannot be retroactively treated as randomized
+blocks. A nonrejection does not demonstrate equivalence or justify
+deleting instructions. Pretest the rubric for score ceilings and
+report uncertainty separately from practical effect size; preserve
+the blind score and exposure audit. If arm-specific evidence matters,
+prespecify an appropriate contrast or perform fresh confirmation.
