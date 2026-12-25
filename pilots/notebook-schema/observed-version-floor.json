@@ -1,0 +1,185 @@
+{
+  "summary": {
+    "examined": 29,
+    "first_linked_static_fps": "2.18.0",
+    "previous_examined": "2.17.0",
+    "continuous_through_end": true,
+    "direct_fps_declared_versions": []
+  },
+  "wheels": [
+    {
+      "version": "2.9.0",
+      "wheel_sha256": "2a79e2b08e8439f5f25c2b42f98e3f3e8ea4be9c9265f5d7321580dbaf2764f4",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": false
+    },
+    {
+      "version": "2.10.0",
+      "wheel_sha256": "d5350311567ae660c24cbc1752aee4b3d660f89c0106d2dcd2a69978c35afe1e",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": false
+    },
+    {
+      "version": "2.11.0",
+      "wheel_sha256": "5bc8186100e1d34d691fbe0cba392b7e04e98d286ca952323a6672d054accf95",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": false
+    },
+    {
+      "version": "2.12.0",
+      "wheel_sha256": "d383b7a158cb45b457a6924c69b3856409cd999564592527911d290cde83cc30",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": false
+    },
+    {
+      "version": "2.12.1",
+      "wheel_sha256": "686d5ec39bda345151d3ed1bac3915f01f49138b1ea519af2eb98f11cc55ebc4",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": false
+    },
+    {
+      "version": "2.13.0",
+      "wheel_sha256": "e1fd408db6864ac12f23eb7634df670934020c918112f4f886e5609d26dd92d3",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": false
+    },
+    {
+      "version": "2.14.0",
+      "wheel_sha256": "ae7172cdd35695189b516b33a878e4132e5daa2dbc03a5b44cddfa8a82fad664",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": false
+    },
+    {
+      "version": "2.15.0",
+      "wheel_sha256": "f322a94c3c1ddb1b1cc536086708f5f8e13101347d062f63dcd7947b598c1d16",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": false
+    },
+    {
+      "version": "2.16.0",
+      "wheel_sha256": "f9eda6a7a3dd4491a0d2253c4bdd4536462d63838ed3f1b0e4fb9a0eb8f43331",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": false
+    },
+    {
+      "version": "2.17.0",
+      "wheel_sha256": "a4835563c60aee646c9c4b261c507aa4a624710d25017012d20dc65abf3d9a54",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": false
+    },
+    {
+      "version": "2.18.0",
+      "wheel_sha256": "4c5e60ccaed3ed35ac2ee81e87c5bebf7280cd49b81526d872a526e97ce25f46",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.18.1",
+      "wheel_sha256": "36a5949233e64a60f6cc4521bff7a76b7c569d0aa227bbe9fa642213b8a3a3b2",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.19.0",
+      "wheel_sha256": "36e0326dd886b52ef765be4c46042732b46b21f637abbe060e3db7c3de23974c",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.20.0",
+      "wheel_sha256": "49bddeccd29a4e6bf1706c5de67735f7115f537f08b6c36a70b8023c99399095",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.21.0",
+      "wheel_sha256": "36b575034be46a03acd603a852e22a6359f2cdd6b26bb1d65d9b7e0cc7ab3648",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.22.0",
+      "wheel_sha256": "c514001c45470cc0a942440ae1b8215445d12bfb6c373aac94637127e1f74ec6",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.23.0",
+      "wheel_sha256": "1e63211d44d188b8069c2b354d92b9bde25c1e821513fdbe1948b7c0d9f6b922",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.24.0",
+      "wheel_sha256": "59e5f2d88bc2d6ed04aa1aa14cb5629090cfe9458401745e620b24d1fe9893d7",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.25.0",
+      "wheel_sha256": "2e8f3a5f76ed00d5ffc3153f6089bc7d3511054eed53ad9cfc6095a7dc59b028",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.26.0",
+      "wheel_sha256": "a9d963900d12c6dee8fb730c87c64d06b8a29c1e3d649137d4b89560c3424776",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.27.0",
+      "wheel_sha256": "44940e99d5d49432bb5e4fe3bd8ac9906e75162d051ca74af63b733fb5632382",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.28.0",
+      "wheel_sha256": "cdee15e2fbfea08ea61bce6e5bfbb3301db4bd13a52dccfa8c8d1167e37ca1cc",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.29.0",
+      "wheel_sha256": "7adda55cb6746fb46d38ad3202c3372840b96eede964b5fb3df1469cd4998570",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.30.0",
+      "wheel_sha256": "d59236ca3d5cbb93add212069d363d51eeea31b3628358f519b6a1d8f4bf43b4",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.30.1",
+      "wheel_sha256": "1bb8961c60f7100439a45067a32764a18da0f8d0f95954ffc777d1f8225a2469",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.31.0",
+      "wheel_sha256": "c87b9d495a24b09dedb29b852a201bea69ecd0b3f6c2561dc68f4055451b1b90",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.32.0",
+      "wheel_sha256": "cf71a629df18510cd837cacb4843b38a2db6834c69eb93963a0d8ee4d657b725",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.33.0",
+      "wheel_sha256": "f3f8ab696b35caf95c222e05268740c1ccd6934257890506be73b126150d3b14",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    },
+    {
+      "version": "2.34.0",
+      "wheel_sha256": "a4cb02aebc4c357f863d2938132f0e3f7967fc5e00b8a4078673f68aad340665",
+      "direct_fps_declared": false,
+      "linked_static_fps_declared": true
+    }
+  ]
+}

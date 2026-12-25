@@ -70,7 +70,7 @@ Wheel SHA-256 values for the exact local evidence:
 ## Separate runtime replay: static absence does not predict wire behavior
 
 The static checker above never imports a wheel. In this **separate**
-controlled experiment, five installed SDK versions executed their real
+controlled experiment, seven installed SDK versions executed their real
 Interactions request construction against an in-process mock transport.
 Both sync and async clients were supplied mock transports and the
 Python socket connection/DNS functions were blocked during the replay.
@@ -78,7 +78,7 @@ The model, API key and media URL were fictional; the mock always
 returned a synthetic error. No service, media download or actual API
 request was made.
 
-Run only in an isolated Python environment with one of the five
+Run only in an isolated Python environment with one of the seven
 explicitly sampled versions of google-genai installed. For example:
 
 ```sh
@@ -98,18 +98,20 @@ tenacity 9.1.4, requests 2.34.2; HTTPX 0.28.1 for 2.x and HTTPX2
 | --- | --- | --- | --- |
 | 2.9.0 | rejected locally | omitted | omitted |
 | 2.11.0 | rejected locally | omitted | omitted |
+| 2.17.0 | rejected locally | omitted | omitted |
+| 2.18.0 | rejected locally | omitted | retained |
 | 2.34.0 | rejected locally | omitted | retained |
 | 3.0.0 | rejected locally | retained | retained |
 | 3.12.0 | rejected locally | retained | retained |
 
 All three video-block variants reached the fake transport once on
 each version. The old top-level keyword was rejected before the mock
-in all five. The plain control never contained a sampling setting.
-The direct-field variant's serialized setting disappears in three
+in all seven. The plain control never contained a sampling setting.
+The direct-field variant's serialized setting disappears in all five
 sampled 2.x versions, even though the call reaches the mock; two
 sampled 3.x versions preserve that undeclared field. The correct
 nested spelling, according to the current published guide, survives
-serialization in the three later sampled wheels.
+serialization in four sampled wheels starting at the verified boundary below.
 
 See the [actual observed records](observed-mock-requests.json).
 This clarifies **why** both the static contract and actual SDK replay
@@ -119,3 +121,47 @@ does not establish backend acceptance or effect on model sampling.
 The synthetic mock error is deliberate, not an observed service
 failure. This optional runtime experiment is not part of the
 dependency-free static pilot or its strict default CI suite.
+
+
+## Resolve the advertised dependency floor, rather than guess it
+
+The initial five-wheel sample did not identify when the documented
+nested form first appeared. A separate repeatable inventory now
+examines **all 29 stable releases** in the explicitly bounded
+google-genai 2.9.0–2.34.0 range listed by the package index on
+December 26, 2026: each minor release and the three patch releases
+2.12.1, 2.18.1 and 2.30.1. It requires all 29 local wheel files and
+checks their embedded package/version metadata. No SDK code executes
+during this inventory.
+
+```sh
+python -c "from version_floor import VERSIONS; print(' '.join(VERSIONS))"
+# Download those exact wheels independently, without dependencies, to wheels/.
+python version_floor.py wheels/
+```
+
+The [recorded complete matrix](observed-version-floor.json) contains
+the SHA-256 of every wheel. The checker follows the generated
+VideoContentParam.processing annotation through ProcessingParam and
+MediaProcessingParam to StaticMediaProcessingParam, and checks its
+fps field. The result:
+
+- 2.9.0–2.17.0: no linked static fps declaration (10 releases).
+- 2.18.0–2.34.0: linked static fps declaration in all 19 releases.
+- None of the 29 declares a direct fps field on the video block.
+
+The boundary is independently corroborated by actual **2.17.0 and
+2.18.0** SDK mock-transport runs added to the previous experiment
+(28 total runtime controls across seven explicitly tested versions).
+In 2.17.0 the nested setting disappears before the mock transport;
+in 2.18.0 the same named field survives, with the direct field
+still omitted. Both reject the obsolete top-level keyword before
+the mock.
+
+Within the specified stable-release range, 2.18.0 is thus the first
+version with this exact linked declaration, and the two boundary
+versions differ in actual serialization. A sample intended to use
+the documented nested form should not claim the earlier 2.9.0
+dependency floor is sufficient for that local behavior. This does
+not establish the minimum backend-compatible SDK for arbitrary
+models, prereleases, later package versions or other features.

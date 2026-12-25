@@ -23,9 +23,9 @@ def video_blocks(value):
 
 def replay():
     sdk_version = version("google-genai")
-    tested_versions = {"2.9.0", "2.11.0", "2.34.0", "3.0.0", "3.12.0"}
+    tested_versions = {"2.9.0", "2.11.0", "2.17.0", "2.18.0", "2.34.0", "3.0.0", "3.12.0"}
     if sdk_version not in tested_versions:
-        raise ValueError("choose one of the five explicitly tested SDK versions")
+        raise ValueError("choose one of the seven explicitly tested SDK versions")
     transport_name = "httpx2" if sdk_version.startswith("3.") else "httpx"
     http = import_module(transport_name)
     result = []
@@ -86,7 +86,7 @@ def replay():
                 asyncio.run(amock.aclose())
     expected_direct = 2 if sdk_version.startswith("3.") else None
     expected_processing = ({"type": "static", "fps": 2.0}
-                           if sdk_version in {"2.34.0", "3.0.0", "3.12.0"} else None)
+                           if sdk_version in {"2.18.0", "2.34.0", "3.0.0", "3.12.0"} else None)
     expected = [
         {"case": "plain", "outcome": "reached_mock", "direct_fps": None, "processing": None},
         {"case": "direct", "outcome": "reached_mock", "direct_fps": expected_direct, "processing": None},
