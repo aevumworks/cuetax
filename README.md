@@ -72,6 +72,8 @@ Calibration checks reject an unchanged submission, a source-only edit, an artifa
 
 [Python support-floor qualification](pilots/python-floor/README.md): actual published wheel metadata and an offline resolver check distinguish an advertised Python target from a selected dependency that rejects it. No package code is run.
 
+[Three-arm threshold audit](pilots/ablation-threshold/README.md): exactly enumerate chance threshold crossings for a fixed score pool under balanced random assignment. A two-point median cutoff alone does not control uncertainty.
+
 ## Experiment boundary
 
 `study.json` describes the three conditions. The A/B contrast tests preloading an otherwise available note; B/C tests availability. The same CI feedback follows the first submission in all three. A valid pilot needs externally verified isolation, fresh agent sessions and recorded file/tool exposure before scoring. Git worktrees alone are not a sandbox. Record exact measured exposure or report it as unknown. Do not interpret three runs per cell as sufficient to delete docs or generalize. A separate two-submission [workflow smoke test](FEASIBILITY.md) validates handoff and grading only; no treatment effects are estimated.
