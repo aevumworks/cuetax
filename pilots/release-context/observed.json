@@ -1,0 +1,23 @@
+{
+  "wheel_inventory": {
+    "batchreceipt.py": true,
+    "fixture.py": false,
+    "example.json": false
+  },
+  "source_demo": {
+    "exit": 1,
+    "producer_exit": 0,
+    "retry_candidates": [
+      "b"
+    ]
+  },
+  "source_command_in_installed_context": {
+    "exit": 2,
+    "stage_created": false
+  },
+  "installed_console_demo": {
+    "exit": 0,
+    "demo_ok": true
+  },
+  "module_origin_verified_in_venv": true
+}

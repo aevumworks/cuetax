@@ -72,6 +72,8 @@ Calibration checks reject an unchanged submission, a source-only edit, an artifa
 
 [Python support-floor qualification](pilots/python-floor/README.md): actual published wheel metadata and an offline resolver check distinguish an advertised Python target from a selected dependency that rejects it. No package code is run.
 
+[Release-context qualification](pilots/release-context/README.md): an exact public release wheel and source ZIP demonstrate why a documented command needs explicit checkout/installed context and expected result, not just valid syntax.
+
 [Three-arm threshold audit](pilots/ablation-threshold/README.md): exactly enumerate chance threshold crossings for a fixed score pool under balanced random assignment. A two-point median cutoff alone does not control uncertainty.
 
 ## Experiment boundary
