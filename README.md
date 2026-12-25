@@ -94,3 +94,8 @@ The relevant source, build assets and documentation are from [aevumworks/Handoff
 the seven-test separating minimum leaves 105 class pairs dependent on
 one test, versus 84 in the original ten. Even all ten do not guarantee
 separation when a required check is absent.
+
+[Notebook schema qualification](pilots/notebook-schema/README.md): three
+public Gemini notebook revisions and five SDK wheels, comparing a
+literal example's field nesting against declared generated types.
+No notebook code, SDK package code or API calls executed.
