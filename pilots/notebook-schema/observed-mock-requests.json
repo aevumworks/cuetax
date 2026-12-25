@@ -1,0 +1,156 @@
+[
+  {
+    "sdk": "2.9.0",
+    "transport": "httpx",
+    "transport_version": "0.28.1",
+    "cases": [
+      {
+        "case": "plain",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": null
+      },
+      {
+        "case": "direct",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": null
+      },
+      {
+        "case": "nested",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": null
+      },
+      {
+        "case": "legacy_top_level",
+        "outcome": "rejected_before_mock"
+      }
+    ]
+  },
+  {
+    "sdk": "2.11.0",
+    "transport": "httpx",
+    "transport_version": "0.28.1",
+    "cases": [
+      {
+        "case": "plain",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": null
+      },
+      {
+        "case": "direct",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": null
+      },
+      {
+        "case": "nested",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": null
+      },
+      {
+        "case": "legacy_top_level",
+        "outcome": "rejected_before_mock"
+      }
+    ]
+  },
+  {
+    "sdk": "2.34.0",
+    "transport": "httpx",
+    "transport_version": "0.28.1",
+    "cases": [
+      {
+        "case": "plain",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": null
+      },
+      {
+        "case": "direct",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": null
+      },
+      {
+        "case": "nested",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": {
+          "fps": 2.0,
+          "type": "static"
+        }
+      },
+      {
+        "case": "legacy_top_level",
+        "outcome": "rejected_before_mock"
+      }
+    ]
+  },
+  {
+    "sdk": "3.0.0",
+    "transport": "httpx2",
+    "transport_version": "2.18.2",
+    "cases": [
+      {
+        "case": "plain",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": null
+      },
+      {
+        "case": "direct",
+        "outcome": "reached_mock",
+        "direct_fps": 2,
+        "processing": null
+      },
+      {
+        "case": "nested",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": {
+          "fps": 2.0,
+          "type": "static"
+        }
+      },
+      {
+        "case": "legacy_top_level",
+        "outcome": "rejected_before_mock"
+      }
+    ]
+  },
+  {
+    "sdk": "3.12.0",
+    "transport": "httpx2",
+    "transport_version": "2.18.2",
+    "cases": [
+      {
+        "case": "plain",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": null
+      },
+      {
+        "case": "direct",
+        "outcome": "reached_mock",
+        "direct_fps": 2,
+        "processing": null
+      },
+      {
+        "case": "nested",
+        "outcome": "reached_mock",
+        "direct_fps": null,
+        "processing": {
+          "fps": 2.0,
+          "type": "static"
+        }
+      },
+      {
+        "case": "legacy_top_level",
+        "outcome": "rejected_before_mock"
+      }
+    ]
+  }
+]

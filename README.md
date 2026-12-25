@@ -98,4 +98,5 @@ separation when a required check is absent.
 [Notebook schema qualification](pilots/notebook-schema/README.md): three
 public Gemini notebook revisions and five SDK wheels, comparing a
 literal example's field nesting against declared generated types.
-No notebook code, SDK package code or API calls executed.
+The static check executes no notebook or SDK code. A separate optional
+mock-transport replay captures field serialization without external calls.

@@ -65,3 +65,57 @@ Wheel SHA-256 values for the exact local evidence:
 - `google_genai-2.9.0-py3-none-any.whl`: `2a79e2b08e8439f5f25c2b42f98e3f3e8ea4be9c9265f5d7321580dbaf2764f4`
 - `google_genai-3.0.0-py3-none-any.whl`: `af56a7754312c3a4a562e100160d05b701d03d5f49101e6c85796694a789ae07`
 - `google_genai-3.12.0-py3-none-any.whl`: `5e4568139b26829212b5925462a3d3d17d76f68958289b44575a9c80fb01103c`
+
+
+## Separate runtime replay: static absence does not predict wire behavior
+
+The static checker above never imports a wheel. In this **separate**
+controlled experiment, five installed SDK versions executed their real
+Interactions request construction against an in-process mock transport.
+Both sync and async clients were supplied mock transports and the
+Python socket connection/DNS functions were blocked during the replay.
+The model, API key and media URL were fictional; the mock always
+returned a synthetic error. No service, media download or actual API
+request was made.
+
+Run only in an isolated Python environment with one of the five
+explicitly sampled versions of google-genai installed. For example:
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install google-genai==3.12.0
+python mock_replay.py
+```
+
+The script captures only whether a synthetic request reached the mock
+and the two relevant video fields, asserting the recorded result for
+that version. Actual Python 3.12.16, Pydantic 2.13.4, google-auth 2.63.7,
+tenacity 9.1.4, requests 2.34.2; HTTPX 0.28.1 for 2.x and HTTPX2
+2.18.2 for 3.x.
+
+| SDK | Top-level legacy video_metadata | Direct video fps | Nested processing.fps |
+| --- | --- | --- | --- |
+| 2.9.0 | rejected locally | omitted | omitted |
+| 2.11.0 | rejected locally | omitted | omitted |
+| 2.34.0 | rejected locally | omitted | retained |
+| 3.0.0 | rejected locally | retained | retained |
+| 3.12.0 | rejected locally | retained | retained |
+
+All three video-block variants reached the fake transport once on
+each version. The old top-level keyword was rejected before the mock
+in all five. The plain control never contained a sampling setting.
+The direct-field variant's serialized setting disappears in three
+sampled 2.x versions, even though the call reaches the mock; two
+sampled 3.x versions preserve that undeclared field. The correct
+nested spelling, according to the current published guide, survives
+serialization in the three later sampled wheels.
+
+See the [actual observed records](observed-mock-requests.json).
+This clarifies **why** both the static contract and actual SDK replay
+matter: a missing declaration alone cannot tell whether a field is
+rejected, discarded, or forwarded. The 3.x direct-field behavior
+does not establish backend acceptance or effect on model sampling.
+The synthetic mock error is deliberate, not an observed service
+failure. This optional runtime experiment is not part of the
+dependency-free static pilot or its strict default CI suite.
