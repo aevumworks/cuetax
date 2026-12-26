@@ -7,7 +7,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parent
 REQUIRED_MINIMUM = {
-    "pilots/ablation-threshold": 14,
+    "pilots/ablation-threshold": 16,
     "pilots/ast-read-boundaries": 4,
     "pilots/go-command-scope": 1,
     "pilots/inventory": 3,

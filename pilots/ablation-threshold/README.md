@@ -156,3 +156,36 @@ unknown, use null and report the fixed-panel bounds separately from
 complete-case diagnostics. The helper assumes every declared block is
 present in the input; it cannot discover omitted blocks, validate
 randomization or scorer provenance, or authorize a replacement.
+
+## Before interpreting the cutoff: bounded rubric disagreement
+
+Missing scores are only one kind of measurement uncertainty. If independently
+justified rubric evidence supports an inclusive integer interval per slot,
+a point estimate can cross the practical threshold even when that conclusion
+is not robust to plausible scoring. For example, three invented blocks with
+A assessments spanning 5–7, B fixed at 5, and C spanning 3–5:
+
+```sh
+python pilots/ablation-threshold/score_interval_bounds.py '[[[5,7],5,[3,5]],[[5,7],5,[3,5]],[[5,7],5,[3,5]]]'
+```
+
+The point choice A=6 and C=4 in every block crosses the two-point cutoff;
+the exact A−C median-difference range is nevertheless 0–4, B−C is 0–2,
+and the either-arm rule is undetermined. Inputs can also be literal integer
+scores or null (the full declared rubric interval). All declared slots
+must be retained. Since an integer median is coordinatewise monotone,
+simultaneously selecting A/B lower endpoints and C upper endpoints attains
+the global lower bound; reversing those choices attains the upper bound.
+No search over large score combinations is needed. Independently enumerating
+all 729 two-block interval arrangements on a 0–1 rubric and their 4,096
+possible completions confirmed the extrema and decisions.
+
+These are **sensitivity bounds under independently selectable inclusive
+score intervals**, not confidence intervals or evidence that two human or
+model judges actually disagree. If feasible scores are coupled (for example,
+only entire judge scorecards may be used), this rectangular assumption can
+be conservative; it does not assert that mixed judge scores are realizable.
+Prespecify a justified uncertainty policy, preserve original blinded
+scorecards, and do not choose interval widths after seeing the treatment
+ranking. The helper computes no significance test and cannot demonstrate
+equivalence or justify deleting instructions by itself.
