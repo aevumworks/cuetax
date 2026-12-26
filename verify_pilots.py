@@ -12,6 +12,7 @@ REQUIRED_MINIMUM = {
     "pilots/go-command-scope": 1,
     "pilots/inventory": 3,
     "pilots/navigation-labels": 14,
+    "pilots/python-entrypoints": 2,
     "pilots/python-fences": 5,
     "pilots/python-floor": 2,
     "pilots/python-spans": 14,

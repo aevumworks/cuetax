@@ -70,6 +70,8 @@ Calibration checks reject an unchanged submission, a source-only edit, an artifa
 
 [Python fence execution-context qualification](pilots/python-fences/README.md): ordinary-script compilation and explicit top-level-await context distinguish real Markdown examples without running them.
 
+[Python entrypoint context qualification](pilots/python-entrypoints/README.md): real CPython flag/file/module controls distinguish sibling imports, supplied PYTHONPATH and startup hooks. No sandbox or agent performance claim.
+
 [Python support-floor qualification](pilots/python-floor/README.md): actual published wheel metadata and an offline resolver check distinguish an advertised Python target from a selected dependency that rejects it. No package code is run.
 
 [Release-context qualification](pilots/release-context/README.md): an exact public release wheel and source ZIP demonstrate why a documented command needs explicit checkout/installed context and expected result, not just valid syntax.

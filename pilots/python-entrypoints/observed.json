@@ -1,0 +1,145 @@
+{
+  "cases": {
+    "module": {
+      "default": {
+        "exit": 0,
+        "helper": "sibling",
+        "ignore_environment": false,
+        "isolated": false,
+        "no_site": false,
+        "probe_started": true,
+        "safe_path": false,
+        "synthetic_site_hook": true
+      },
+      "ignore_env": {
+        "exit": 0,
+        "helper": "sibling",
+        "ignore_environment": true,
+        "isolated": false,
+        "no_site": false,
+        "probe_started": true,
+        "safe_path": false,
+        "synthetic_site_hook": false
+      },
+      "ignore_env_no_site": {
+        "exit": 0,
+        "helper": "sibling",
+        "ignore_environment": true,
+        "isolated": false,
+        "no_site": true,
+        "probe_started": true,
+        "safe_path": false,
+        "synthetic_site_hook": false
+      },
+      "isolated": {
+        "exit": 1,
+        "probe_started": false
+      },
+      "isolated_no_site": {
+        "exit": 1,
+        "probe_started": false
+      },
+      "no_site": {
+        "exit": 0,
+        "helper": "sibling",
+        "ignore_environment": false,
+        "isolated": false,
+        "no_site": true,
+        "probe_started": true,
+        "safe_path": false,
+        "synthetic_site_hook": false
+      },
+      "safe_path": {
+        "exit": 1,
+        "probe_started": false
+      },
+      "safe_path_no_site": {
+        "exit": 1,
+        "probe_started": false
+      }
+    },
+    "script": {
+      "default": {
+        "exit": 0,
+        "helper": "sibling",
+        "ignore_environment": false,
+        "isolated": false,
+        "no_site": false,
+        "probe_started": true,
+        "safe_path": false,
+        "synthetic_site_hook": true
+      },
+      "ignore_env": {
+        "exit": 0,
+        "helper": "sibling",
+        "ignore_environment": true,
+        "isolated": false,
+        "no_site": false,
+        "probe_started": true,
+        "safe_path": false,
+        "synthetic_site_hook": false
+      },
+      "ignore_env_no_site": {
+        "exit": 0,
+        "helper": "sibling",
+        "ignore_environment": true,
+        "isolated": false,
+        "no_site": true,
+        "probe_started": true,
+        "safe_path": false,
+        "synthetic_site_hook": false
+      },
+      "isolated": {
+        "exit": 7,
+        "helper": "missing",
+        "ignore_environment": true,
+        "isolated": true,
+        "no_site": false,
+        "probe_started": true,
+        "safe_path": true,
+        "synthetic_site_hook": false
+      },
+      "isolated_no_site": {
+        "exit": 7,
+        "helper": "missing",
+        "ignore_environment": true,
+        "isolated": true,
+        "no_site": true,
+        "probe_started": true,
+        "safe_path": true,
+        "synthetic_site_hook": false
+      },
+      "no_site": {
+        "exit": 0,
+        "helper": "sibling",
+        "ignore_environment": false,
+        "isolated": false,
+        "no_site": true,
+        "probe_started": true,
+        "safe_path": false,
+        "synthetic_site_hook": false
+      },
+      "safe_path": {
+        "exit": 0,
+        "helper": "environment",
+        "ignore_environment": false,
+        "isolated": false,
+        "no_site": false,
+        "probe_started": true,
+        "safe_path": true,
+        "synthetic_site_hook": true
+      },
+      "safe_path_no_site": {
+        "exit": 0,
+        "helper": "environment",
+        "ignore_environment": false,
+        "isolated": false,
+        "no_site": true,
+        "probe_started": true,
+        "safe_path": true,
+        "synthetic_site_hook": false
+      }
+    }
+  },
+  "python": "3.12.16"
+}
