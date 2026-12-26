@@ -41,8 +41,10 @@ over-edits, not a counterfactual for the trigger task.
   budget, no inherited prior conversations or communication. No stopping on
   a preferred aggregate and no replacement after observing outcomes.
 - Use opaque run IDs. Store assignment separately and score only sanitized
-  artifacts. Freeze scorer/version and hash the predictions before revealing
-  arms. Keep test and oracle artifacts out of participant roots. A shared
+  artifacts. Derive scoring diffs from the exact pre-assignment baseline of
+  each arm, not a shared pre-treatment tree; first verify shared application
+  bytes and the entire changed-path scope. See the [native blind-diff control](pilots/release-context/BLIND-DIFF.md).
+  Freeze scorer/version and hash the predictions before revealing arms. Keep test and oracle artifacts out of participant roots. A shared
   directory or hidden-looking path does not qualify as isolation; if access
   to other arms/scorer was possible, label the run calibration, not blind.
 - Primary: first submission correct per assigned run by task/arm. Secondary:
