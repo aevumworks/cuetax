@@ -74,6 +74,8 @@ Calibration checks reject an unchanged submission, a source-only edit, an artifa
 
 [Release-context qualification](pilots/release-context/README.md): an exact public release wheel and source ZIP demonstrate why a documented command needs explicit checkout/installed context and expected result, not just valid syntax.
 
+[Staged candidate scope](pilots/release-context/STAGED-SCOPE.md): a native test that passes on identical unstaged feature bytes, fails after staging, and passes on the corrected manifest.
+
 [Three-arm threshold audit](pilots/ablation-threshold/README.md): exactly enumerate chance threshold crossings for a fixed score pool under balanced random assignment. A two-point median cutoff alone does not control uncertainty.
 
 ## Experiment boundary
