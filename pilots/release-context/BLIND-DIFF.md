@@ -56,3 +56,28 @@ the arm. No model, private instruction file or real transcript was used.
 cd pilots/release-context
 python3 -B -m unittest test_blind_diff -v
 ```
+
+## Scorer-side attributes can collapse distinct candidate code
+
+A second native Git 2.56.1 control used the same approved source baseline
+and two different ordinary UTF-8 code edits, one right and one wrong.
+The scorer worktree's untracked attribute file marked the scored path as
+binary. The actual committed candidate scope did not change, but Git's
+default diff output became a binary summary for both candidates. Removing
+the index hashes made those two summaries byte-identical.
+
+| Scorer view | Distinct candidate results remain distinct? |
+| --- | --- |
+| Ordinary native text diffs | Yes |
+| Native binary summaries, index headers removed | No |
+| Bounded ordinary-text projection with explicit text diffs | Yes |
+
+The fixed synthetic scorer checks exact before/after tree entry types and
+blob bytes, requires ordinary UTF-8 files without NUL (1 MiB each), and
+explicitly requests text diffs only after that qualification. Both
+projected outputs exactly match the corresponding ordinary worktree
+outputs; a genuinely binary candidate is refused rather than coerced.
+The full changed-path scope check remains in place. This is calibration
+for small ordinary text code artifacts only, not a universal diff
+normalizer, participant sandbox or judge anonymizer. Fully freeze scorer
+configuration and preserve independent artifact hashes for real trials.

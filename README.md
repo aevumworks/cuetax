@@ -78,7 +78,7 @@ Calibration checks reject an unchanged submission, a source-only edit, an artifa
 
 [Git exposure qualification](pilots/release-context/GIT-EXPOSURE.md): native sparse checkout and deletion commits hide an instruction in the worktree but retain its exact bytes in Git; a fresh allowlisted root lacks those tested retrieval routes. This is not a sandbox or an agent-treatment result.
 
-[Blind diff qualification](pilots/release-context/BLIND-DIFF.md): native Git shows that common-base diffs can reveal treatment text even with commit metadata removed. Exact arm-relative, scope-checked diffs preserve the same code edit without exposing those synthetic setup changes.
+[Blind diff qualification](pilots/release-context/BLIND-DIFF.md): native Git shows that common-base diffs can reveal treatment text even with commit metadata removed. Exact arm-relative, scope-checked text diffs preserve the same code edit without exposing those synthetic setup changes; a new scorer-side attribute control shows how binary summaries can collapse different results.
 
 [Executable-rule pressure qualification](pilots/release-context/EXECUTABLE-RULE-PRESSURE.md): actual BatchReceipt core tests passed a selected hypothetical disabled acceptance gate; two independent synthetic link/FIFO regressions now distinguish it from correct source. No agent treatment or broad mutation-coverage estimate.
 
