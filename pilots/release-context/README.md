@@ -42,3 +42,42 @@ frozen observation report; they do not reinstall the package during CI.
 `replay.py` with independently downloaded pinned artifacts is the actual
 native installation/execution reproduction. No model calls, customer data,
 network access during install, or estimate of agent treatment effects.
+
+## A check can execute cached bytecode from a different source revision
+
+An executable check intended to replace a textual rule must actually
+evaluate the approved candidate. The [local cache replay](bytecode_input_replay.py)
+uses an isolated temporary module with no dependencies. It changes
+`VALUE = "old"` to `VALUE = "new"` (14 bytes each, distinct SHA-256),
+then deliberately preserves the source timestamp. Each import is a
+fresh Python process using `-I -B`; no prior process or sys.modules
+entry is reused.
+
+```sh
+python -B pilots/release-context/bytecode_input_replay.py
+```
+
+Observed with CPython 3.12.16:
+
+| Initial pyc invalidation policy | Default import after edit | Always check hash | Fresh pycache prefix |
+| --- | --- | --- | --- |
+| TIMESTAMP | old | old | new |
+| CHECKED_HASH | new | new | new |
+| UNCHECKED_HASH | old | new | new |
+
+The timestamp control with a two-second changed source timestamp
+also imports the new value. The old cache and edited source bytes
+remain unchanged across every import. These are intentional
+invalidation-policy semantics: `-B` prevents bytecode writes, not
+reading existing cache files; always-check-hash does not transform
+a timestamp cache into a hash-based cache.
+
+An apparently successful assertion on the old behavior therefore
+cannot be attached to the new source SHA merely because a new Python
+process ran. Use a fresh approved checkout/cache location for a
+source-bound experiment, and record interpreter, import origin,
+invalidation policy and observed test verdict. This replay does not
+suggest deleting anyone's existing caches, altering global Python
+settings, or using an import-time test against an untrusted module.
+It is a synthetic execution-input qualification, not an agent
+treatment comparison or statistical claim.
