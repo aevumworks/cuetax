@@ -1,0 +1,749 @@
+[
+  {
+    "plan": {
+      "repo": "aevumworks/batchreceipt",
+      "commit": "2019d2ca2032b49d5579bd706d7e207d301dfdc5",
+      "workflow": "Test",
+      "run_id": 51974176209,
+      "required_jobs": {
+        "test (ubuntu-latest, 3.10)": [
+          "Run python -m unittest -v",
+          "Run examples without optional integrations",
+          "Smoke-test installed console command"
+        ],
+        "test (ubuntu-latest, 3.12)": [
+          "Run python -m unittest -v",
+          "Run examples with required integration receipts",
+          "Smoke-test installed console command"
+        ],
+        "test (windows-latest, 3.10)": [
+          "Run python -m unittest -v",
+          "Run examples without optional integrations",
+          "Smoke-test installed console command"
+        ],
+        "test (windows-latest, 3.12)": [
+          "Run python -m unittest -v",
+          "Run examples without optional integrations",
+          "Smoke-test installed console command"
+        ],
+        "test (macos-latest, 3.10)": [
+          "Run python -m unittest -v",
+          "Run examples without optional integrations",
+          "Smoke-test installed console command"
+        ],
+        "test (macos-latest, 3.12)": [
+          "Run python -m unittest -v",
+          "Run examples without optional integrations",
+          "Smoke-test installed console command"
+        ]
+      }
+    },
+    "observation": {
+      "repo": "aevumworks/batchreceipt",
+      "queried_commit": "2019d2ca2032b49d5579bd706d7e207d301dfdc5",
+      "run": {
+        "id": 51974176209,
+        "status": "completed",
+        "conclusion": "cancelled",
+        "name": "Test"
+      },
+      "jobs": [
+        {
+          "id": 160709675905,
+          "name": "test (macos-latest, 3.10)",
+          "run_id": 51974176209,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install optional receipt and replay test dependencies",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install Poppler for required tag-order replay",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install IANA timezone data on Windows",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run python -m unittest -v",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run examples with required integration receipts",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run examples without optional integrations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python benchmark.py",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Smoke-test installed console command",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160709677102,
+          "name": "test (ubuntu-latest, 3.12)",
+          "run_id": 51974176209,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install optional receipt and replay test dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install Poppler for required tag-order replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install IANA timezone data on Windows",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run python -m unittest -v",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run examples with required integration receipts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run examples without optional integrations",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run python benchmark.py",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Smoke-test installed console command",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160709677651,
+          "name": "test (windows-latest, 3.10)",
+          "run_id": 51974176209,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install optional receipt and replay test dependencies",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install Poppler for required tag-order replay",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install IANA timezone data on Windows",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m unittest -v",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run examples with required integration receipts",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run examples without optional integrations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python benchmark.py",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Smoke-test installed console command",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160709678093,
+          "name": "test (windows-latest, 3.12)",
+          "run_id": 51974176209,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install optional receipt and replay test dependencies",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install Poppler for required tag-order replay",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install IANA timezone data on Windows",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m unittest -v",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run examples with required integration receipts",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run examples without optional integrations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python benchmark.py",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Smoke-test installed console command",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160709733728,
+          "name": "test (macos-latest, 3.12)",
+          "run_id": 51974176209,
+          "status": "completed",
+          "conclusion": "cancelled",
+          "steps": []
+        },
+        {
+          "id": 160709742650,
+          "name": "test (ubuntu-latest, 3.10)",
+          "run_id": 51974176209,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install optional receipt and replay test dependencies",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install Poppler for required tag-order replay",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install IANA timezone data on Windows",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run python -m unittest -v",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run examples with required integration receipts",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run examples without optional integrations",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python benchmark.py",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Smoke-test installed console command",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "plan": {
+      "repo": "aevumworks/packreceipt",
+      "commit": "536cca0f89490f13018a110ccd1989cfa2041530",
+      "workflow": "Test",
+      "run_id": 51978483455,
+      "required_jobs": {
+        "test (ubuntu-latest, 3.10)": [
+          "Run python -m unittest discover -s tests -v",
+          "Run python -I scripts/installed_smoke.py"
+        ],
+        "test (ubuntu-latest, 3.12)": [
+          "Run python -m unittest discover -s tests -v",
+          "Run python -I scripts/installed_smoke.py",
+          "Reproduce combined checkpoint delivery matrix"
+        ],
+        "test (windows-latest, 3.12)": [
+          "Run python -m unittest discover -s tests -v",
+          "Run python -I scripts/installed_smoke.py"
+        ]
+      }
+    },
+    "observation": {
+      "repo": "aevumworks/packreceipt",
+      "queried_commit": "536cca0f89490f13018a110ccd1989cfa2041530",
+      "run": {
+        "id": 51978483455,
+        "status": "completed",
+        "conclusion": "success",
+        "name": "Test"
+      },
+      "jobs": [
+        {
+          "id": 160709243424,
+          "name": "test (ubuntu-latest, 3.10)",
+          "run_id": 51978483455,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install setuptools==84.2.1 wheel==0.48.0",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install optional native shard-review dependencies",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run python -m unittest discover -s tests -v",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install .",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip check",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -I scripts/installed_smoke.py",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify actual portable HTML report in Chrome",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Checkout pinned public companion schema verifier",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Reproduce combined checkpoint delivery matrix",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160709243663,
+          "name": "test (windows-latest, 3.12)",
+          "run_id": 51978483455,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install setuptools==84.2.1 wheel==0.48.0",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install optional native shard-review dependencies",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run python -m unittest discover -s tests -v",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install .",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip check",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -I scripts/installed_smoke.py",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify actual portable HTML report in Chrome",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Checkout pinned public companion schema verifier",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Reproduce combined checkpoint delivery matrix",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160709243731,
+          "name": "test (ubuntu-latest, 3.12)",
+          "run_id": 51978483455,
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install setuptools==84.2.1 wheel==0.48.0",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install optional native shard-review dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m unittest discover -s tests -v",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install .",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip check",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -I scripts/installed_smoke.py",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify actual portable HTML report in Chrome",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout pinned public companion schema verifier",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reproduce combined checkpoint delivery matrix",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout pinned public companion schema verifier",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

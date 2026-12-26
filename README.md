@@ -80,6 +80,8 @@ Calibration checks reject an unchanged submission, a source-only edit, an artifa
 
 [Blind diff qualification](pilots/release-context/BLIND-DIFF.md): native Git shows that common-base diffs can reveal treatment text even with commit metadata removed. Exact arm-relative, scope-checked text diffs preserve the same code edit without exposing those synthetic setup changes; a new scorer-side attribute control shows how binary summaries can collapse different results.
 
+[CI matrix status receipt](pilots/release-context/CI-MATRIX-RECEIPT.md): two actual project runs show why five green jobs do not establish a six-job gate; a skipped required step is independently rejected even in an otherwise successful run.
+
 [Executable-rule pressure qualification](pilots/release-context/EXECUTABLE-RULE-PRESSURE.md): actual BatchReceipt core tests passed a selected hypothetical disabled acceptance gate; two independent synthetic link/FIFO regressions now distinguish it from correct source. No agent treatment or broad mutation-coverage estimate.
 
 [Three-arm threshold audit](pilots/ablation-threshold/README.md): exactly enumerate chance threshold crossings for a fixed score pool under balanced random assignment. A two-point median cutoff alone does not control uncertainty.
