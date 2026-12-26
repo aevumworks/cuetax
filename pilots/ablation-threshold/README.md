@@ -107,3 +107,52 @@ deleting instructions. Pretest the rubric for score ceilings and
 report uncertainty separately from practical effect size; preserve
 the blind score and exposure audit. If arm-specific evidence matters,
 prespecify an appropriate contrast or perform fresh confirmation.
+
+## Before the trial: preserve missing-score semantics
+
+The earlier practical rule compares **arm medians**. Do not silently
+substitute a paired mean or rerun the complete-panel randomization test on
+only the surviving blocks. When a required blind score is unavailable,
+retain its slot and show exactly what the fixed 0–8 rubric could imply.
+
+```sh
+python pilots/ablation-threshold/missing_panel_bounds.py '[[7,7,4],[7,6,4],[7,null,5]]'
+```
+
+This invented three-block example has two available B−C differences,
++3 and +2, so their completed-only mean is +2.5. Across the nine possible
+completions of the missing B score, the full-panel mean is 0 to 8/3.
+However, the preregistered **difference of arm medians** is always between
+2 and 3 in this example, so it always crosses a cutoff of 2. These two
+estimands answer different questions. A robust practical threshold is
+not inferential evidence, and the helper does not compute a p-value,
+even if the practical result is determinate.
+
+The exact extrema are attained by setting the missing larger-text
+arms to 0 and missing C to 8 for the lower bound, and the reverse for
+the upper bound. Because each contrast is monotone in those inputs,
+the simultaneous extremes also bound the maximum of the two contrasts.
+Tests independently enumerate all 4,096 two-block observed/missing
+patterns over a reduced 0–2 rubric and all 46,656 possible completions,
+checking the bounds and the either-arm threshold. A fully observed
+control agrees with the existing blocked practical cutoff. This is
+a synthetic measurement/design check, not a live model experiment.
+
+Keep a slot/attempt ledger frozen separately from opaque graded
+artifacts. For each slot, retain the attempt identifier, execution
+status and reason, whether the rubric obtained a valid score, that
+score if valid, and inclusion/replacement reason. Some errors are
+valid user-visible failures and earn a score under a predeclared
+rubric. A failed instrument or setup may provide no score. For example,
+[Inspect's official scoring policy](https://inspect.aisi.org.uk/scoring-policy.html)
+and [error handling documentation](https://inspect.aisi.org.uk/handling-errors.html)
+distinguish scored, unscored, and errored cases. This tool is not an
+Inspect parser and no Inspect job ran here.
+
+Decide any verified technical replacement policy **before assignment**;
+keep original attempts and apply the policy before unblinding. Do not
+replace an unfavorable valid submission. If a required score is still
+unknown, use null and report the fixed-panel bounds separately from
+complete-case diagnostics. The helper assumes every declared block is
+present in the input; it cannot discover omitted blocks, validate
+randomization or scorer provenance, or authorize a replacement.

@@ -50,6 +50,12 @@ over-edits, not a counterfactual for the trigger task.
   rule/context tokens only if observable, never substitute file size.
   Distinguish infra failures from a model patch that fails and report all
   denominators plus available-case diagnostic counts.
+- Freeze a slot/attempt ledger before assignment; preserve valid scored
+  failures and unknown scores separately, along with any predeclared
+  technical replacement lineage. Do not drop an incomplete randomized
+  block after unblinding. The [fixed-panel bound control](pilots/ablation-threshold/README.md#before-the-trial-preserve-missing-score-semantics)
+  illustrates a separate 0–8 practical cutoff, not this pilot's binary
+  primary endpoint.
 - A useful follow-on hypothesis is that up-front guidance increases trigger
   correctness while on-demand guidance reduces unnecessary effort in
   non-trigger tasks. This small pilot can validate measurement and reveal
