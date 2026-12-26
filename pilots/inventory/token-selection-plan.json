@@ -1,0 +1,13 @@
+{
+  "order": ["README.md", "PILOT-PROTOCOL.md", "TRACE.md", "FEASIBILITY.md", "pilots/inventory/README.md", "pilots/ablation-threshold/README.md"],
+  "required": ["README.md"],
+  "weights": {
+    "README.md": 3,
+    "PILOT-PROTOCOL.md": 5,
+    "TRACE.md": 2,
+    "FEASIBILITY.md": 4,
+    "pilots/inventory/README.md": 4,
+    "pilots/ablation-threshold/README.md": 3
+  },
+  "budget": 4000
+}

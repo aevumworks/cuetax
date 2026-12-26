@@ -1,0 +1,86 @@
+{
+  "results": {
+    "cl100k_base": {
+      "budget": 4000,
+      "candidates": 32,
+      "feasible": 12,
+      "optimal": {
+        "paths": [
+          "README.md",
+          "PILOT-PROTOCOL.md",
+          "TRACE.md",
+          "FEASIBILITY.md"
+        ],
+        "tokens": 3995,
+        "weight": 14
+      },
+      "order_greedy": {
+        "paths": [
+          "README.md",
+          "PILOT-PROTOCOL.md",
+          "TRACE.md",
+          "FEASIBILITY.md"
+        ],
+        "tokens": 3995,
+        "weight": 14
+      },
+      "required_only": {
+        "paths": [
+          "README.md"
+        ],
+        "tokens": 1924,
+        "weight": 3
+      },
+      "source_sha256": {
+        "FEASIBILITY.md": "dec2977f80febc5cb9ac106a91d2aec5854f7948331ed8f60c8aa90c7fee5769",
+        "PILOT-PROTOCOL.md": "b982c63685aeddc5ba9c5b66328c669251db03e9a8e1b07ef15a05337ce15305",
+        "README.md": "d3407865261da26404603e2b04d8719e5934cecedd56a3cd356ab150999e4587",
+        "TRACE.md": "dd28e1cf444a4018a7dc4420cf00f101265e2b62d24fe6d754de12eb5231ba1d",
+        "pilots/ablation-threshold/README.md": "e592a91f87add97138a8486725411e9db8dca600ed3c6761a847e4bdadcd61e6",
+        "pilots/inventory/README.md": "7c45b6715fdf8e995fdb677690c9396ddb19453413caabe59c7c5929c1be7de6"
+      }
+    },
+    "o200k_base": {
+      "budget": 4000,
+      "candidates": 32,
+      "feasible": 12,
+      "optimal": {
+        "paths": [
+          "README.md",
+          "PILOT-PROTOCOL.md",
+          "TRACE.md",
+          "FEASIBILITY.md"
+        ],
+        "tokens": 3969,
+        "weight": 14
+      },
+      "order_greedy": {
+        "paths": [
+          "README.md",
+          "PILOT-PROTOCOL.md",
+          "TRACE.md",
+          "FEASIBILITY.md"
+        ],
+        "tokens": 3969,
+        "weight": 14
+      },
+      "required_only": {
+        "paths": [
+          "README.md"
+        ],
+        "tokens": 1907,
+        "weight": 3
+      },
+      "source_sha256": {
+        "FEASIBILITY.md": "dec2977f80febc5cb9ac106a91d2aec5854f7948331ed8f60c8aa90c7fee5769",
+        "PILOT-PROTOCOL.md": "b982c63685aeddc5ba9c5b66328c669251db03e9a8e1b07ef15a05337ce15305",
+        "README.md": "d3407865261da26404603e2b04d8719e5934cecedd56a3cd356ab150999e4587",
+        "TRACE.md": "dd28e1cf444a4018a7dc4420cf00f101265e2b62d24fe6d754de12eb5231ba1d",
+        "pilots/ablation-threshold/README.md": "e592a91f87add97138a8486725411e9db8dca600ed3c6761a847e4bdadcd61e6",
+        "pilots/inventory/README.md": "7c45b6715fdf8e995fdb677690c9396ddb19453413caabe59c7c5929c1be7de6"
+      }
+    }
+  },
+  "separator": "two_lf",
+  "tiktoken": "0.12.0"
+}

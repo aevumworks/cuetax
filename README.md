@@ -66,6 +66,8 @@ Calibration checks reject an unchanged submission, a source-only edit, an artifa
 
 [Declared instruction inventory](pilots/inventory/README.md): on 28 public SDK skill documents, a conservative exact-paragraph check finds little literal repetition. This is a negative control, not a deletion rule or context-cost measurement.
 
+[Exact token-budget selection](pilots/inventory/TOKEN-SELECTION.md): exhaustive explicit weighted subsets and actual literal assemblies tied ordered greedy on one frozen six-document plan. No instruction is deleted or judged useful by token count.
+
 [Executable documentation qualification](pilots/shell-fences/README.md): an actual public shell-fence syntax regression and one-line control, using established parsers without running the commands. No agent treatment comparison.
 
 [Python fence execution-context qualification](pilots/python-fences/README.md): ordinary-script compilation and explicit top-level-await context distinguish real Markdown examples without running them.
