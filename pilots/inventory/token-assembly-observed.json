@@ -1,0 +1,134 @@
+{
+  "tiktoken": "0.12.0",
+  "separator": "two_lf",
+  "scope_files": 6,
+  "source_bytes": 28982,
+  "results": [
+    {
+      "encoding": "cl100k_base",
+      "files": [
+        {
+          "path": "README.md",
+          "utf8_bytes": 8300,
+          "tokens": 1697
+        },
+        {
+          "path": "PILOT-PROTOCOL.md",
+          "utf8_bytes": 4189,
+          "tokens": 858
+        },
+        {
+          "path": "TRACE.md",
+          "utf8_bytes": 3995,
+          "tokens": 829
+        },
+        {
+          "path": "FEASIBILITY.md",
+          "utf8_bytes": 1339,
+          "tokens": 325
+        },
+        {
+          "path": "pilots/inventory/README.md",
+          "utf8_bytes": 2965,
+          "tokens": 665
+        },
+        {
+          "path": "pilots/ablation-threshold/README.md",
+          "utf8_bytes": 8194,
+          "tokens": 2018
+        }
+      ],
+      "sum_file_tokens": 6392,
+      "sum_files_and_separators": 6397,
+      "assembled_tokens": 6392,
+      "separate_minus_assembled": 5,
+      "equal_12_byte_control": [
+        {
+          "utf8_bytes": 12,
+          "tokens": 3
+        },
+        {
+          "utf8_bytes": 12,
+          "tokens": 6
+        }
+      ],
+      "raw_boundary_controls": [
+        {
+          "separate": 2,
+          "joined": 1
+        },
+        {
+          "separate": 3,
+          "joined": 3
+        },
+        {
+          "separate": 2,
+          "joined": 2
+        }
+      ]
+    },
+    {
+      "encoding": "o200k_base",
+      "files": [
+        {
+          "path": "README.md",
+          "utf8_bytes": 8300,
+          "tokens": 1679
+        },
+        {
+          "path": "PILOT-PROTOCOL.md",
+          "utf8_bytes": 4189,
+          "tokens": 856
+        },
+        {
+          "path": "TRACE.md",
+          "utf8_bytes": 3995,
+          "tokens": 823
+        },
+        {
+          "path": "FEASIBILITY.md",
+          "utf8_bytes": 1339,
+          "tokens": 324
+        },
+        {
+          "path": "pilots/inventory/README.md",
+          "utf8_bytes": 2965,
+          "tokens": 660
+        },
+        {
+          "path": "pilots/ablation-threshold/README.md",
+          "utf8_bytes": 8194,
+          "tokens": 2012
+        }
+      ],
+      "sum_file_tokens": 6354,
+      "sum_files_and_separators": 6359,
+      "assembled_tokens": 6354,
+      "separate_minus_assembled": 5,
+      "equal_12_byte_control": [
+        {
+          "utf8_bytes": 12,
+          "tokens": 3
+        },
+        {
+          "utf8_bytes": 12,
+          "tokens": 3
+        }
+      ],
+      "raw_boundary_controls": [
+        {
+          "separate": 2,
+          "joined": 1
+        },
+        {
+          "separate": 2,
+          "joined": 1
+        },
+        {
+          "separate": 2,
+          "joined": 2
+        }
+      ]
+    }
+  ]
+}

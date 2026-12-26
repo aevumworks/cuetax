@@ -4,8 +4,6 @@ from collections import defaultdict
 import json
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
-from markdown_it import MarkdownIt
-
 MAX_FILES = 500
 MAX_BYTES = 1_048_576
 
@@ -41,6 +39,7 @@ def read_selected(root, paths):
 def inventory(files, min_bytes=40):
     if type(min_bytes) is not int or min_bytes < 1:
         raise ValueError("minimum paragraph size must be positive")
+    from markdown_it import MarkdownIt
     parser=MarkdownIt("commonmark")
     groups=defaultdict(list)
     per_file=[]

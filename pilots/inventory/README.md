@@ -58,3 +58,43 @@ model or agent was executed. No upstream issue or deletion was proposed.
 Use the inventory to nominate specific claims for independent review and
 a measured qualification or controlled ablation, not to decide which
 instruction text to erase automatically.
+
+## Measure the intended text assembly, not only separate byte counts
+
+An optional local tokenizer audit measures six explicitly selected
+public CueTax documents, from the frozen source revision
+[cb5a66f](https://github.com/aevumworks/cuetax/tree/cb5a66f49e90e98f74a4dcdd350762744580d33b).
+The scope order is explicit; the assembly joins raw UTF-8 decoded
+documents with two LF characters. No instructions are executed.
+
+```sh
+python -m pip install tiktoken==0.12.0
+python pilots/inventory/token_budget.py /path/to/pinned-cuetax \
+  pilots/inventory/token-assembly-scope.json
+```
+
+First use of the tokenizer may require its public vocabulary downloads;
+subsequent runs can reuse the tokenizer cache. No language-model endpoint
+is called and no selected document is sent to a service. Only read
+1–16 named files, at most 1 MiB per file and 4 MiB aggregate.
+
+Two fresh runs on tiktoken 0.12.0 produced identical
+[frozen counts](token-assembly-observed.json):
+
+| Encoding | UTF-8 source bytes | Sum of isolated file and separator token counts | Actual assembled tokens |
+| --- | ---: | ---: | ---: |
+| cl100k_base | 28,982 | 6,397 | 6,392 |
+| o200k_base | 28,982 | 6,359 | 6,354 |
+
+Even exact isolated token counts are not necessarily additive:
+`hel` plus `lo` counted separately uses two tokens in each of these
+encodings, whereas `hello` uses one. The literal 12-byte strings
+`hello world!` and `建筑图纸` use 3 and 6 tokens under cl100k_base, but
+both use 3 under o200k_base. Thus equal bytes need not imply equal
+tokens, and tokenization choice matters.
+
+These are explicit tokenizer and assembly counts, not actual ChatGPT
+context usage, message framing, cache billing, a claim about a
+particular model's internal tokenizer, or evidence that any instruction
+can be safely removed. Use recorded actual exposure and independent
+task qualification before claiming cost savings from an ablation.
