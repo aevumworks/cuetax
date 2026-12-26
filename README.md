@@ -76,6 +76,8 @@ Calibration checks reject an unchanged submission, a source-only edit, an artifa
 
 [Staged candidate scope](pilots/release-context/STAGED-SCOPE.md): a native test that passes on identical unstaged feature bytes, fails after staging, and passes on the corrected manifest.
 
+[Executable-rule pressure qualification](pilots/release-context/EXECUTABLE-RULE-PRESSURE.md): actual BatchReceipt core tests passed a selected hypothetical disabled acceptance gate; two independent synthetic link/FIFO regressions now distinguish it from correct source. No agent treatment or broad mutation-coverage estimate.
+
 [Three-arm threshold audit](pilots/ablation-threshold/README.md): exactly enumerate chance threshold crossings for a fixed score pool under balanced random assignment. A two-point median cutoff alone does not control uncertainty.
 
 ## Experiment boundary
