@@ -1,0 +1,1 @@
+{"cases": [{"case": "exact", "changed_values": 0, "raw_only_exit": 0, "receiver_exit": 0}, {"case": "rounded", "changed_values": 2, "raw_only_exit": 0, "receiver_exit": 1}], "composition_conflict_exit": 1, "dispatch_authorized": false, "existing_destination_exit": 2, "network_requests": 0, "order_invariant": true, "originals_preserved": true, "wrong_source_pin_exit": 2}

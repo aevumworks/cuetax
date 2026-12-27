@@ -46,6 +46,8 @@ jobs:
           "$py" -c "import json; assert json.load(open('observed-registry-compose.json')) == json.load(open('pilots/schema-format/observed-registry-compose.json'))"
           "$py" -B pilots/schema-format/registry_handoff_replay.py > observed-registry-handoff.json
           "$py" -c "import json; assert json.load(open('observed-registry-handoff.json')) == json.load(open('pilots/schema-format/observed-registry-handoff.json'))"
+          "$py" -B pilots/schema-format/try_registry_handoff.py --json > observed-registry-trial.json
+          "$py" -c "import json; assert json.load(open('observed-registry-trial.json')) == json.load(open('pilots/schema-format/observed-registry-trial.json'))"
       - name: Require native Gemini tool continuation context-order replay
         shell: bash
         run: |

@@ -461,3 +461,24 @@ packages used by native CI. The replay invokes the real Node parser
 and the receiver CLI separately: 4 raw-only passes, 4 both-valid
 cases, 3 exact-value drifts refused, 3 invalid/malformed controls,
 and a wrong registry pin refused. [Recorded native evidence](observed-registry-handoff.json).
+
+### Try the complete local registry handoff
+
+With Python 3.12, jsonschema 4.26.0, referencing 0.37.0 and Node 24
+already installed, run:
+
+```sh
+python -B pilots/schema-format/try_registry_handoff.py
+```
+
+The trial creates two fictional independently reviewed resource
+maps and an explicit root in a temporary directory. It runs the
+real composition CLI, refuses conflicting packages, altered input
+under an old pin, and an existing output. It checks the derived
+registry is identical for reversed input order. Then the real
+Node parser produces an exact and a rounded receiver object; both
+pass schema validation but only the exact handoff passes review.
+No model, API, dispatch, existing project data, or permanent output
+is involved. The fixture pins simulate independent approval; a real
+deployment needs trusted pins from its own review process.
+[Machine-readable outcomes](observed-registry-trial.json).
