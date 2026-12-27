@@ -1,0 +1,155 @@
+{
+  "absent_optional": {
+    "all_declared_formats_registered": false,
+    "checker_enabled_valid": true,
+    "default_valid": true,
+    "formats": [
+      {
+        "calls": 0,
+        "checker_failures": 0,
+        "declarations": 1,
+        "format": "date-time",
+        "registered": false,
+        "string_calls": 0
+      }
+    ],
+    "jsonschema": "4.26.0",
+    "scope": "local_draft202012_format_registration_and_calls"
+  },
+  "bad_datetime": {
+    "all_declared_formats_registered": false,
+    "checker_enabled_valid": true,
+    "default_valid": true,
+    "formats": [
+      {
+        "calls": 1,
+        "checker_failures": 0,
+        "declarations": 1,
+        "format": "date-time",
+        "registered": false,
+        "string_calls": 1
+      }
+    ],
+    "jsonschema": "4.26.0",
+    "scope": "local_draft202012_format_registration_and_calls"
+  },
+  "bad_uri": {
+    "all_declared_formats_registered": false,
+    "checker_enabled_valid": true,
+    "default_valid": true,
+    "formats": [
+      {
+        "calls": 1,
+        "checker_failures": 0,
+        "declarations": 1,
+        "format": "uri",
+        "registered": false,
+        "string_calls": 1
+      }
+    ],
+    "jsonschema": "4.26.0",
+    "scope": "local_draft202012_format_registration_and_calls"
+  },
+  "bad_uuid": {
+    "all_declared_formats_registered": true,
+    "checker_enabled_valid": false,
+    "default_valid": true,
+    "formats": [
+      {
+        "calls": 1,
+        "checker_failures": 1,
+        "declarations": 1,
+        "format": "uuid",
+        "registered": true,
+        "string_calls": 1
+      }
+    ],
+    "jsonschema": "4.26.0",
+    "scope": "local_draft202012_format_registration_and_calls"
+  },
+  "branch_bypass": {
+    "all_declared_formats_registered": true,
+    "checker_enabled_valid": true,
+    "default_valid": true,
+    "formats": [
+      {
+        "calls": 1,
+        "checker_failures": 1,
+        "declarations": 1,
+        "format": "uuid",
+        "registered": true,
+        "string_calls": 1
+      }
+    ],
+    "jsonschema": "4.26.0",
+    "scope": "local_draft202012_format_registration_and_calls"
+  },
+  "nonstring_format": {
+    "all_declared_formats_registered": true,
+    "checker_enabled_valid": true,
+    "default_valid": true,
+    "formats": [
+      {
+        "calls": 1,
+        "checker_failures": 0,
+        "declarations": 1,
+        "format": "uuid",
+        "registered": true,
+        "string_calls": 0
+      }
+    ],
+    "jsonschema": "4.26.0",
+    "scope": "local_draft202012_format_registration_and_calls"
+  },
+  "unknown": {
+    "all_declared_formats_registered": false,
+    "checker_enabled_valid": true,
+    "default_valid": true,
+    "formats": [
+      {
+        "calls": 1,
+        "checker_failures": 0,
+        "declarations": 1,
+        "format": "invented-format",
+        "registered": false,
+        "string_calls": 1
+      }
+    ],
+    "jsonschema": "4.26.0",
+    "scope": "local_draft202012_format_registration_and_calls"
+  },
+  "valid_datetime": {
+    "all_declared_formats_registered": false,
+    "checker_enabled_valid": true,
+    "default_valid": true,
+    "formats": [
+      {
+        "calls": 1,
+        "checker_failures": 0,
+        "declarations": 1,
+        "format": "date-time",
+        "registered": false,
+        "string_calls": 1
+      }
+    ],
+    "jsonschema": "4.26.0",
+    "scope": "local_draft202012_format_registration_and_calls"
+  },
+  "valid_uuid": {
+    "all_declared_formats_registered": true,
+    "checker_enabled_valid": true,
+    "default_valid": true,
+    "formats": [
+      {
+        "calls": 1,
+        "checker_failures": 0,
+        "declarations": 1,
+        "format": "uuid",
+        "registered": true,
+        "string_calls": 1
+      }
+    ],
+    "jsonschema": "4.26.0",
+    "scope": "local_draft202012_format_registration_and_calls"
+  }
+}

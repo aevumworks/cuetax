@@ -120,3 +120,13 @@ public Gemini notebook revisions and five SDK wheels, comparing a
 literal example's field nesting against declared generated types.
 The static check executes no notebook or SDK code. A separate optional
 mock-transport replay captures field serialization without external calls.
+
+### Structured output format qualification
+
+[Native JSON Schema format checker receipt](pilots/schema-format/README.md)
+distinguishes format declarations, installed runtime checker registration,
+actual calls and validation verdicts. Same jsonschema 4.26.0, two actual
+dependency environments: an invalid date-time initially passes with
+checker enabled (no registered checker), then fails when the date validator
+is present. Nine controlled cases in each environment, plus strict
+registration and CLI redaction tests. No model or paid API runs.

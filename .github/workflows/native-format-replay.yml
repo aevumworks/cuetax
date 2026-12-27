@@ -1,0 +1,27 @@
+name: Native schema format qualification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - name: Replay actual core and date-enabled checker in an isolated environment
+        shell: bash
+        run: |
+          python -m venv .format-venv
+          if [ -f .format-venv/Scripts/python.exe ]; then py=.format-venv/Scripts/python.exe; else py=.format-venv/bin/python; fi
+          "$py" -m pip install jsonschema==4.26.0 attrs==26.1.0 referencing==0.37.0 jsonschema-specifications==2025.9.1 rpds-py==2026.6.3
+          "$py" -B pilots/schema-format/replay.py base
+          "$py" -m pip install rfc3339-validator==0.1.4 six==1.17.0
+          "$py" -B pilots/schema-format/replay.py date-extra
