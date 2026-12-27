@@ -379,3 +379,51 @@ Five actual CLI controls: approved integer resource passes 0,
 replaced bytes under original pin unavailable 2, independently
 approved string resource rejects the integer 1, missing resource 2,
 chained resource 2. [Recorded native results](observed-registry.json).
+
+## Do not silently choose a winner when local registries overlap
+
+Two independently sourced local maps can assign different schemas
+to the same resource URI. With actual referencing 0.37.0,
+`Registry.combine` of the fictional integer and string maps changes
+the winner with merge order: A then B rejects the integer, B then A
+accepts. The unchanged root and input receive a different result.
+This is an intentional native combination behavior, not a defect
+claim. It matters when multiple agents or tool packages contribute
+resource definitions to the same receiver.
+
+[Registry composition receipt](registry_compose.py) requires one
+independent SHA-256 per admitted local resource map and rejects
+incompatible content for any repeated URI, rather than choose a
+precedence rule. It accepts identical canonical resource values
+even if object member order/whitespace differ. This is a conservative
+exact representation comparison, not arbitrary schema semantic
+equivalence. Numeric values never become binary float; differing
+exact decimals conflict even at large magnitudes. The derived
+registry is deterministically sorted and written to a new exclusive
+file, with its own SHA-256. Up to 16 maps / 32 distinct resources
+and a 64 KiB derived file; the same supported no-ref resource
+subset as above. No retrieval, network, dispatch, or automatic
+approval of the resource sources.
+
+```sh
+python -B pilots/schema-format/registry_compose.py \
+  --part a.json --require-part-sha256 A_HASH \
+  --part b.json --require-part-sha256 B_HASH --out combined.json
+```
+
+Exit 0: deterministic new registry, 1: conflicting URI and no output,
+2: unavailable, invalid or wrong pin. An existing destination stays
+unchanged. The receiver still uses a separately pinned root/schema
+and the derived registry pin to validate the actual argument.
+
+The native replay tests both conflicting orders (each refused), two
+input orders with identical and disjoint resources (byte-identical
+derived registry), an exact decimal `9007199254740993.125` that would
+be rounded in binary float, a different adjacent decimal conflict,
+unsupported nested ref, wrong pin, existing destination, and the
+actual receiver CLI using the derived resource map. Results are all
+fictional local inputs. [Recorded outcomes](observed-registry-compose.json).
+
+```sh
+python -B pilots/schema-format/registry_compose_replay.py
+```
