@@ -1,0 +1,46 @@
+name: Synthetic CI step outcome replay
+# Deliberately tolerated failure in a closed research fixture.
+# This workflow is not the project's normal verification or a release gate.
+on:
+  push:
+    paths:
+      - '.github/workflows/step-outcome-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    name: Synthetic / ${{ matrix.mode }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [ordinary, tolerated_failure]
+    steps:
+      - name: Fictional required probe
+        id: probe
+        shell: bash
+        continue-on-error: ${{ matrix.mode == 'tolerated_failure' }}
+        env:
+          CASE: ${{ matrix.mode }}
+        run: |
+          case "$CASE" in
+            ordinary) exit 0 ;;
+            tolerated_failure) exit 17 ;;
+            *) exit 2 ;;
+          esac
+      - name: Observe pre-tolerance outcome and effective conclusion
+        if: always()
+        shell: bash
+        env:
+          CASE: ${{ matrix.mode }}
+          PROBE_OUTCOME: ${{ steps.probe.outcome }}
+          PROBE_CONCLUSION: ${{ steps.probe.conclusion }}
+        run: |
+          printf 'SYNTHETIC_OUTCOME run=%s attempt=%s head=%s case=%s outcome=%s conclusion=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$CASE" "$PROBE_OUTCOME" "$PROBE_CONCLUSION"
+          case "$CASE" in
+            ordinary) test "$PROBE_OUTCOME:$PROBE_CONCLUSION" = 'success:success' ;;
+            tolerated_failure) test "$PROBE_OUTCOME:$PROBE_CONCLUSION" = 'failure:success' ;;
+            *) exit 2 ;;
+          esac
