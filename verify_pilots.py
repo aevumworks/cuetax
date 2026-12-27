@@ -1,46 +1,107 @@
 """Run all Python pilot tests in separate processes and report actual coverage."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parent
-REQUIRED_MINIMUM = {
-    "pilots/ablation-threshold": 16,
-    "pilots/ast-read-boundaries": 4,
-    "pilots/go-command-scope": 1,
-    "pilots/inventory": 6,
-    "pilots/navigation-labels": 14,
-    "pilots/python-entrypoints": 2,
-    "pilots/python-fences": 5,
-    "pilots/python-floor": 2,
-    "pilots/python-spans": 14,
-    "pilots/release-context": 12,
-    "pilots/shell-fences": 5,
-}
+ROSTER=ROOT/"pilot-test-roster.json"
 REPORT_PREFIX="CUE_TEST_SUMMARY "
 RUNNER=r"""
 import json,sys,unittest
+from collections import Counter,defaultdict
+class Result(unittest.TextTestResult):
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.events=defaultdict(Counter)
+    def startTest(self,test):
+        self.events[test.id()]["started"]+=1
+        super().startTest(test)
+    def addSuccess(self,test):
+        self.events[test.id()]["passed"]+=1
+        super().addSuccess(test)
+    def addSkip(self,test,reason):
+        self.events[test.id()]["skipped"]+=1
+        super().addSkip(test,reason)
+    def addExpectedFailure(self,test,err):
+        self.events[test.id()]["expected_failure"]+=1
+        super().addExpectedFailure(test,err)
+    def addUnexpectedSuccess(self,test):
+        self.events[test.id()]["unexpected_success"]+=1
+        super().addUnexpectedSuccess(test)
+    def addFailure(self,test,err):
+        self.events[test.id()]["failed"]+=1
+        super().addFailure(test,err)
+    def addError(self,test,err):
+        self.events[test.id()]["error"]+=1
+        super().addError(test,err)
 suite=unittest.defaultTestLoader.discover(".")
-result=unittest.TextTestRunner(verbosity=2).run(suite)
+result=unittest.TextTestRunner(verbosity=2,resultclass=Result).run(suite)
 print("CUE_TEST_SUMMARY "+json.dumps({
     "tests":result.testsRun,"skipped":len(result.skipped),
     "failures":len(result.failures),"errors":len(result.errors),
-    "successful":result.wasSuccessful()}))
+    "successful":result.wasSuccessful(),"events":result.events}))
 sys.exit(0 if result.testsRun and result.wasSuccessful() else 1)
 """
+
+
+def unique(pairs):
+    result={}
+    for k,v in pairs:
+        if k in result:raise ValueError("duplicate JSON member")
+        result[k]=v
+    return result
+
+
+def load_roster(path,expected_sha256=None):
+    with Path(path).open("rb") as f:raw=f.read(256*1024+1)
+    if not raw or len(raw)>256*1024:raise ValueError("roster byte budget")
+    digest=hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest!=expected_sha256:
+        raise ValueError("approved roster hash mismatch")
+    data=json.loads(raw.decode("utf8"),object_pairs_hook=unique)
+    if not isinstance(data,dict) or not data:raise ValueError("empty roster")
+    for pilot,names in data.items():
+        if (not isinstance(pilot,str) or not pilot.startswith("pilots/") or not isinstance(names,list)
+            or not names or any(not isinstance(n,str) or not n.strip() for n in names)
+            or len(names)!=len(set(names))):
+            raise ValueError("invalid pilot roster")
+    return data,digest
+
+
+def qualify(summary, required, *, require_no_skips=False):
+    """A count is only a cross-check; actual exact test identity and status decide."""
+    events=summary.get("events",{})
+    if not isinstance(events,dict):raise ValueError("invalid event inventory")
+    failed=[]
+    for test_id in sorted(set(required)|events.keys()):
+        state=events.get(test_id,{})
+        if not isinstance(state,dict) or any(type(n) is not int or n<=0 for n in state.values()):
+            raise ValueError("invalid event counts")
+        if state=={"started":1,"passed":1}:continue
+        if state=={"started":1,"skipped":1} and not require_no_skips:continue
+        failed.append({"test_id":test_id,"events":state})
+    count_matches=sum(row.get("started",0) for row in events.values())==summary["tests"]
+    return {"matched":bool(summary["tests"] and summary["successful"] and count_matches and not failed
+                            and not (require_no_skips and summary["skipped"])),
+            "required_tests":len(required),"started_count_matches":count_matches,"bad_test_events":failed}
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--require-no-skips",action="store_true",
                    help="fail if any pilot test was skipped (requires optional tools)")
+    p.add_argument("--roster",type=Path,default=ROSTER,help="independently retained approved test IDs")
+    p.add_argument("--require-roster-sha256",help="independently approved exact roster bytes")
     args=p.parse_args()
     directories=sorted({f.parent for f in (ROOT/"pilots").rglob("test_*.py")})
     if not directories:
         p.exit(2,"No Python pilot tests found.\n")
-    missing = sorted(set(REQUIRED_MINIMUM)-{d.relative_to(ROOT).as_posix() for d in directories})
+    try:roster,roster_sha=load_roster(args.roster,args.require_roster_sha256)
+    except (OSError,ValueError,TypeError):p.exit(2,"Approved pilot roster unavailable.\n")
+    missing = sorted(set(roster)-{d.relative_to(ROOT).as_posix() for d in directories})
     passed=not missing
     reports=[{"pilot":name,"status":"missing_required_pilot"} for name in missing]
     for directory in directories:
@@ -54,12 +115,16 @@ def main():
             reports.append({"pilot":name,"status":"missing_test_summary","exit":proc.returncode})
             passed=False
             continue
-        r=json.loads(lines[0])
-        reports.append({"pilot":name,**r})
-        if (proc.returncode or r["tests"] < REQUIRED_MINIMUM.get(name,1)
-                or not r["successful"] or (args.require_no_skips and r["skipped"])):
+        try:
+            r=json.loads(lines[0],object_pairs_hook=unique)
+            q=qualify(r,roster.get(name,[]),require_no_skips=args.require_no_skips)
+        except (ValueError,TypeError,KeyError):
+            reports.append({"pilot":name,"status":"invalid_test_summary"})
             passed=False
-    print(json.dumps({"pilots":reports,"matched":passed,"require_no_skips":args.require_no_skips},indent=2))
+            continue
+        reports.append({"pilot":name,**{k:v for k,v in r.items() if k!="events"},**q})
+        if proc.returncode or not q["matched"]:passed=False
+    print(json.dumps({"pilots":reports,"matched":passed,"require_no_skips":args.require_no_skips,"roster_sha256":roster_sha},indent=2))
     return int(not passed)
 
 

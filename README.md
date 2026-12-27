@@ -35,13 +35,26 @@ python -B verify_pilots.py
 
 The runner discovers each directory containing Python pilot tests and
 runs it in a separate process, avoiding import-name collisions.
-It reports per-pilot counts, failures, errors and skips; missing known
-pilots, fewer than their declared minimum tests, zero tests in new pilots,
-and missing summaries are errors. The baseline is a coverage receipt,
-not proof that an unrelated test cannot replace a meaningful one. To require optional Go and Bash/Zsh
-integration checks, use `--require-no-skips`; this is also the CI
-configuration. A local runtime without the actual Go toolchain can
-run the other pilots, but the skipped Go check is reported explicitly.
+The [reviewed exact roster](pilot-test-roster.json) includes the 88
+existing test identities from the prior trusted source and three new
+runner controls. It requires each approved identity to actually start
+once and finish with a successful outcome. Missing, repeated or expected
+failure events cannot be replaced by unrelated passing tests with the
+same count. New tests are allowed; a new pilot still needs nonzero tests.
+The report retains aggregate counts, bad identities and the exact roster
+SHA-256. On a local runtime, explicit single skipped tests are allowed
+unless `--require-no-skips` is present; CI requires no skips.
+
+For independently approved evidence, retain the roster separately from
+the candidate checkout and optionally pin its exact bytes:
+`python -B verify_pilots.py --require-no-skips --roster approved.json --require-roster-sha256 <digest>`.
+Do not regenerate approval after a candidate changes its tests. Three
+native unittest controls show ordinary, replaced-name and duplicate-case
+suites all exiting 0 with exactly two tests; only the correct roster is
+accepted. An actual expected-failure case exits 0 yet does not pass the
+strict receipt. A matching roster is not proof that a test body still
+checks the same behavior, or that an untrusted subprocess is honest.
+Only run this aggregate evaluator on trusted local pilot code; it executes tests.
 The tests do not run model calls or evaluate live agent performance.
 
 For a later experiment, give each worker a separate, fresh copy of `fixture/` and the assigned task text from `study.json`. The grader and other conditions must stay out of the worker environment. After a submission freezes, collect its complete fixture tree and run the matching grader:

@@ -1,0 +1,117 @@
+{
+  "pilots/ablation-threshold": [
+    "test_blocked_audit.BlockedAuditTests.test_all_two_block_pools_on_small_rubric",
+    "test_blocked_audit.BlockedAuditTests.test_block_offsets_and_arm_swap",
+    "test_blocked_audit.BlockedAuditTests.test_ceiling_block_retains_multiplicity",
+    "test_blocked_audit.BlockedAuditTests.test_invalid_input",
+    "test_blocked_audit.BlockedAuditTests.test_median_cutoff_not_global_evidence",
+    "test_blocked_audit.BlockedAuditTests.test_predeclared_controls",
+    "test_missing_panel_bounds.MissingPanelTests.test_all_two_block_score_patterns_against_native_enumeration",
+    "test_missing_panel_bounds.MissingPanelTests.test_illustrative_missing_score_and_complete_consistency",
+    "test_missing_panel_bounds.MissingPanelTests.test_unavailable_not_zero_and_invalid_inputs",
+    "test_score_interval_bounds.IntervalBoundsTests.test_exact_and_missing_compatibility_and_graded_interval",
+    "test_score_interval_bounds.IntervalBoundsTests.test_exhaustive_independent_intervals_against_enumeration",
+    "test_threshold_audit.ThresholdAuditTests.test_independent_full_permutations_small_pool",
+    "test_threshold_audit.ThresholdAuditTests.test_invalid",
+    "test_threshold_audit.ThresholdAuditTests.test_narrow_pool_and_ceiling",
+    "test_threshold_audit.ThresholdAuditTests.test_threshold_monotonic_and_pool_order",
+    "test_threshold_audit.ThresholdAuditTests.test_wide_pool"
+  ],
+  "pilots/ast-read-boundaries": [
+    "test_range_receipt.ReceiptTests.test_all_small_interval_sets_match_line_oracle",
+    "test_range_receipt.ReceiptTests.test_different_identity_never_covers",
+    "test_range_receipt.ReceiptTests.test_gap_and_adjacent_ranges",
+    "test_range_receipt.ReceiptTests.test_invalid_and_cli"
+  ],
+  "pilots/go-command-scope": [
+    "test_audit.GoScopeTests.test_nested_module_and_same_module_control"
+  ],
+  "pilots/inventory": [
+    "test_check.InventoryTests.test_duplicate_inline_contents_across_distinct_files_only",
+    "test_check.InventoryTests.test_fences_headings_and_small_paragraphs_excluded",
+    "test_check.InventoryTests.test_scope_rejects_duplicates_traversal_and_undeclared_files",
+    "test_token_selection.SelectionTests.test_declared_weight_exact_beats_order_greedy",
+    "test_token_selection.SelectionTests.test_never_assume_isolated_counts_are_additive",
+    "test_token_selection.SelectionTests.test_required_and_invalid_selection"
+  ],
+  "pilots/navigation-labels": [
+    "test_extend_suite.ExtensionTests.test_augmented_minimal_subsets_independent_pair_oracle",
+    "test_extend_suite.ExtensionTests.test_observed_report",
+    "test_extend_suite.ExtensionTests.test_two_new_cases_separate_all_semantic_classes",
+    "test_minimum_robust.MinimumRobustTests.test_exact_certificate_and_direct_projected_signatures",
+    "test_minimum_suite.MinimumSuiteTests.test_invalid_and_budget",
+    "test_minimum_suite.MinimumSuiteTests.test_observed_report",
+    "test_minimum_suite.MinimumSuiteTests.test_pair_separation_and_minimality_independent_oracle",
+    "test_minimum_suite.MinimumSuiteTests.test_target_separation_independent_oracle",
+    "test_minimum_suite.MinimumSuiteTests.test_unidentifiable_target_and_equivalent_classes",
+    "test_mixed_resilience.MixedResilienceTests.test_catalog_extension_and_every_single_omission",
+    "test_resilience_suite.ResilienceTests.test_duplicate_hypotheses_not_double_counted",
+    "test_resilience_suite.ResilienceTests.test_existing_table_independent_direct_oracle",
+    "test_resilience_suite.ResilienceTests.test_invalid_labels_and_shape",
+    "test_resilience_suite.ResilienceTests.test_robust_or_fragile_binary_examples"
+  ],
+  "pilots/notebook-schema": [
+    "test_audit.AuditTest.test_reject_dynamic_shape",
+    "test_audit.AuditTest.test_schema_nesting",
+    "test_version_floor.VersionFloorTest.test_complete_series_and_regression",
+    "test_version_floor.VersionFloorTest.test_requires_linked_declaration_not_just_same_field_name"
+  ],
+  "pilots/python-entrypoints": [
+    "test_replay.EntryPointTests.test_script_sibling_and_environment",
+    "test_replay.EntryPointTests.test_site_and_module_invocation_are_different"
+  ],
+  "pilots/python-fences": [
+    "test_check.PythonFenceTests.test_ast_can_accept_top_level_await_that_script_compilation_rejects",
+    "test_check.PythonFenceTests.test_cell_mode_is_not_a_syntax_bypass",
+    "test_check.PythonFenceTests.test_compilation_never_runs_code",
+    "test_check.PythonFenceTests.test_explicit_coverage_and_ordinals",
+    "test_check.PythonFenceTests.test_only_explicit_cell_block_gets_await_permission"
+  ],
+  "pilots/python-floor": [
+    "test_check.WheelContractTests.test_declared_floor_and_selected_requirement",
+    "test_check.WheelContractTests.test_reject_unrelated_conditional_or_wrong_version"
+  ],
+  "pilots/python-spans": [
+    "test_audit.SpanTests.test_decorator_and_physical_lines",
+    "test_audit.SpanTests.test_explicit_files_and_paths",
+    "test_audit.SpanTests.test_nested_and_multiple_markers_do_not_use_matrix_operator",
+    "test_audit.SpanTests.test_nested_multiline_string_and_crlf",
+    "test_audit.SpanTests.test_parenthesized_decorator_is_recovered_by_token_marker",
+    "test_audit.SpanTests.test_source_is_parsed_not_executed",
+    "test_definition_read.DefinitionTests.test_ambiguous_names_need_exact_line",
+    "test_definition_read.DefinitionTests.test_cli_never_executes_and_fails_closed",
+    "test_definition_read.DefinitionTests.test_decorated_nested_async_and_unicode_separator",
+    "test_definition_read.DefinitionTests.test_encoding_and_line_endings",
+    "test_definition_read.DefinitionTests.test_parenthesized_multiline_decorator_uses_lexical_marker",
+    "test_token_cost.CostTests.test_empty_scope_refused",
+    "test_token_cost.CostTests.test_nested_and_decorated_ranges_can_overlap",
+    "test_token_cost.CostTests.test_same_definition_one_read"
+  ],
+  "pilots/release-context": [
+    "test_blind_diff.BlindDiffTest.test_scoring_diffs_are_condition_relative_and_scope_checked",
+    "test_blind_diff.BlindDiffTest.test_worktree_binary_attribute_cannot_collapse_scored_text_changes",
+    "test_bytecode_input.BytecodeInputTests.test_native_import_context_can_hide_same_size_source_change",
+    "test_ci_attempt_receipt.AttemptReceiptTests.test_actual_attempts_same_run_different_effective_result",
+    "test_ci_attempt_receipt.AttemptReceiptTests.test_legacy_run_level_behavior_still_explicit",
+    "test_ci_attempt_receipt.AttemptReceiptTests.test_unknown_timing_and_mixed_attempts_refused",
+    "test_ci_matrix_receipt.MatrixReceiptTest.test_actual_public_observations",
+    "test_ci_matrix_receipt.MatrixReceiptTest.test_green_job_skipped_required_step_is_not_pass",
+    "test_ci_matrix_receipt.MatrixReceiptTest.test_omitted_job_fails_duplicate_or_stale_evidence_rejected",
+    "test_ci_step_outcome_receipt.RawOutcomeTests.test_actual_service_status_and_logged_outcome_diverge",
+    "test_ci_step_outcome_receipt.RawOutcomeTests.test_bad_identity_duplicate_or_conclusion_rejected",
+    "test_ci_step_outcome_receipt.RawOutcomeTests.test_missing_is_not_success_and_synthetic_all_success_control",
+    "test_git_exposure.GitExposureTest.test_sparse_and_deleted_docs_are_still_recoverable_inside_repository",
+    "test_pilot_roster.PilotRosterTests.test_literal_roster_hash_and_structure",
+    "test_pilot_roster.PilotRosterTests.test_native_expected_failure_is_green_but_not_passed",
+    "test_pilot_roster.PilotRosterTests.test_native_same_count_replacement_and_repetition",
+    "test_replay.ReleaseContextTests.test_exact_artifact_gate_before_any_execution",
+    "test_replay.ReleaseContextTests.test_preserved_native_observation_contract"
+  ],
+  "pilots/shell-fences": [
+    "test_check.ShellFenceTests.test_markdown_literal_nested_not_shell",
+    "test_check.ShellFenceTests.test_parse_does_not_execute_commands_or_guarantee_runtime",
+    "test_check.ShellFenceTests.test_real_syntax_not_prose",
+    "test_check.ShellFenceTests.test_remove_block_does_not_pass_vacuously",
+    "test_extra_replay.ExtraReplayTests.test_syntax_pass_does_not_imply_exact_argument"
+  ]
+}
