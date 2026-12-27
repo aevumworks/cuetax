@@ -36,8 +36,8 @@ python -B verify_pilots.py
 The runner discovers each directory containing Python pilot tests and
 runs it in a separate process, avoiding import-name collisions.
 The [reviewed exact roster](pilot-test-roster.json) includes the 88
-existing test identities from the prior trusted source and three new
-runner controls. It requires each approved identity to actually start
+existing test identities from the prior trusted source and five new
+runner/source controls. It requires each approved identity to actually start
 once and finish with a successful outcome. Missing, repeated or expected
 failure events cannot be replaced by unrelated passing tests with the
 same count. New tests are allowed; a new pilot still needs nonzero tests.
@@ -55,6 +55,31 @@ accepted. An actual expected-failure case exits 0 yet does not pass the
 strict receipt. A matching roster is not proof that a test body still
 checks the same behavior, or that an untrusted subprocess is honest.
 Only run this aggregate evaluator on trusted local pilot code; it executes tests.
+The aggregate runner now first requires the exact [approved test-file
+manifest](pilot-test-source.json). This checks the ordinary nested
+`pilots/**/test_*.py` file inventory and byte hashes before starting any
+test subprocess. It rejects changed, missing and unexpected files,
+rather than letting an agent replace an assertion under the same test
+name. A native fictional producer returns 71 instead of the approved
+17: the original test fails, while the weakened body with the same
+test ID and count passes the identity check; only the independent
+source receipt detects the replaced body. A legitimate test-source
+edit requires explicit independent fixture review and manifest update.
+For a static check alone, run the trusted script from an independently
+retained checkout, not from the candidate:
+
+```sh
+python -S -B pilot_source_receipt.py /path/to/settled-candidate approved-test-source.json --require-manifest-sha256 <digest>
+```
+
+This reads ordinary bounded test files without importing or executing
+candidate code. In the aggregate runner use `--source-manifest` and
+`--require-source-manifest-sha256` to use that independent approval.
+Exact bytes matter (the repository normalizes these test files to LF);
+the receipt covers only the declared test-file naming scope, not
+imported helpers, build tools, test semantics, or an actively changing
+or malicious filesystem. A candidate-controlled manifest is not an
+independent approval. The aggregate runner remains for trusted code only.
 The tests do not run model calls or evaluate live agent performance.
 
 For a later experiment, give each worker a separate, fresh copy of `fixture/` and the assigned task text from `study.json`. The grader and other conditions must stay out of the worker environment. After a submission freezes, collect its complete fixture tree and run the matching grader:

@@ -1,0 +1,165 @@
+{
+  "files": [
+    {
+      "path": "pilots/ablation-threshold/test_blocked_audit.py",
+      "sha256": "f0e99d43545fb5d36be2e166e3051a081f8c5833e76e4fb89a1b0e6e9d890926",
+      "size": 3444
+    },
+    {
+      "path": "pilots/ablation-threshold/test_missing_panel_bounds.py",
+      "sha256": "2532be476dedc97b9786427a041da214331db737389f9fd3fcad1466f00460fa",
+      "size": 2873
+    },
+    {
+      "path": "pilots/ablation-threshold/test_score_interval_bounds.py",
+      "sha256": "5fab178c8559671d5c94eece8e4871ff43354a069f2535e11fd79d947bda4154",
+      "size": 2264
+    },
+    {
+      "path": "pilots/ablation-threshold/test_threshold_audit.py",
+      "sha256": "4d201a466bdcf1b05a8919509dde2a94a5a660356c793be2f99bc9c4bec89d28",
+      "size": 1954
+    },
+    {
+      "path": "pilots/ast-read-boundaries/test_range_receipt.py",
+      "sha256": "6aeddccab1155d4f5388f23f008bbbe26b0dd4530e025778d650609a1d7114fe",
+      "size": 2895
+    },
+    {
+      "path": "pilots/go-command-scope/test_audit.py",
+      "sha256": "a2021036c7458643bfe08e8339de4c2aaabc58ed47bb2f2ae2c1c451cc877453",
+      "size": 1589
+    },
+    {
+      "path": "pilots/inventory/test_check.py",
+      "sha256": "dd4e114a31e0721dcc4504f1693168b0b69644fbbb3e54dc5d4b1cad006ccd6b",
+      "size": 1574
+    },
+    {
+      "path": "pilots/inventory/test_token_selection.py",
+      "sha256": "b72bd577683ae263f83ae7076e7bf784de89cfdf4261d4f6dfe75e6672956996",
+      "size": 1621
+    },
+    {
+      "path": "pilots/navigation-labels/test_extend_suite.py",
+      "sha256": "c1e8db47bdfda49a848719f4e0a31f28d907c1eb6763aef456fbc67749f8a63e",
+      "size": 2269
+    },
+    {
+      "path": "pilots/navigation-labels/test_minimum_robust.py",
+      "sha256": "d0fb145cbed8d2fe4a0627b24d387cd56f6555d93e089ab36a697741f8ab5903",
+      "size": 1341
+    },
+    {
+      "path": "pilots/navigation-labels/test_minimum_suite.py",
+      "sha256": "573635b29db99ffad58fbad62221d3a55c0fb08eba9ce90eac033bf095e7e692",
+      "size": 2315
+    },
+    {
+      "path": "pilots/navigation-labels/test_mixed_resilience.py",
+      "sha256": "bb11a57de5932ec73b36b5fd90a697b35c679aac4c6d69120e8f30acc5b610ac",
+      "size": 1159
+    },
+    {
+      "path": "pilots/navigation-labels/test_resilience_suite.py",
+      "sha256": "4eef3ac266913fc059647a5742c9ddc5041c20dfb05365db9c0ef92e83ed6c3e",
+      "size": 2099
+    },
+    {
+      "path": "pilots/notebook-schema/test_audit.py",
+      "sha256": "b4315eca7ab002653d9b850f696786a352c36ef1d9231c0162fc2001908bfd31",
+      "size": 1556
+    },
+    {
+      "path": "pilots/notebook-schema/test_version_floor.py",
+      "sha256": "930737364278d57591034c5d497b35f5b9faf2a9448f98b776533472d4e3a77d",
+      "size": 2140
+    },
+    {
+      "path": "pilots/python-entrypoints/test_replay.py",
+      "sha256": "84244bf047c7ce0df6de6a4c9937096140c2c93903cfbae7c32e1edc80c6d2d5",
+      "size": 1531
+    },
+    {
+      "path": "pilots/python-fences/test_check.py",
+      "sha256": "75eda6222626374a88c9c4d83f4804d0a1ba929daf6322a7e4cb9059c2f6c7ae",
+      "size": 2012
+    },
+    {
+      "path": "pilots/python-floor/test_check.py",
+      "sha256": "af1b4515d3d0b04b37c0756fc3b4d3fabe89be114fde227f6bc18d5c0e7f10ad",
+      "size": 1757
+    },
+    {
+      "path": "pilots/python-spans/test_audit.py",
+      "sha256": "0ad3dc9f29c7c189bf54eabfb9e584ca4a9ef4e84427dd24ec9142159fd5fd9f",
+      "size": 2645
+    },
+    {
+      "path": "pilots/python-spans/test_definition_read.py",
+      "sha256": "0a0adc255e021a3f41eda87b32766f0fd0774f9beeae21a59ebbf5c29e5c87a8",
+      "size": 3313
+    },
+    {
+      "path": "pilots/python-spans/test_token_cost.py",
+      "sha256": "da5ff91027c3198c6821d7b0abe6a55d47ba922e1c92e20d0209ebcd06336007",
+      "size": 1295
+    },
+    {
+      "path": "pilots/release-context/test_blind_diff.py",
+      "sha256": "dfd6da0156f2a73bc06b10a23e8a8a664ebecef25c371050c9e602fc8e8e2816",
+      "size": 912
+    },
+    {
+      "path": "pilots/release-context/test_bytecode_input.py",
+      "sha256": "b3cca38d1b2d0c0f78389cd215eac6fd97290d7fe779dc533e57c839fa3a0821",
+      "size": 1125
+    },
+    {
+      "path": "pilots/release-context/test_ci_attempt_receipt.py",
+      "sha256": "42f4e954be9e43120aa5c1527b2290bd234bd065a27ef3e5b98b7d2386897971",
+      "size": 2070
+    },
+    {
+      "path": "pilots/release-context/test_ci_matrix_receipt.py",
+      "sha256": "1c4ef321b0efadedadd3351d1328ebee352606b3a8cd082ef170c335f6a33819",
+      "size": 1719
+    },
+    {
+      "path": "pilots/release-context/test_ci_step_outcome_receipt.py",
+      "sha256": "46c314b0b7f9ffc05ae6f60d2c964c8289a2e15541d82f0549164f6d26a940eb",
+      "size": 2450
+    },
+    {
+      "path": "pilots/release-context/test_git_exposure.py",
+      "sha256": "cd94935f87ac7a21da34cdf173b59c794e00e6515ec2d348480fa8f27db7f829",
+      "size": 785
+    },
+    {
+      "path": "pilots/release-context/test_pilot_roster.py",
+      "sha256": "8f60cd34af2a5206a1460a7014b9b91242e0051bb844761a852a6a9c4f4630e9",
+      "size": 3282
+    },
+    {
+      "path": "pilots/release-context/test_pilot_source_receipt.py",
+      "sha256": "c5aa36b2514ee5e1cc3870fb3adae5f58ef5b0083e6a95c7b05f9ff698bb10f0",
+      "size": 4000
+    },
+    {
+      "path": "pilots/release-context/test_replay.py",
+      "sha256": "6d08ca82704e0d950eb8e215c7e7948fcfa93649a66b20ae73204c6305c42791",
+      "size": 1134
+    },
+    {
+      "path": "pilots/shell-fences/test_check.py",
+      "sha256": "3f9c8cf411dc0c5e40715c6672ba8e6a3bada0692d548086c14ab8fa56ca30d9",
+      "size": 1239
+    },
+    {
+      "path": "pilots/shell-fences/test_extra_replay.py",
+      "sha256": "38b34f9229fb6d9d560a2738fd4adecb89b32d6601151c75eb846876b93726d9",
+      "size": 1011
+    }
+  ],
+  "scope": "pilots/**/test_*.py"
+}

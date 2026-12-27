@@ -1,1 +1,2 @@
 fixture/** text eol=lf
+pilots/**/test_*.py text eol=lf

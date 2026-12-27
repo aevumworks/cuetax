@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from pilot_source_receipt import review as review_sources, MANIFEST as SOURCE_MANIFEST
 
 ROOT=Path(__file__).resolve().parent
 ROSTER=ROOT/"pilot-test-roster.json"
@@ -95,7 +96,14 @@ def main():
                    help="fail if any pilot test was skipped (requires optional tools)")
     p.add_argument("--roster",type=Path,default=ROSTER,help="independently retained approved test IDs")
     p.add_argument("--require-roster-sha256",help="independently approved exact roster bytes")
+    p.add_argument("--source-manifest",type=Path,default=SOURCE_MANIFEST,help="independently approved exact pilot test file bytes")
+    p.add_argument("--require-source-manifest-sha256",help="independently approved source manifest bytes")
     args=p.parse_args()
+    try:source_receipt=review_sources(ROOT,args.source_manifest,args.require_source_manifest_sha256)
+    except (OSError,ValueError,TypeError,RecursionError):p.exit(2,"Approved pilot test source unavailable.\n")
+    if not source_receipt["matched"]:
+        print(json.dumps({"matched":False,"test_sources":source_receipt,"pilots":[]},indent=2))
+        return 1
     directories=sorted({f.parent for f in (ROOT/"pilots").rglob("test_*.py")})
     if not directories:
         p.exit(2,"No Python pilot tests found.\n")
@@ -124,7 +132,7 @@ def main():
             continue
         reports.append({"pilot":name,**{k:v for k,v in r.items() if k!="events"},**q})
         if proc.returncode or not q["matched"]:passed=False
-    print(json.dumps({"pilots":reports,"matched":passed,"require_no_skips":args.require_no_skips,"roster_sha256":roster_sha},indent=2))
+    print(json.dumps({"pilots":reports,"matched":passed,"require_no_skips":args.require_no_skips,"roster_sha256":roster_sha,"test_sources":source_receipt},indent=2))
     return int(not passed)
 
 
