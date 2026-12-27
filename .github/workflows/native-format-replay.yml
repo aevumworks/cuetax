@@ -31,3 +31,5 @@ jobs:
           "$py" -m pip install pydantic==2.13.4
           "$py" -B pilots/schema-format/coercion_replay.py
           "$py" -B pilots/schema-format/coercion_checks.py
+          "$py" -B pilots/schema-format/object_handoff_replay.py
+          "$py" -B pilots/schema-format/object_handoff_checks.py

@@ -206,3 +206,43 @@ uses the decoded host scalar, boolean distinct from numbers and an
 exact Python numeric equality comparison; it does not preserve lexical
 notation, signed zero, or arbitrary decimal precision and is not a
 proof of overall schema equivalence.
+
+## A valid object can become invalid or incomplete during handoff
+
+The [object handoff receipt](object_handoff_receipt.py) constructs a native
+Pydantic model from a limited declarative field inventory. It observes
+validation of an actual raw JSON object, and separately checks the emitted
+object against its generated schema and original decoded fields. This is
+particularly relevant when tool results or agent handoffs are serialized
+with omission flags; input validation alone is not a delivery contract.
+
+A native matrix of 48 input/policy combinations (eight invented payloads,
+three extra-field policies, lax and strict) yielded 31 accepted models
+and 124 actual `model_dump(mode="json")` outputs. Of those outputs,
+25 were rejected by the generated schema and 37 omitted at least one
+explicit input field. A required nullable field with an explicit null
+passes strict input validation yet disappears with `exclude_none=True`.
+Explicitly supplied default values can disappear with `exclude_defaults`
+even while the result remains schema-valid. With `extra="ignore"`,
+an unexpected field passes input schema validation and is discarded;
+`extra="allow"` preserves it in the tested control.
+
+```sh
+python -B pilots/schema-format/object_handoff_replay.py
+python -B pilots/schema-format/object_handoff_checks.py
+python -B pilots/schema-format/object_handoff_receipt.py fields.json cases.json --extra forbid --target strict --dump unset --require-schema --require-preservation --require-no-added
+```
+
+Example field declaration:
+`{"id":{"type":"integer","required":true},"note":{"type":"nullable-string","required":true},"limit":{"type":"integer","default":10}}`.
+Cases use the same explicit raw JSON and expected native-validity format
+as the scalar receipt. The user chooses one dump policy (default, unset,
+none, defaults). The optional schema gate requires schema acceptance of
+both an accepted input and chosen output; preservation disallows missing
+or changed supplied values; no-added additionally rejects introduced
+fields. Exit 0/1/2 means matching, different, or unavailable respectively.
+The other dump modes remain visible as diagnostic counts. Outputs do not
+include keys, values, validation error details or model dumps. Only
+bounded flat scalar objects, explicit simple field types and defaults are
+supported. This is not a general model/schema equivalence proof or a
+provider behavior claim. See the [native frozen matrix](observed-object-handoff.json).

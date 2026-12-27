@@ -144,3 +144,5 @@ separate schema acceptance, lax and strict runtime verdicts and numeric
 value preservation. A strict successful float parse can still alter a
 large integer. Use an explicit agreement and preservation gate; no model
 or provider API runs.
+
+[Native object handoff qualification](pilots/schema-format/README.md#a-valid-object-can-become-invalid-or-incomplete-during-handoff): actual Pydantic validation and four dump policies show why schema-valid inputs/outputs can still lose required nulls or explicit fields. Bounded declarative flat model and redacted per-case acceptance counts.
