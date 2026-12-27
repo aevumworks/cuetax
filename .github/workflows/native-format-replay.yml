@@ -24,6 +24,7 @@ jobs:
           "$py" -m pip install jsonschema==4.26.0 attrs==26.1.0 referencing==0.37.0 jsonschema-specifications==2025.9.1 rpds-py==2026.6.3
           "$py" -B pilots/schema-format/replay.py base
           "$py" -B pilots/schema-format/probe_replay.py base
+          "$py" -B pilots/schema-format/dialect_replay.py
           "$py" -m pip install rfc3339-validator==0.1.4 six==1.17.0
           "$py" -B pilots/schema-format/replay.py date-extra
           "$py" -B pilots/schema-format/probe_replay.py date-extra

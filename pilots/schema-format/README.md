@@ -103,3 +103,59 @@ single-mutation contracts and CLI exit/redaction controls are checked.
 The email example is a chosen acceptance policy, not an RFC conformance
 claim. Replay using `python -B pilots/schema-format/probe_replay.py base`
 and then `date-extra` after installing the same pinned extra.
+
+## Accepted schema syntax does not establish the intended dialect
+
+Use [dialect_receipt.py](dialect_receipt.py) to independently replay
+approved positive and negative cases through the installed Draft 7
+and Draft 2020-12 validation classes. A successful metaschema check
+under both dialects is not proof the same keyword is active in both.
+The documented semantics of
+[Draft 7 references](https://json-schema.org/draft-07/json-schema-core),
+[conditional dependencies](https://json-schema.org/understanding-json-schema/reference/conditionals),
+and [array tuples](https://json-schema.org/understanding-json-schema/reference/array)
+motivate these six deliberately small fixtures.
+
+Actual jsonschema 4.26.0, [frozen 12-case observations](observed-dialects.json):
+
+| Negative case | Draft 7 | 2020-12 |
+| --- | --- | --- |
+| String too long next to a local reference | accepts | rejects |
+| Missing dependentRequired field | accepts | rejects |
+| Wrong prefixItems element type | accepts | rejects |
+| Unexpected unevaluatedProperties field | accepts | rejects |
+| Missing legacy dependencies field | rejects | accepts |
+| Ordinary required field absent | rejects | rejects |
+
+Every schema passes the metaschema checks of both dialects as tested;
+all six positive controls pass both. This is expected dialect semantics,
+not a jsonschema bug, provider enforcement claim, or an implication that
+a migration should blindly replace keywords. The receipt explicitly
+selects dialect classes, removing only the root dialect declaration for
+the comparison and separately reporting declaration compatibility.
+
+```sh
+python -m pip install jsonschema==4.26.0
+python -B pilots/schema-format/dialect_replay.py
+python -B pilots/schema-format/dialect_receipt.py schema.json cases.json --target 2020-12 --require-agreement
+```
+
+Approve cases independently as a JSON array of objects containing
+`instance` and boolean `expected_valid`. Exit 0 requires the selected
+target's outcomes to match and any explicit root declaration to match
+the selected dialect. An absent declaration is reported as null; the
+explicit `--target` is still required. Add `--require-agreement` to
+require both dialects to validate the schema and agree on the supplied
+cases. Exit 1 means target/optional agreement qualification failed;
+2 means evidence unavailable. The report exposes verdicts and case
+ordinals, not instance values or validation messages.
+
+The trusted local pilot deliberately accepts a narrow bounded keyword
+subset with at most 64 cases and 1 MiB per JSON input, rejects duplicate
+members, foreign dialects, nested dialect declarations, resource IDs,
+schema-valued legacy dependencies and chained or remote refs; references
+may only point into a simple top-level definition. No format-checker
+assertions, arbitrary custom vocabulary, network resolution, inference
+calls or general equivalence proof are included. Twelve positive/negative
+case observations, CLI exit checks, four refused scope controls and one
+incompatible declaration control are replayed in CI with pinned dependencies.

@@ -130,3 +130,10 @@ dependency environments: an invalid date-time initially passes with
 checker enabled (no registered checker), then fails when the date validator
 is present. Nine controlled cases in each environment, plus strict
 registration and CLI redaction tests. No model or paid API runs.
+
+[Native JSON Schema dialect qualification](pilots/schema-format/README.md#accepted-schema-syntax-does-not-establish-the-intended-dialect):
+six schemas pass both Draft 7 and 2020-12 metaschema checks in actual
+jsonschema 4.26.0, yet five negative probes reverse their verdict;
+all six positives agree. The bounded CLI checks independently approved
+cases against a selected dialect and optionally demands agreement.
+No provider or model inference is involved.

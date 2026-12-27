@@ -1,0 +1,149 @@
+{
+  "fixtures": {
+    "dependencies": {
+      "cases": [
+        {
+          "case": 1,
+          "expected_valid": true,
+          "verdicts": {
+            "2020-12": true,
+            "draft7": true
+          }
+        },
+        {
+          "case": 2,
+          "expected_valid": false,
+          "verdicts": {
+            "2020-12": true,
+            "draft7": false
+          }
+        }
+      ],
+      "disagreement": [
+        2
+      ],
+      "target": "draft7"
+    },
+    "dependentRequired": {
+      "cases": [
+        {
+          "case": 1,
+          "expected_valid": true,
+          "verdicts": {
+            "2020-12": true,
+            "draft7": true
+          }
+        },
+        {
+          "case": 2,
+          "expected_valid": false,
+          "verdicts": {
+            "2020-12": false,
+            "draft7": true
+          }
+        }
+      ],
+      "disagreement": [
+        2
+      ],
+      "target": "2020-12"
+    },
+    "prefixItems": {
+      "cases": [
+        {
+          "case": 1,
+          "expected_valid": true,
+          "verdicts": {
+            "2020-12": true,
+            "draft7": true
+          }
+        },
+        {
+          "case": 2,
+          "expected_valid": false,
+          "verdicts": {
+            "2020-12": false,
+            "draft7": true
+          }
+        }
+      ],
+      "disagreement": [
+        2
+      ],
+      "target": "2020-12"
+    },
+    "ref_sibling": {
+      "cases": [
+        {
+          "case": 1,
+          "expected_valid": true,
+          "verdicts": {
+            "2020-12": true,
+            "draft7": true
+          }
+        },
+        {
+          "case": 2,
+          "expected_valid": false,
+          "verdicts": {
+            "2020-12": false,
+            "draft7": true
+          }
+        }
+      ],
+      "disagreement": [
+        2
+      ],
+      "target": "2020-12"
+    },
+    "required_control": {
+      "cases": [
+        {
+          "case": 1,
+          "expected_valid": true,
+          "verdicts": {
+            "2020-12": true,
+            "draft7": true
+          }
+        },
+        {
+          "case": 2,
+          "expected_valid": false,
+          "verdicts": {
+            "2020-12": false,
+            "draft7": false
+          }
+        }
+      ],
+      "disagreement": [],
+      "target": "2020-12"
+    },
+    "unevaluatedProperties": {
+      "cases": [
+        {
+          "case": 1,
+          "expected_valid": true,
+          "verdicts": {
+            "2020-12": true,
+            "draft7": true
+          }
+        },
+        {
+          "case": 2,
+          "expected_valid": false,
+          "verdicts": {
+            "2020-12": false,
+            "draft7": true
+          }
+        }
+      ],
+      "disagreement": [
+        2
+      ],
+      "target": "2020-12"
+    }
+  },
+  "incompatible_declaration_controls": 1,
+  "invalid_scope_controls": 4,
+  "jsonschema": "4.26.0"
+}
