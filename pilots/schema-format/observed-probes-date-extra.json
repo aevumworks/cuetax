@@ -1,0 +1,104 @@
+{
+  "branch_bypass": {
+    "matches": false,
+    "probes": [
+      {
+        "expected_format": "uuid",
+        "expected_format_failure_observed": true,
+        "guard": "format",
+        "negative_checked_valid": true,
+        "negative_default_valid": true,
+        "outcome": "negative_accepted",
+        "positive_checked_valid": true,
+        "positive_default_valid": true,
+        "probe": 1
+      }
+    ],
+    "scope": "single_existing_json_value_positive_negative_probe"
+  },
+  "confounded": {
+    "matches": false,
+    "probes": [
+      {
+        "expected_format": "uuid",
+        "expected_format_failure_observed": true,
+        "guard": "format",
+        "negative_checked_valid": false,
+        "negative_default_valid": false,
+        "outcome": "structural_rejection_confounds_format",
+        "positive_checked_valid": true,
+        "positive_default_valid": true,
+        "probe": 1
+      }
+    ],
+    "scope": "single_existing_json_value_positive_negative_probe"
+  },
+  "date": {
+    "matches": true,
+    "probes": [
+      {
+        "expected_format": "date-time",
+        "expected_format_failure_observed": true,
+        "guard": "format",
+        "negative_checked_valid": false,
+        "negative_default_valid": true,
+        "outcome": "pass",
+        "positive_checked_valid": true,
+        "positive_default_valid": true,
+        "probe": 1
+      }
+    ],
+    "scope": "single_existing_json_value_positive_negative_probe"
+  },
+  "email_business_control": {
+    "matches": false,
+    "probes": [
+      {
+        "expected_format": "email",
+        "expected_format_failure_observed": false,
+        "guard": "format",
+        "negative_checked_valid": true,
+        "negative_default_valid": true,
+        "outcome": "negative_accepted",
+        "positive_checked_valid": true,
+        "positive_default_valid": true,
+        "probe": 1
+      }
+    ],
+    "scope": "single_existing_json_value_positive_negative_probe"
+  },
+  "structure": {
+    "matches": true,
+    "probes": [
+      {
+        "expected_format": null,
+        "expected_format_failure_observed": false,
+        "guard": "structure",
+        "negative_checked_valid": false,
+        "negative_default_valid": false,
+        "outcome": "pass",
+        "positive_checked_valid": true,
+        "positive_default_valid": true,
+        "probe": 1
+      }
+    ],
+    "scope": "single_existing_json_value_positive_negative_probe"
+  },
+  "uuid": {
+    "matches": true,
+    "probes": [
+      {
+        "expected_format": "uuid",
+        "expected_format_failure_observed": true,
+        "guard": "format",
+        "negative_checked_valid": false,
+        "negative_default_valid": true,
+        "outcome": "pass",
+        "positive_checked_valid": true,
+        "positive_default_valid": true,
+        "probe": 1
+      }
+    ],
+    "scope": "single_existing_json_value_positive_negative_probe"
+  }
+}

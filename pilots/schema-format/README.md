@@ -55,3 +55,51 @@ branch show why registered or called does not imply effective rejection.
 The native replay also verifies CLI fail-closed behavior for unknown
 format registration, duplicate schema member and private-value omission.
 This is an observational qualification tool, not a jsonschema defect claim.
+
+## Turn a written acceptance rule into a counterexample gate
+
+`probe_gate.py` accepts explicit user-defined positive/negative pairs. Each
+pair must differ at exactly one existing JSON value selected by a JSON
+Pointer (empty pointer means the whole instance). Other values and structure
+must remain identical. Example schema:
+
+```json
+{"type":"object","properties":{"when":{"type":"string","format":"date-time"}},"required":["when"]}
+```
+
+Example probe array:
+
+```json
+[{"pointer":"/when","guard":"format","format":"date-time","positive":{"when":"2026-01-02T03:04:05Z"},"negative":{"when":"not-a-date"}}]
+```
+
+```sh
+python -B pilots/schema-format/probe_gate.py schema.json probes.json
+```
+
+A passing format probe requires the positive example valid with and
+without the checker, the negative valid by default yet rejected with the
+checker, and an actual failure reported by the named registered checker.
+A structural rejection of the negative example in default mode is
+**confounded** for a format-specific probe, even if the checker also
+fails. Set `guard: "structure"` (or `"either"`) and `format: null` for
+the corresponding expected behavior. The gate refuses multi-value
+changes, equal values, missing selected fields and invalid pointers.
+Exit 0 means every supplied probe passed; 1 means a probe failed;
+2 means the contract is unavailable. Instance values and pointers are
+not printed. This proves observed fixture behavior only; the named
+checker could execute at another schema location on the changed value,
+so it is not formal causality, schema completeness, or general format
+conformance.
+
+Actual six-case [core](observed-probes-core.json) and
+[date-extra](observed-probes-date-extra.json) controls: UUID and
+structural tests pass, the date-specific negative only passes the
+qualification gate after the optional date checker is present,
+the user-defined `a@` negative remains accepted by the email checker
+in both environments, a fallback anyOf branch stays valid, and a default
+minLength failure is not credited as format enforcement. Five invalid
+single-mutation contracts and CLI exit/redaction controls are checked.
+The email example is a chosen acceptance policy, not an RFC conformance
+claim. Replay using `python -B pilots/schema-format/probe_replay.py base`
+and then `date-extra` after installing the same pinned extra.
