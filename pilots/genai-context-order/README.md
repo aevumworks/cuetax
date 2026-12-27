@@ -107,3 +107,60 @@ bytes versus 300 witness bytes in this fixture; not reversible compression).
 guessable, and the reviewer still needs the actual captured request
 bodies. Share only authorized data. The witness is not proof of provenance,
 an untrusted provider's request authenticity, or authorization to run a tool.
+
+## Identify the first broken boundary over several tool rounds
+
+A single continuation comparison does not check later tool rounds.
+`chain_replay.py` runs a two-round AFC fixture through the actual SDK
+3.12.0 and HTTPX2 2.18.2, with the same dictionary/typed Content controls,
+sync/async and streamed/plain. Eight invocations produce 24 mock HTTP
+requests and 16 pure fictional lookups. In the four dictionary histories
+the first request matches, then both continuations differ; the first
+altered boundary is `round1`. All four typed histories match all three
+requests. A local flush candidate described earlier matches all eight
+histories on this matrix too.
+
+```sh
+python -B pilots/genai-context-order/chain_replay.py
+```
+
+[Actual native observations](chain-observed.json). Removing the middle
+captured request from the dictionary histories leaves it unverified;
+the last request still differs and must not be dropped. The typed
+controls likewise retain a missing-middle result even though the
+initial and final requests are correct.
+
+Use the dependency-free chain command for an independently approved
+append-only sequence of named steps. The initial step's append is the
+initial contents; each later step's append is the independently approved
+new context. For example:
+
+```json
+{"steps":[{"id":"initial","append":[{"role":"user","parts":[{"text":"first"}]}]},{"id":"round1","append":[{"role":"model","parts":[{"text":"approved response"}]}]}]}
+```
+
+Capture the fixed step roster and compact hashes, then verify a separately
+recorded observation file containing `{"requests":{"initial":{"contents":[...]}, "round1":{"contents":[...]}}}`.
+Each body is the complete captured contents at that step. The observation's
+mapping from request to step is admitted separately, not inferred from a
+candidate request. No original approval needs to accompany the witness.
+
+```sh
+python -S -B pilots/genai-context-order/chain_receipt.py capture approved-chain.json --require-approved-sha256 APPROVAL_HEX --out chain-witness.json
+python -S -B pilots/genai-context-order/chain_receipt.py verify chain-witness.json observations.json --require-contract-sha256 WITNESS_HEX
+```
+
+The command derives each expected cumulative turn-digest roster from the
+pinned append-only steps, returns all explicit step outcomes plus the first
+nonmatching step and each first differing turn. Exit 0 matches every step;
+1 indicates differences; 2 indicates missing/invalid/unverified evidence.
+Unknown step IDs or duplicate JSON keys are refused. Missing or unavailable
+bodies remain unverified, while known differences remain in the report.
+An unverified step takes precedence over differences in the overall exit.
+Input is bounded to 64 steps, 512 cumulative turns and 512 KiB per JSON file.
+
+This is a diagnostic for an explicitly admitted ordered append-only
+history, not an assertion that all application histories should be
+append-only. Summarization, truncation or a legitimate changed history
+needs a separate approval. The witness is neither encryption nor proof
+of request chronology, authorization, completeness, or tool settlement.

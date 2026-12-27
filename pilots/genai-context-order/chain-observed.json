@@ -1,0 +1,648 @@
+{
+  "cases": {
+    "dict-plain-async": {
+      "local_calls": 2,
+      "missing_middle": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "unverified",
+        "step_ids_by_status": {
+          "differs": [
+            "round2"
+          ],
+          "matches": [
+            "initial"
+          ],
+          "unverified": [
+            "round1"
+          ]
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": null,
+            "status": "unverified"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": 0,
+            "id": "round2",
+            "observed_turns": 6,
+            "status": "differs"
+          }
+        ]
+      },
+      "receipt": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "differs",
+        "step_ids_by_status": {
+          "differs": [
+            "round1",
+            "round2"
+          ],
+          "matches": [
+            "initial"
+          ],
+          "unverified": []
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": 0,
+            "id": "round1",
+            "observed_turns": 4,
+            "status": "differs"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": 0,
+            "id": "round2",
+            "observed_turns": 6,
+            "status": "differs"
+          }
+        ]
+      },
+      "requests": 3
+    },
+    "dict-plain-sync": {
+      "local_calls": 2,
+      "missing_middle": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "unverified",
+        "step_ids_by_status": {
+          "differs": [
+            "round2"
+          ],
+          "matches": [
+            "initial"
+          ],
+          "unverified": [
+            "round1"
+          ]
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": null,
+            "status": "unverified"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": 0,
+            "id": "round2",
+            "observed_turns": 6,
+            "status": "differs"
+          }
+        ]
+      },
+      "receipt": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "differs",
+        "step_ids_by_status": {
+          "differs": [
+            "round1",
+            "round2"
+          ],
+          "matches": [
+            "initial"
+          ],
+          "unverified": []
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": 0,
+            "id": "round1",
+            "observed_turns": 4,
+            "status": "differs"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": 0,
+            "id": "round2",
+            "observed_turns": 6,
+            "status": "differs"
+          }
+        ]
+      },
+      "requests": 3
+    },
+    "dict-stream-async": {
+      "local_calls": 2,
+      "missing_middle": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "unverified",
+        "step_ids_by_status": {
+          "differs": [
+            "round2"
+          ],
+          "matches": [
+            "initial"
+          ],
+          "unverified": [
+            "round1"
+          ]
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": null,
+            "status": "unverified"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": 0,
+            "id": "round2",
+            "observed_turns": 6,
+            "status": "differs"
+          }
+        ]
+      },
+      "receipt": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "differs",
+        "step_ids_by_status": {
+          "differs": [
+            "round1",
+            "round2"
+          ],
+          "matches": [
+            "initial"
+          ],
+          "unverified": []
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": 0,
+            "id": "round1",
+            "observed_turns": 4,
+            "status": "differs"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": 0,
+            "id": "round2",
+            "observed_turns": 6,
+            "status": "differs"
+          }
+        ]
+      },
+      "requests": 3
+    },
+    "dict-stream-sync": {
+      "local_calls": 2,
+      "missing_middle": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "unverified",
+        "step_ids_by_status": {
+          "differs": [
+            "round2"
+          ],
+          "matches": [
+            "initial"
+          ],
+          "unverified": [
+            "round1"
+          ]
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": null,
+            "status": "unverified"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": 0,
+            "id": "round2",
+            "observed_turns": 6,
+            "status": "differs"
+          }
+        ]
+      },
+      "receipt": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "differs",
+        "step_ids_by_status": {
+          "differs": [
+            "round1",
+            "round2"
+          ],
+          "matches": [
+            "initial"
+          ],
+          "unverified": []
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": 0,
+            "id": "round1",
+            "observed_turns": 4,
+            "status": "differs"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": 0,
+            "id": "round2",
+            "observed_turns": 6,
+            "status": "differs"
+          }
+        ]
+      },
+      "requests": 3
+    },
+    "typed-plain-async": {
+      "local_calls": 2,
+      "missing_middle": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "unverified",
+        "step_ids_by_status": {
+          "differs": [],
+          "matches": [
+            "initial",
+            "round2"
+          ],
+          "unverified": [
+            "round1"
+          ]
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": null,
+            "status": "unverified"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": null,
+            "id": "round2",
+            "observed_turns": 7,
+            "status": "matches"
+          }
+        ]
+      },
+      "receipt": {
+        "first_nonmatching_step": null,
+        "matched": true,
+        "status": "matches",
+        "step_ids_by_status": {
+          "differs": [],
+          "matches": [
+            "initial",
+            "round1",
+            "round2"
+          ],
+          "unverified": []
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": 5,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": null,
+            "id": "round2",
+            "observed_turns": 7,
+            "status": "matches"
+          }
+        ]
+      },
+      "requests": 3
+    },
+    "typed-plain-sync": {
+      "local_calls": 2,
+      "missing_middle": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "unverified",
+        "step_ids_by_status": {
+          "differs": [],
+          "matches": [
+            "initial",
+            "round2"
+          ],
+          "unverified": [
+            "round1"
+          ]
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": null,
+            "status": "unverified"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": null,
+            "id": "round2",
+            "observed_turns": 7,
+            "status": "matches"
+          }
+        ]
+      },
+      "receipt": {
+        "first_nonmatching_step": null,
+        "matched": true,
+        "status": "matches",
+        "step_ids_by_status": {
+          "differs": [],
+          "matches": [
+            "initial",
+            "round1",
+            "round2"
+          ],
+          "unverified": []
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": 5,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": null,
+            "id": "round2",
+            "observed_turns": 7,
+            "status": "matches"
+          }
+        ]
+      },
+      "requests": 3
+    },
+    "typed-stream-async": {
+      "local_calls": 2,
+      "missing_middle": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "unverified",
+        "step_ids_by_status": {
+          "differs": [],
+          "matches": [
+            "initial",
+            "round2"
+          ],
+          "unverified": [
+            "round1"
+          ]
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": null,
+            "status": "unverified"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": null,
+            "id": "round2",
+            "observed_turns": 7,
+            "status": "matches"
+          }
+        ]
+      },
+      "receipt": {
+        "first_nonmatching_step": null,
+        "matched": true,
+        "status": "matches",
+        "step_ids_by_status": {
+          "differs": [],
+          "matches": [
+            "initial",
+            "round1",
+            "round2"
+          ],
+          "unverified": []
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": 5,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": null,
+            "id": "round2",
+            "observed_turns": 7,
+            "status": "matches"
+          }
+        ]
+      },
+      "requests": 3
+    },
+    "typed-stream-sync": {
+      "local_calls": 2,
+      "missing_middle": {
+        "first_nonmatching_step": "round1",
+        "matched": false,
+        "status": "unverified",
+        "step_ids_by_status": {
+          "differs": [],
+          "matches": [
+            "initial",
+            "round2"
+          ],
+          "unverified": [
+            "round1"
+          ]
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": null,
+            "status": "unverified"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": null,
+            "id": "round2",
+            "observed_turns": 7,
+            "status": "matches"
+          }
+        ]
+      },
+      "receipt": {
+        "first_nonmatching_step": null,
+        "matched": true,
+        "status": "matches",
+        "step_ids_by_status": {
+          "differs": [],
+          "matches": [
+            "initial",
+            "round1",
+            "round2"
+          ],
+          "unverified": []
+        },
+        "steps": [
+          {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "id": "initial",
+            "observed_turns": 3,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "id": "round1",
+            "observed_turns": 5,
+            "status": "matches"
+          },
+          {
+            "expected_turns": 7,
+            "first_differing_turn": null,
+            "id": "round2",
+            "observed_turns": 7,
+            "status": "matches"
+          }
+        ]
+      },
+      "requests": 3
+    }
+  },
+  "google_genai": "3.12.0",
+  "httpx2": "2.18.2",
+  "invocations": 8,
+  "live_requests": 0
+}

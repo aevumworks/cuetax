@@ -46,3 +46,5 @@ jobs:
           PYTHONUTF8=1 "$py" -B pilots/genai-context-order/replay.py > observed-genai-context.json
           "$py" -c "import json; assert json.load(open('observed-genai-context.json', encoding='utf-8')) == json.load(open('pilots/genai-context-order/observed.json', encoding='utf-8'))"
           "$py" -S -B -m unittest discover -s pilots/genai-context-order
+          PYTHONUTF8=1 "$py" -B pilots/genai-context-order/chain_replay.py > observed-genai-chain.json
+          "$py" -c "import json; assert json.load(open('observed-genai-chain.json', encoding='utf-8')) == json.load(open('pilots/genai-context-order/chain-observed.json', encoding='utf-8'))"

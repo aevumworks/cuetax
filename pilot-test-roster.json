@@ -24,6 +24,9 @@
     "test_range_receipt.ReceiptTests.test_invalid_and_cli"
   ],
   "pilots/genai-context-order": [
+    "test_chain_receipt.ChainTests.test_cli_original_removed_and_mixed_verdict",
+    "test_chain_receipt.ChainTests.test_first_bad_step_and_missing",
+    "test_chain_receipt.ChainTests.test_invalid_inputs",
     "test_compact_receipt.CompactTests.test_cli_without_original_and_read_only",
     "test_compact_receipt.CompactTests.test_invalid_manifest",
     "test_compact_receipt.CompactTests.test_structural_equivalence",
