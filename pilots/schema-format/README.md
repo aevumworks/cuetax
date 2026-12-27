@@ -290,3 +290,46 @@ general authorization/security gateway. No fixture ever executes a tool.
 The [frozen native receipt](observed-sdk-tool.json) records all verdicts
 and mock request counts, with separate tests for clear controls and
 the two parser modes.
+
+## Use a receiver-side tool argument receipt without an SDK
+
+The separate [tool_argument_gate.py](tool_argument_gate.py) command takes
+an independently approved local JSON Schema, the exact original argument
+JSON, and optionally the JSON emitted by the receiver before dispatch.
+It requires a root object, rejects duplicate members at any depth,
+validates the raw and parsed objects independently, and compares all
+keys, array positions and exact decimal numeric values. It never calls
+a model, imports a tool implementation or invokes a tool.
+
+```sh
+python -B pilots/schema-format/tool_argument_gate.py approved-schema.json arguments.json --parsed parsed.json
+# Optionally pin exact previously approved schema bytes:
+python -B pilots/schema-format/tool_argument_gate.py approved-schema.json arguments.json --require-schema-sha256 APPROVED_SHA256
+```
+
+Exit 0 means all requested checks match; 1 means malformed or nonmatching
+arguments/parsed output or schema hash; 2 means schema/invocation evidence
+unavailable. The JSON reports a schema hash and counts only, not names,
+values, paths or error text. Raw input and parser output are never
+modified. Numeric equality uses exact bounded Decimal/integer comparison
+on JSON text, not Python float conversion; lexical forms and signed zero
+are intentionally not preserved. Unknown fields are governed by the
+approved schema, but a supplied parsed output may not silently add, omit
+or change them. A passing receipt does not authorize any action.
+
+The trusted schema subset includes bounded objects, arrays, basic scalar
+constraints, short lists of alternatives and simple nonrecursive root
+`$defs` references. Foreign dialects, unknown keywords (including regex
+and format assertions), resource IDs, chained references or remote refs
+are unavailable. Registry lookup cannot fetch resources. Inputs are
+limited to 64 KiB and 4,096 nodes, depth 24, finite numeric tokens of at
+most 160 characters and decimal exponent magnitude up to 1,000.
+This narrow exact-value receipt is not a complete schema validator,
+security sandbox, or formal ground truth for every tool.
+
+Actual native tests include a generated nested Pydantic schema, loss of
+a 53-bit-boundary integer, altered long decimal, duplicate nested keys,
+array order and exact decimal minimum. Running the new independent gate
+inside the same 18 actual OpenAI SDK mock calls preserves their earlier
+observations: only two of nine cases per parser pass before hypothetical
+dispatch. The SDK and provider are not modified.

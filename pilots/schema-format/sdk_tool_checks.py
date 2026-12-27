@@ -22,6 +22,8 @@ class SDKToolTests(unittest.TestCase):
         self.assertEqual(sum(r["raw_guard"] for r in self.rows.values()),2)
         self.assertEqual(sum(r["typed"]["native_accepted"] for r in self.rows.values()),5)
         self.assertEqual(sum(r["raw"]["native_accepted"] for r in self.rows.values()),8)
+        for mode in ("typed","raw"):
+            self.assertEqual(sum(r[mode]["exact_argument_gate"] for r in self.rows.values()),2)
         self.assertTrue(self.rows["missing_declared_required_default"]["typed"]["parsed_schema_accepted"])
         self.assertFalse(self.rows["missing_declared_required_default"]["typed"]["parsed_fields_preserved"])
         self.assertFalse(self.rows["quoted_integer"]["typed"]["parsed_fields_preserved"])

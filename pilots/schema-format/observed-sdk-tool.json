@@ -3,6 +3,7 @@
     {
       "case": "approved",
       "raw": {
+        "exact_argument_gate": true,
         "guard_and_preserved": true,
         "mock_requests": 1,
         "native_accepted": true,
@@ -11,6 +12,7 @@
       },
       "raw_guard": true,
       "typed": {
+        "exact_argument_gate": true,
         "guard_and_preserved": true,
         "mock_requests": 1,
         "native_accepted": true,
@@ -21,6 +23,7 @@
     {
       "case": "missing_declared_required_default",
       "raw": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": true,
@@ -29,6 +32,7 @@
       },
       "raw_guard": false,
       "typed": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": true,
@@ -39,6 +43,7 @@
     {
       "case": "quoted_integer",
       "raw": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": true,
@@ -47,6 +52,7 @@
       },
       "raw_guard": false,
       "typed": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": true,
@@ -57,6 +63,7 @@
     {
       "case": "integral_float",
       "raw": {
+        "exact_argument_gate": true,
         "guard_and_preserved": true,
         "mock_requests": 1,
         "native_accepted": true,
@@ -65,6 +72,7 @@
       },
       "raw_guard": true,
       "typed": {
+        "exact_argument_gate": true,
         "guard_and_preserved": true,
         "mock_requests": 1,
         "native_accepted": true,
@@ -75,6 +83,7 @@
     {
       "case": "missing_nullable",
       "raw": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": true,
@@ -83,6 +92,7 @@
       },
       "raw_guard": false,
       "typed": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": false,
@@ -93,6 +103,7 @@
     {
       "case": "unexpected_extra",
       "raw": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": true,
@@ -101,6 +112,7 @@
       },
       "raw_guard": false,
       "typed": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": false,
@@ -111,6 +123,7 @@
     {
       "case": "wrong_null",
       "raw": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": true,
@@ -119,6 +132,7 @@
       },
       "raw_guard": false,
       "typed": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": false,
@@ -129,6 +143,7 @@
     {
       "case": "duplicate_key",
       "raw": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": true,
@@ -137,6 +152,7 @@
       },
       "raw_guard": false,
       "typed": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": true,
@@ -147,6 +163,7 @@
     {
       "case": "invalid_json",
       "raw": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": false,
@@ -155,6 +172,7 @@
       },
       "raw_guard": false,
       "typed": {
+        "exact_argument_gate": false,
         "guard_and_preserved": false,
         "mock_requests": 1,
         "native_accepted": false,

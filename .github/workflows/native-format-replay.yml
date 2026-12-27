@@ -36,3 +36,4 @@ jobs:
           "$py" -m pip install openai==3.76.1 httpx2==2.18.2
           "$py" -B pilots/schema-format/sdk_tool_replay.py
           "$py" -B pilots/schema-format/sdk_tool_checks.py
+          "$py" -B pilots/schema-format/tool_argument_checks.py

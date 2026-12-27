@@ -10,6 +10,7 @@ from referencing import Registry
 
 from coercion_receipt import loads,same_value
 from object_handoff_receipt import scalar
+from tool_argument_gate import review as exact_review
 
 
 class Query(BaseModel):
@@ -91,7 +92,11 @@ def replay():
                 after=Draft202012Validator(schema,registry=Registry()).is_valid(result)
             else:
                 preserved=None;after=None
-            modes[mode]={"native_accepted":accepted,"parsed_schema_accepted":after,
+            exact=exact_review(json.dumps(schema).encode(),arguments.encode(),
+                               json.dumps(result).encode() if accepted else None)
+            assert exact["arguments_valid"]==guard
+            ready=accepted and exact["matched"]
+            modes[mode]={"exact_argument_gate":ready,"native_accepted":accepted,"parsed_schema_accepted":after,
                          "parsed_fields_preserved":preserved,"guard_and_preserved":guard and accepted and preserved is True,
                          "mock_requests":len(requests)}
         results.append({"case":label,"raw_guard":guard,**modes})

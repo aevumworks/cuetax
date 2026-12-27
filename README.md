@@ -148,3 +148,5 @@ or provider API runs.
 [Native object handoff qualification](pilots/schema-format/README.md#a-valid-object-can-become-invalid-or-incomplete-during-handoff): actual Pydantic validation and four dump policies show why schema-valid inputs/outputs can still lose required nulls or explicit fields. Bounded declarative flat model and redacted per-case acceptance counts.
 
 [Actual OpenAI Python SDK mock-tool qualification](pilots/schema-format/README.md#actual-openai-python-sdk-strict-declaration-versus-local-mock-parsing): 18 intercepted calls to the public SDK parser with identical strict tool schema on the wire; compare duplicate-aware input/declared schema against typed and raw local parsing, never dispatch or call a provider.
+
+[Exact receiver tool argument gate](pilots/schema-format/README.md#use-a-receiver-side-tool-argument-receipt-without-an-sdk): use approved local schema and original/parsed JSON to check nested fields, duplicate names and exact numeric preservation before dispatch; no SDK or model invocation needed.
