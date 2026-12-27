@@ -30,6 +30,12 @@ def replay():
             proc=subprocess.run([sys.executable,"-I","-B",*options,"-c",code,str(folder)],
                                 cwd=root,capture_output=True,text=True,check=True,timeout=30)
             return proc.stdout.strip()
+        def fixture_cache(source,mode):
+            # The test deliberately creates the conventional source-backed
+            # cache, even when the parent verifier has an isolated prefix.
+            cached=source.parent/"__pycache__"/f"{source.stem}.{sys.implementation.cache_tag}.pyc"
+            cached.parent.mkdir(exist_ok=True)
+            return Path(py_compile.compile(str(source),cfile=str(cached),doraise=True,invalidation_mode=mode))
         rows=[]
         for mode in MODES:
             folder=root/mode.name
@@ -37,7 +43,7 @@ def replay():
             source=folder/"target.py"
             source.write_bytes(OLD)
             os.utime(source,(STAMP,STAMP))
-            cached=Path(py_compile.compile(str(source),doraise=True,invalidation_mode=mode))
+            cached=fixture_cache(source,mode)
             header=cached.read_bytes()
             original=run(folder)
             source.write_bytes(NEW)
@@ -57,7 +63,7 @@ def replay():
         source=folder/"target.py"
         source.write_bytes(OLD)
         os.utime(source,(STAMP,STAMP))
-        py_compile.compile(str(source),doraise=True,invalidation_mode=MODES[0])
+        fixture_cache(source,MODES[0])
         source.write_bytes(NEW)
         os.utime(source,(STAMP+2,STAMP+2))
         changed_stamp=run(folder)

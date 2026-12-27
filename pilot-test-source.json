@@ -136,6 +136,11 @@
       "size": 785
     },
     {
+      "path": "pilots/release-context/test_pilot_bytecode.py",
+      "sha256": "43c62982067423b2629021e13e86e0895ed85b894f377c063fa91c6263681807",
+      "size": 6138
+    },
+    {
       "path": "pilots/release-context/test_pilot_roster.py",
       "sha256": "8f60cd34af2a5206a1460a7014b9b91242e0051bb844761a852a6a9c4f4630e9",
       "size": 3282

@@ -101,6 +101,8 @@
     "test_ci_step_outcome_receipt.RawOutcomeTests.test_bad_identity_duplicate_or_conclusion_rejected",
     "test_ci_step_outcome_receipt.RawOutcomeTests.test_missing_is_not_success_and_synthetic_all_success_control",
     "test_git_exposure.GitExposureTest.test_sparse_and_deleted_docs_are_still_recoverable_inside_repository",
+    "test_pilot_bytecode.PilotBytecodeTests.test_native_stale_bytecode_green_against_approved_source",
+    "test_pilot_bytecode.PilotBytecodeTests.test_nonempty_or_mismatched_cache_is_refused_before_discovery",
     "test_pilot_roster.PilotRosterTests.test_literal_roster_hash_and_structure",
     "test_pilot_roster.PilotRosterTests.test_native_expected_failure_is_green_but_not_passed",
     "test_pilot_roster.PilotRosterTests.test_native_same_count_replacement_and_repetition",

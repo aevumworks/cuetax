@@ -222,3 +222,36 @@ nor that ordinary assertions adequately test the implementation.
 python -B -m unittest discover -s pilots/release-context -p test_pilot_runtime.py -v
 python -B verify_pilots.py --require-no-skips
 ```
+
+### An approved source file does not guarantee that its bytecode was executed
+
+The [native bytecode pilot](pilots/release-context/test_pilot_bytecode.py)
+creates an ordinary source-backed CPython cache for a passing test, then
+replaces the source with a same-length failing assertion under the same
+test name and timestamp. A second control uses unchecked hash-based
+bytecode. The candidate source is independently approved and its exact
+receipt matches; native `python -B -m unittest` still returns success
+for both stale-cache controls. The `-B` flag prevents *writing* bytecode,
+not using an existing cache. See the official
+[Python command line reference](https://docs.python.org/3/using/cmdline.html#cmdoption-B)
+and [PEP 552](https://peps.python.org/pep-0552/).
+
+The verifier now starts each pilot in a new interpreter with a separately
+created empty external `-X pycache_prefix` directory and `-B`.
+The guarded runner checks that the actual prefix equals the declared
+fresh path and is empty, and that writes are disabled, before discovery.
+The aggregate qualifier requires this runtime evidence as well as
+correct assertion mode, approved source and exact roster. A mismatched
+or populated cache is refused before discovery. In the actual fixtures,
+the corrected child and aggregate verifier read the approved failing
+source and exit 1; the repository's stale cache is unchanged.
+
+```sh
+python -B -m unittest discover -s pilots/release-context -p test_pilot_bytecode.py -v
+python -B verify_pilots.py --require-no-skips
+```
+
+This protects the tested source-backed import cache boundary in an
+ordinary trusted local checkout. It is not a general sandbox, proof
+against sourceless legacy bytecode or adversarial imports, an attestation
+of helper dependencies, or isolation from every startup customization.

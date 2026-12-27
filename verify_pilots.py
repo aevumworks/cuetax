@@ -5,19 +5,24 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from pilot_source_receipt import review as review_sources, MANIFEST as SOURCE_MANIFEST
 
 ROOT=Path(__file__).resolve().parent
 ROSTER=ROOT/"pilot-test-roster.json"
 REPORT_PREFIX="CUE_TEST_SUMMARY "
 RUNNER=r"""
-import json,sys,unittest
+import json,sys,unittest,os
+expected_cache=sys.argv[1] if len(sys.argv)==2 else None
+fresh_cache=bool(expected_cache and sys.pycache_prefix==expected_cache and
+                 sys.dont_write_bytecode and os.path.isdir(expected_cache) and not os.listdir(expected_cache))
 # This guard is executable even when Python strips assert statements.
 # Refuse before discovery/import under a different assertion policy.
-if sys.flags.optimize!=0 or not __debug__:
+if sys.flags.optimize!=0 or not __debug__ or (expected_cache is not None and not fresh_cache):
     print("CUE_TEST_SUMMARY "+json.dumps({
         "tests":0,"skipped":0,"failures":0,"errors":0,"successful":False,
-        "events":{},"optimization":sys.flags.optimize,"assertions_enabled":__debug__}))
+        "events":{},"optimization":sys.flags.optimize,"assertions_enabled":__debug__,
+        "fresh_cache":fresh_cache}))
     sys.exit(2)
 from collections import Counter,defaultdict
 class Result(unittest.TextTestResult):
@@ -51,7 +56,9 @@ print("CUE_TEST_SUMMARY "+json.dumps({
     "tests":result.testsRun,"skipped":len(result.skipped),
     "failures":len(result.failures),"errors":len(result.errors),
     "successful":result.wasSuccessful(),"events":result.events,
-    "optimization":sys.flags.optimize,"assertions_enabled":__debug__}))
+    "optimization":sys.flags.optimize,"assertions_enabled":__debug__,
+    "fresh_cache":bool(fresh_cache and sys.pycache_prefix==expected_cache and
+                       sys.dont_write_bytecode and not os.listdir(expected_cache))}))
 sys.exit(0 if result.testsRun and result.wasSuccessful() else 1)
 """
 
@@ -80,7 +87,7 @@ def load_roster(path,expected_sha256=None):
     return data,digest
 
 
-def qualify(summary, required, *, require_no_skips=False):
+def qualify(summary, required, *, require_no_skips=False, require_fresh_cache=False):
     """A count is only a cross-check; actual exact test identity and status decide."""
     events=summary.get("events",{})
     if not isinstance(events,dict):raise ValueError("invalid event inventory")
@@ -95,10 +102,11 @@ def qualify(summary, required, *, require_no_skips=False):
     count_matches=sum(row.get("started",0) for row in events.values())==summary["tests"]
     runtime_matches=(type(summary.get("optimization")) is int and summary["optimization"]==0 and
                      summary.get("assertions_enabled") is True)
-    return {"matched":bool(runtime_matches and summary["tests"] and summary["successful"] and count_matches and not failed
+    cache_matches=summary.get("fresh_cache") is True
+    return {"matched":bool(runtime_matches and (cache_matches or not require_fresh_cache) and summary["tests"] and summary["successful"] and count_matches and not failed
                             and not (require_no_skips and summary["skipped"])),
             "required_tests":len(required),"started_count_matches":count_matches,"bad_test_events":failed,
-            "runtime_matches":runtime_matches,"unexpected_tests":sorted(events.keys()-set(required))}
+            "runtime_matches":runtime_matches,"fresh_cache":cache_matches,"unexpected_tests":sorted(events.keys()-set(required))}
 
 
 def main():
@@ -129,8 +137,11 @@ def main():
     reports=[{"pilot":name,"status":"missing_required_pilot"} for name in missing]
     for directory in directories:
         name=directory.relative_to(ROOT).as_posix()
-        proc=subprocess.run([sys.executable,"-B","-c",RUNNER],cwd=directory,
-                            capture_output=True,text=True)
+        # -B alone only prevents writes. A fresh external prefix prevents
+        # source-backed imports from reading existing repository pyc caches.
+        with TemporaryDirectory(prefix="cuetax-pilot-cache-") as cache:
+            proc=subprocess.run([sys.executable,"-B","-X",f"pycache_prefix={cache}","-c",RUNNER,cache],
+                                cwd=directory,capture_output=True,text=True)
         print(f"== {name} ==\n{proc.stderr}",end="",flush=True)
         lines=[s[len(REPORT_PREFIX):] for s in proc.stdout.splitlines()
                if s.startswith(REPORT_PREFIX)]
@@ -140,7 +151,7 @@ def main():
             continue
         try:
             r=json.loads(lines[0],object_pairs_hook=unique)
-            q=qualify(r,roster.get(name,[]),require_no_skips=args.require_no_skips)
+            q=qualify(r,roster.get(name,[]),require_no_skips=args.require_no_skips,require_fresh_cache=True)
         except (ValueError,TypeError,KeyError):
             reports.append({"pilot":name,"status":"invalid_test_summary"})
             passed=False
