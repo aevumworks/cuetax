@@ -28,3 +28,6 @@ jobs:
           "$py" -m pip install rfc3339-validator==0.1.4 six==1.17.0
           "$py" -B pilots/schema-format/replay.py date-extra
           "$py" -B pilots/schema-format/probe_replay.py date-extra
+          "$py" -m pip install pydantic==2.13.4
+          "$py" -B pilots/schema-format/coercion_replay.py
+          "$py" -B pilots/schema-format/coercion_checks.py

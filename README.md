@@ -137,3 +137,10 @@ jsonschema 4.26.0, yet five negative probes reverse their verdict;
 all six positives agree. The bounded CLI checks independently approved
 cases against a selected dialect and optionally demands agreement.
 No provider or model inference is involved.
+
+[Native scalar schema/runtime coercion receipt](pilots/schema-format/README.md#generated-schema-runtime-coercion-and-value-preservation):
+100 pinned Pydantic 2.13.4 and jsonschema 4.26.0 probe combinations
+separate schema acceptance, lax and strict runtime verdicts and numeric
+value preservation. A strict successful float parse can still alter a
+large integer. Use an explicit agreement and preservation gate; no model
+or provider API runs.

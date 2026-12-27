@@ -159,3 +159,50 @@ assertions, arbitrary custom vocabulary, network resolution, inference
 calls or general equivalence proof are included. Twelve positive/negative
 case observations, CLI exit checks, four refused scope controls and one
 incompatible declaration control are replayed in CI with pinned dependencies.
+
+## Generated schema, runtime coercion and value preservation
+
+Pydantic 2.13.4 `TypeAdapter.json_schema()` emitted scalar schema for
+five native types. We independently evaluated the same 20 invented JSON
+texts per type using jsonschema 4.26.0 Draft 2020-12 and Pydantic's
+actual lax and strict `validate_json` calls. No model calls, custom
+validators, package-under-test imports or provider inference were involved.
+
+| Type | Schema/lax disagreements | Schema/strict disagreements | Accepted strict values that changed |
+| --- | ---: | ---: | ---: |
+| Integer | 6 | 3 | 0 |
+| Number (float) | 6 | 0 | 1 |
+| Boolean | 9 | 0 | 0 |
+| String | 0 | 0 | 0 |
+| Nullable integer | 6 | 3 | 0 |
+
+For example, lax integer accepts a quoted digit. Under
+[JSON Schema's numeric semantics](https://json-schema.org/understanding-json-schema/reference/numeric),
+`1.0` is an integer, but the strict native integer adapter rejects that
+JSON representation. An integer `9007199254740993` passes the generated
+number schema and strict float adapter but becomes `9007199254740992.0`.
+Thus even equal validation verdicts and strict mode do not establish data
+fidelity. These are expected scoped runtime observations, not defects.
+The 100-case [frozen matrix](observed-coercion.json) is independently rerun
+with both pinned libraries in CI.
+
+```sh
+python -m pip install pydantic==2.13.4 jsonschema==4.26.0
+python -B pilots/schema-format/coercion_replay.py
+python -B pilots/schema-format/coercion_checks.py
+python -B pilots/schema-format/coercion_receipt.py cases.json --type number --target strict --require-agreement --require-value-preservation
+```
+
+For a user-selected acceptance policy, supply a JSON array of cases like
+`[{"json":"9007199254740993","expected_valid":true}]`.
+The inner JSON text retains the original representation. Exit 0 means
+the selected runtime verdicts match expectations and optional gates
+pass; 1 means mismatch; 2 means invalid or unavailable evidence.
+Outputs contain only case ordinals, JSON kinds, boolean verdicts,
+and the generated fixed schema, never raw instance values. Up to 64
+bounded scalar or empty-container cases per call; no foreign schema,
+custom validators, or arbitrary model classes. Value preservation here
+uses the decoded host scalar, boolean distinct from numbers and an
+exact Python numeric equality comparison; it does not preserve lexical
+notation, signed zero, or arbitrary decimal precision and is not a
+proof of overall schema equivalence.
