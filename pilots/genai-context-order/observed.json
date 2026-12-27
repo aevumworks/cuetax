@@ -3,6 +3,21 @@
     "one_content": {
       "dict-afc": {
         "plain-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -76,6 +91,21 @@
           "local_pure_calls": 1
         },
         "plain-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -149,6 +179,21 @@
           "local_pure_calls": 1
         },
         "stream-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -222,6 +267,21 @@
           "local_pure_calls": 1
         },
         "stream-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -419,6 +479,21 @@
       },
       "typed-afc": {
         "plain-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",
@@ -497,6 +572,21 @@
           "local_pure_calls": 1
         },
         "plain-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",
@@ -575,6 +665,21 @@
           "local_pure_calls": 1
         },
         "stream-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",
@@ -653,6 +758,21 @@
           "local_pure_calls": 1
         },
         "stream-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",
@@ -857,6 +977,21 @@
     "two_contents": {
       "dict-afc": {
         "plain-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -949,6 +1084,21 @@
           "local_pure_calls": 1
         },
         "plain-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -1041,6 +1191,21 @@
           "local_pure_calls": 1
         },
         "stream-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -1133,6 +1298,21 @@
           "local_pure_calls": 1
         },
         "stream-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -1397,6 +1577,21 @@
       },
       "typed-afc": {
         "plain-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 7
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",
@@ -1499,6 +1694,21 @@
           "local_pure_calls": 1
         },
         "plain-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 7
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",
@@ -1601,6 +1811,21 @@
           "local_pure_calls": 1
         },
         "stream-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 7
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",
@@ -1703,6 +1928,21 @@
           "local_pure_calls": 1
         },
         "stream-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 7
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",
@@ -1979,6 +2219,21 @@
     "typed_parts": {
       "dict-afc": {
         "plain-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -2052,6 +2307,21 @@
           "local_pure_calls": 1
         },
         "plain-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -2125,6 +2395,21 @@
           "local_pure_calls": 1
         },
         "stream-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -2198,6 +2483,21 @@
           "local_pure_calls": 1
         },
         "stream-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
           "continuation": [
             [
               "model",
@@ -2395,6 +2695,21 @@
       },
       "typed-afc": {
         "plain-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",
@@ -2473,6 +2788,21 @@
           "local_pure_calls": 1
         },
         "plain-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",
@@ -2551,6 +2881,21 @@
           "local_pure_calls": 1
         },
         "stream-async": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",
@@ -2629,6 +2974,21 @@
           "local_pure_calls": 1
         },
         "stream-sync": {
+          "compact_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
           "continuation": [
             [
               "user",

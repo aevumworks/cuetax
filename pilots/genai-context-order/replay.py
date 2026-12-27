@@ -1,5 +1,6 @@
 """Mock-only native Gemini request-context order across a tool continuation."""
 import asyncio
+import hashlib
 import json
 import logging
 
@@ -7,6 +8,7 @@ import httpx2
 from google import genai
 from google.genai import types
 from context_receipt import compare, decode, review
+from compact_receipt import capture, verify
 
 # Only invented contents, a local pure callable and an in-memory response.
 CASES = {
@@ -122,6 +124,11 @@ async def replay(case, typed, streamed, asynchronous, afc):
         receipt = review(strict(contract), strict(requests[0]), strict(requests[1]))
         assert receipt["matched"] == (first == expected and last == expected + tail)
         result["continuation_receipt"] = receipt
+        approval_bytes = json.dumps(contract, ensure_ascii=False).encode("utf8")
+        manifest = capture(approval_bytes, hashlib.sha256(approval_bytes).hexdigest())
+        compact = verify(manifest, strict(requests[0]), strict(requests[1]))
+        assert compact == receipt
+        result["compact_receipt"] = compact
     return result
 
 

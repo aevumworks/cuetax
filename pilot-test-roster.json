@@ -24,6 +24,9 @@
     "test_range_receipt.ReceiptTests.test_invalid_and_cli"
   ],
   "pilots/genai-context-order": [
+    "test_compact_receipt.CompactTests.test_cli_without_original_and_read_only",
+    "test_compact_receipt.CompactTests.test_invalid_manifest",
+    "test_compact_receipt.CompactTests.test_structural_equivalence",
     "test_context_receipt.ContextTests.test_cli_pinned_read_only_counts",
     "test_context_receipt.ContextTests.test_json_types_and_lexical_numbers",
     "test_context_receipt.ContextTests.test_order_and_boundaries",

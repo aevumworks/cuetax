@@ -26,6 +26,11 @@
       "size": 2895
     },
     {
+      "path": "pilots/genai-context-order/test_compact_receipt.py",
+      "sha256": "d6d00481e84abae4446dbdc1416b8034a1a0ecff447054f8281d40748b5893c8",
+      "size": 4663
+    },
+    {
       "path": "pilots/genai-context-order/test_context_receipt.py",
       "sha256": "059e533d24a755e17997add5e6d9a6d425d070cf69c38fcc8a44a41a7219b21c",
       "size": 4898

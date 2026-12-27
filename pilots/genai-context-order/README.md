@@ -72,3 +72,38 @@ trusted local request bodies, **not** proof of transport authenticity,
 configuration equivalence, model reasoning, tool authorization, dispatch
 or settlement. Use only fictional or explicitly authorized local files;
 the command never contacts an API.
+
+## Verify with a compact, independently pinned context witness
+
+If the original approval contains long contextual data or tool results,
+a separate reviewer may not need a second copy of that approval.
+Compile it before the candidate request is assessed:
+
+```sh
+python -S -B pilots/genai-context-order/compact_receipt.py capture approved.json --require-approved-sha256 APPROVED_HEX --out context-witness.json
+python -S -B pilots/genai-context-order/compact_receipt.py verify context-witness.json first-request.json continuation-request.json --require-contract-sha256 WITNESS_HEX
+```
+
+The original approval SHA-256 is checked before capture, and the output is
+created exclusively (never overwritten). Retain the printed witness SHA-256
+independently. The versioned witness binds each ordered turn by SHA-256
+using an unambiguous typed canonical representation. It contains only
+the approval hash and the two digest arrays, not an additional copy of
+the source text or tool arguments. Numeric spellings, role/part order,
+nested types and string values are preserved by the digest computation;
+object key order and escape spelling are ignored. Verification needs only
+the witness and the captured request bodies. The same report identifies
+the first differing turn and count for each request.
+
+In the native 24-continuation replay, compact and structural verdicts
+agree exactly (including the 12 altered dictionary AFC histories).
+A separate command-level test archives the original approval, checks an
+unchanged request and a reordered request, refuses incorrect pins and
+existing output, and preserves all inputs. It uses large fictional
+multilingual context to verify that the witness is smaller than its source (measured 61,136 approved
+bytes versus 300 witness bytes in this fixture; not reversible compression).
+
+**A digest is not encryption or anonymization.** Low-entropy text may be
+guessable, and the reviewer still needs the actual captured request
+bodies. Share only authorized data. The witness is not proof of provenance,
+an untrusted provider's request authenticity, or authorization to run a tool.
