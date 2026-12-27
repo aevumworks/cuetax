@@ -7,13 +7,13 @@ import re
 
 from referencing import Registry
 from referencing.jsonschema import DRAFT202012
-from tool_argument_gate import decode, read, schema_guard, ExactValidator
+from tool_argument_gate import decode, read, schema_guard, ExactValidator, differences
 
 URI=re.compile(r"https://[A-Za-z0-9.-]+/[A-Za-z0-9_./-]{1,200}\Z")
 HEX=re.compile(r"[0-9a-f]{64}\Z")
 
 
-def validated(root_raw,registry_raw,args_raw,root_pin,registry_pin):
+def validated(root_raw,registry_raw,args_raw,root_pin,registry_pin,parsed_raw=None):
     if not HEX.fullmatch(root_pin) or not HEX.fullmatch(registry_pin):raise ValueError("invalid pin")
     rh=hashlib.sha256(root_raw).hexdigest();gh=hashlib.sha256(registry_raw).hexdigest()
     if rh!=root_pin or gh!=registry_pin:raise ValueError("independent schema or registry pin mismatch")
@@ -37,17 +37,26 @@ def validated(root_raw,registry_raw,args_raw,root_pin,registry_pin):
     ExactValidator.check_schema(expanded)
     registry=Registry().with_resources((u,DRAFT202012.create_resource(doc)) for u,doc in docs.items())
     args=decode(args_raw)
-    accepted=isinstance(args,dict) and ExactValidator(root,registry=registry).is_valid(args)
-    return {"matched":accepted,"root_sha256":rh,"registry_sha256":gh,"resource_count":len(docs),
+    validator=ExactValidator(root,registry=registry)
+    accepted=isinstance(args,dict) and validator.is_valid(args)
+    result={"matched":accepted,"root_sha256":rh,"registry_sha256":gh,"resource_count":len(docs),
             "arguments_valid":accepted,"dispatch_authorized":False}
+    if parsed_raw is not None:
+        parsed=decode(parsed_raw)
+        valid=isinstance(parsed,dict) and validator.is_valid(parsed)
+        diff=differences(args,parsed)
+        result.update(parsed_valid=valid,differences=diff,
+                      matched=accepted and valid and not any(diff.values()))
+    return result
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path);p.add_argument("registry",type=Path);p.add_argument("arguments",type=Path)
     p.add_argument("--require-root-sha256",required=True);p.add_argument("--require-registry-sha256",required=True)
+    p.add_argument("--parsed",type=Path,help="JSON emitted by the local receiver before dispatch")
     a=p.parse_args()
-    try:r=validated(read(a.root),read(a.registry),read(a.arguments),a.require_root_sha256,a.require_registry_sha256)
+    try:r=validated(read(a.root),read(a.registry),read(a.arguments),a.require_root_sha256,a.require_registry_sha256,read(a.parsed) if a.parsed else None)
     except Exception:p.exit(2,"local registry qualification unavailable\n")
     print(json.dumps(r,sort_keys=True));return int(not r["matched"])
 

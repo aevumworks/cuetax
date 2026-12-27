@@ -427,3 +427,37 @@ fictional local inputs. [Recorded outcomes](observed-registry-compose.json).
 ```sh
 python -B pilots/schema-format/registry_compose_replay.py
 ```
+
+## Schema validity still does not prove parsed handoff fidelity
+
+Even with the exact same independently pinned root and registry,
+Node's native JSON.parse followed by JSON.stringify changes valid
+integer and decimal arguments outside binary64 precision. In four
+local trials, both the original argument and the receiver output
+passed the same referenced schema. Three nevertheless lost one or
+two numeric values. The optional receiver observation detects this:
+
+```sh
+python -B pilots/schema-format/registry_receipt.py root.json registry.json raw.json \
+  --require-root-sha256 ROOT_HASH --require-registry-sha256 REGISTRY_HASH \
+  --parsed actual-receiver-output.json
+```
+
+With --parsed, both objects must validate and every JSON value must
+match exactly (object order and equivalent numeric representations
+are irrelevant). Exit 1 indicates a schema or value mismatch; exit
+2 indicates unavailable or malformed evidence. A valid receipt does
+not establish that the observed output was genuinely used by the
+receiver, and does not authorize execution. Capture the actual
+pre-dispatch object, not an independently reconstructed guess.
+The checker never evaluates an action or contacts an API.
+
+```sh
+python -B pilots/schema-format/registry_handoff_replay.py
+```
+
+Requires Node 24 and the pinned Python jsonschema/referencing
+packages used by native CI. The replay invokes the real Node parser
+and the receiver CLI separately: 4 raw-only passes, 4 both-valid
+cases, 3 exact-value drifts refused, 3 invalid/malformed controls,
+and a wrong registry pin refused. [Recorded native evidence](observed-registry-handoff.json).

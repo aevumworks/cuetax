@@ -16,6 +16,9 @@ jobs:
       - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - name: Replay actual core and date-enabled checker in an isolated environment
         shell: bash
         run: |
@@ -41,6 +44,8 @@ jobs:
           "$py" -c "import json; assert json.load(open('observed-registry.json')) == json.load(open('pilots/schema-format/observed-registry.json'))"
           "$py" -B pilots/schema-format/registry_compose_replay.py > observed-registry-compose.json
           "$py" -c "import json; assert json.load(open('observed-registry-compose.json')) == json.load(open('pilots/schema-format/observed-registry-compose.json'))"
+          "$py" -B pilots/schema-format/registry_handoff_replay.py > observed-registry-handoff.json
+          "$py" -c "import json; assert json.load(open('observed-registry-handoff.json')) == json.load(open('pilots/schema-format/observed-registry-handoff.json'))"
       - name: Require native Gemini tool continuation context-order replay
         shell: bash
         run: |
