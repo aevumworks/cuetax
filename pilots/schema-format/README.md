@@ -333,3 +333,49 @@ array order and exact decimal minimum. Running the new independent gate
 inside the same 18 actual OpenAI SDK mock calls preserves their earlier
 observations: only two of nine cases per parser pass before hypothetical
 dispatch. The SDK and provider are not modified.
+
+## Pin the actual reference registry, not only the root schema
+
+A tool schema can keep identical root bytes and still validate
+differently when the locally resolved resource changes. Native
+jsonschema 4.26.0 / referencing 0.37.0 controlled experiment:
+the root's direct property reference is the same fictional HTTPS URI,
+the input is the same integer, and the registry resource changes from
+integer to string. The first accepts and the second rejects with
+exactly the same root SHA-256. No URL is accessed.
+
+The [local registry receipt](registry_receipt.py) takes two separately
+approved raw hashes, one for the root schema and another for a JSON
+map of literal resource URIs to schemas. The root must be an object
+with direct top-level property references to the exact map, each
+reference having no siblings. The map must contain every and only
+referenced URI. The existing bounded Draft 2020-12 receiver schema
+guard validates a temporary local expansion; actual argument
+validation uses the **unchanged root** and the native explicit
+`referencing.Registry`. No retrieval callback is configured. Other
+external references, nested/chained references, $id, nested dialects,
+formats and unsupported keywords are refused (not silently ignored).
+
+```sh
+python -B pilots/schema-format/registry_receipt.py root.json registry.json arguments.json \
+  --require-root-sha256 ROOT_HASH --require-registry-sha256 REGISTRY_HASH
+```
+
+Example registry JSON: `{"https://fixture.invalid/argument":{"type":"integer"}}`.
+The corresponding root property is `{"$ref":"https://fixture.invalid/argument"}`.
+The URI is an identifier for admitted local bytes, not a network
+location to fetch. Exit 0: valid under both verified pins; 1: invalid
+argument; 2: missing, changed or unsupported evidence. The report
+contains hashes and verdict only, no raw arguments, and **never
+authorizes dispatch**. Pins require independent upstream trust.
+This is a closed, bounded direct-reference subset, not arbitrary
+JSON Schema registry crawling or proof of provider behavior.
+
+```sh
+python -B pilots/schema-format/registry_replay.py
+```
+
+Five actual CLI controls: approved integer resource passes 0,
+replaced bytes under original pin unavailable 2, independently
+approved string resource rejects the integer 1, missing resource 2,
+chained resource 2. [Recorded native results](observed-registry.json).

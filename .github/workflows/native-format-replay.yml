@@ -37,6 +37,8 @@ jobs:
           "$py" -B pilots/schema-format/sdk_tool_replay.py
           "$py" -B pilots/schema-format/sdk_tool_checks.py
           "$py" -B pilots/schema-format/tool_argument_checks.py
+          "$py" -B pilots/schema-format/registry_replay.py > observed-registry.json
+          "$py" -c "import json; assert json.load(open('observed-registry.json')) == json.load(open('pilots/schema-format/observed-registry.json'))"
       - name: Require native Gemini tool continuation context-order replay
         shell: bash
         run: |

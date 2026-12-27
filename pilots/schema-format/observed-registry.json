@@ -1,0 +1,1 @@
+{"cli_exits": {"approved": 0, "changed_independently_pinned": 1, "changed_wrong_pin": 2, "missing": 2, "nested_ref": 2}, "identical_root_sha256": "d8124b8a4e2f09f36a53c19667d79ac248c8bf0cea39b905c50c68054be391e9", "native_approved_valid": true, "native_replaced_valid": false, "network_requests": 0}
