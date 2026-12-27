@@ -246,3 +246,47 @@ include keys, values, validation error details or model dumps. Only
 bounded flat scalar objects, explicit simple field types and defaults are
 supported. This is not a general model/schema equivalence proof or a
 provider behavior claim. See the [native frozen matrix](observed-object-handoff.json).
+
+## Actual OpenAI Python SDK: strict declaration versus local mock parsing
+
+This native replay uses OpenAI Python SDK 3.76.1 and the public
+`pydantic_function_tool` and `chat.completions.parse` methods. The SDK
+produces a strict function tool with a required `limit` field, despite
+the fixture Pydantic model's default. Every request is intercepted by
+the actual httpx2 2.18.2 MockTransport, to a fictional invalid domain.
+The nine invented tool-call responses deliberately include invalid
+arguments to isolate the receiver-side local behavior. No network
+request reaches a provider; there is no real credential, inference, paid call
+or claim about what the live service can produce.
+
+| Case set | Independent duplicate-aware input/schema guard | Typed helper local parse | Raw tool declaration local parse |
+| --- | ---: | ---: | ---: |
+| Nine injected responses accepted | 2 | 5 | 8 |
+
+Both SDK paths emit identical strict tool-schema JSON on the wire in
+all 18 mock calls. The typed path coerces a quoted integer and inserts
+a missing declared-required default; the raw strict tool path returns
+a JSON object even when a required field is absent or an extra field
+is present. Both accept the invented duplicate-key argument, whereas
+the independent raw guard rejects it before a hypothetical invocation.
+The fully approved control and mathematical-integer 1.0 control
+pass both the fixed schema guard and typed field-preservation check.
+This is a deliberately adversarial **mocked-response control** for
+local parser and tool execution boundary design, not a reported SDK
+defect or a claim that the provider violates strict structured outputs.
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2 pydantic==2.13.4 jsonschema==4.26.0
+python -B pilots/schema-format/sdk_tool_replay.py
+python -B pilots/schema-format/sdk_tool_checks.py
+```
+
+The fixture demonstrates a receiver-side sequence: check the exact
+original argument text for duplicate keys and schema acceptance,
+then independently compare the parsed result to the accepted values
+before dispatch. Its guarded flat-scalar scope and fixed locally
+generated schema are intentionally narrow; do not treat it as a
+general authorization/security gateway. No fixture ever executes a tool.
+The [frozen native receipt](observed-sdk-tool.json) records all verdicts
+and mock request counts, with separate tests for clear controls and
+the two parser modes.

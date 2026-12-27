@@ -1,0 +1,200 @@
+{
+  "cases": [
+    {
+      "case": "approved",
+      "raw": {
+        "guard_and_preserved": true,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": true,
+        "parsed_schema_accepted": true
+      },
+      "raw_guard": true,
+      "typed": {
+        "guard_and_preserved": true,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": true,
+        "parsed_schema_accepted": true
+      }
+    },
+    {
+      "case": "missing_declared_required_default",
+      "raw": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": true,
+        "parsed_schema_accepted": false
+      },
+      "raw_guard": false,
+      "typed": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": false,
+        "parsed_schema_accepted": true
+      }
+    },
+    {
+      "case": "quoted_integer",
+      "raw": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": true,
+        "parsed_schema_accepted": false
+      },
+      "raw_guard": false,
+      "typed": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": false,
+        "parsed_schema_accepted": true
+      }
+    },
+    {
+      "case": "integral_float",
+      "raw": {
+        "guard_and_preserved": true,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": true,
+        "parsed_schema_accepted": true
+      },
+      "raw_guard": true,
+      "typed": {
+        "guard_and_preserved": true,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": true,
+        "parsed_schema_accepted": true
+      }
+    },
+    {
+      "case": "missing_nullable",
+      "raw": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": true,
+        "parsed_schema_accepted": false
+      },
+      "raw_guard": false,
+      "typed": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": false,
+        "parsed_fields_preserved": null,
+        "parsed_schema_accepted": null
+      }
+    },
+    {
+      "case": "unexpected_extra",
+      "raw": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": true,
+        "parsed_schema_accepted": false
+      },
+      "raw_guard": false,
+      "typed": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": false,
+        "parsed_fields_preserved": null,
+        "parsed_schema_accepted": null
+      }
+    },
+    {
+      "case": "wrong_null",
+      "raw": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": true,
+        "parsed_schema_accepted": false
+      },
+      "raw_guard": false,
+      "typed": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": false,
+        "parsed_fields_preserved": null,
+        "parsed_schema_accepted": null
+      }
+    },
+    {
+      "case": "duplicate_key",
+      "raw": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": null,
+        "parsed_schema_accepted": true
+      },
+      "raw_guard": false,
+      "typed": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": true,
+        "parsed_fields_preserved": null,
+        "parsed_schema_accepted": true
+      }
+    },
+    {
+      "case": "invalid_json",
+      "raw": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": false,
+        "parsed_fields_preserved": null,
+        "parsed_schema_accepted": null
+      },
+      "raw_guard": false,
+      "typed": {
+        "guard_and_preserved": false,
+        "mock_requests": 1,
+        "native_accepted": false,
+        "parsed_fields_preserved": null,
+        "parsed_schema_accepted": null
+      }
+    }
+  ],
+  "sdk": "3.76.1",
+  "strict": true,
+  "wire_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "title": "Id",
+        "type": "integer"
+      },
+      "limit": {
+        "default": 10,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "note": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Note"
+      }
+    },
+    "required": [
+      "id",
+      "note",
+      "limit"
+    ],
+    "title": "Query",
+    "type": "object"
+  }
+}
