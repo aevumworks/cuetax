@@ -188,3 +188,37 @@ or provider API runs.
 [Actual OpenAI Python SDK mock-tool qualification](pilots/schema-format/README.md#actual-openai-python-sdk-strict-declaration-versus-local-mock-parsing): 18 intercepted calls to the public SDK parser with identical strict tool schema on the wire; compare duplicate-aware input/declared schema against typed and raw local parsing, never dispatch or call a provider.
 
 [Exact receiver tool argument gate](pilots/schema-format/README.md#use-a-receiver-side-tool-argument-receipt-without-an-sdk): use approved local schema and original/parsed JSON to check nested fields, duplicate names and exact numeric preservation before dispatch; no SDK or model invocation needed.
+
+### Exact test bytes and IDs are not enough if assertions are disabled
+
+An actual Python subprocess can report one successful unittest with the
+same test ID and exact source bytes while `-O` or `PYTHONOPTIMIZE=1`
+has removed its plain assert statement. The fictional test in the
+[runtime pilot](pilots/release-context/test_pilot_runtime.py) checks an
+incorrect value: without optimization native unittest exits 1; with
+either optimization setting it exits 0. The test-source receipt and
+original test identity are identical in all three invocations. This is
+documented [Python optimization behavior](https://docs.python.org/3/using/cmdline.html#cmdoption-O),
+not an implementation defect.
+
+The pilot verifier now checks the effective interpreter's optimization
+flag and `__debug__` in both the parent and the child before discovering
+or importing a test. Optimization is refused using executable conditionals
+rather than another removable assertion. Child result qualification
+also requires the recorded runtime state; a missing or nonzero state is
+not a pass. The explicit `-E` control ignores the environment variable
+and correctly detects the wrong value again.
+
+A separate actual native fixture keeps the approved test source byte
+identical, then changes a helper outside the test-file scope to inject
+one extra passing test through load_tests. The underlying suite still
+reports success. The revised verifier refuses the unexpected identity
+even if it passed, rather than only rejecting missing or failed tests.
+This keeps the independently approved roster exact. It does not prove
+that helper code, the interpreter, or an untrusted runner is authentic,
+nor that ordinary assertions adequately test the implementation.
+
+```sh
+python -B -m unittest discover -s pilots/release-context -p test_pilot_runtime.py -v
+python -B verify_pilots.py --require-no-skips
+```

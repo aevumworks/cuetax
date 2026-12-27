@@ -141,6 +141,11 @@
       "size": 3282
     },
     {
+      "path": "pilots/release-context/test_pilot_runtime.py",
+      "sha256": "69cfd8b1e9a5ceacc72755d41eb8794c22de5e3f96def3256b5998444f1eedcf",
+      "size": 5406
+    },
+    {
       "path": "pilots/release-context/test_pilot_source_receipt.py",
       "sha256": "c5aa36b2514ee5e1cc3870fb3adae5f58ef5b0083e6a95c7b05f9ff698bb10f0",
       "size": 4000

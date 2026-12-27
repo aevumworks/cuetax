@@ -104,6 +104,8 @@
     "test_pilot_roster.PilotRosterTests.test_literal_roster_hash_and_structure",
     "test_pilot_roster.PilotRosterTests.test_native_expected_failure_is_green_but_not_passed",
     "test_pilot_roster.PilotRosterTests.test_native_same_count_replacement_and_repetition",
+    "test_pilot_runtime.PilotRuntimeTests.test_optimization_changes_same_test_bytes_and_guard_refuses_discovery",
+    "test_pilot_runtime.PilotRuntimeTests.test_unexpected_passing_identity_is_not_an_approved_roster",
     "test_pilot_source_receipt.PilotSourceTests.test_native_same_id_same_count_replaced_test_body",
     "test_pilot_source_receipt.PilotSourceTests.test_static_source_review_never_imports_candidate",
     "test_replay.ReleaseContextTests.test_exact_artifact_gate_before_any_execution",

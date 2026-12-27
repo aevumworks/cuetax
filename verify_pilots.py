@@ -12,6 +12,13 @@ ROSTER=ROOT/"pilot-test-roster.json"
 REPORT_PREFIX="CUE_TEST_SUMMARY "
 RUNNER=r"""
 import json,sys,unittest
+# This guard is executable even when Python strips assert statements.
+# Refuse before discovery/import under a different assertion policy.
+if sys.flags.optimize!=0 or not __debug__:
+    print("CUE_TEST_SUMMARY "+json.dumps({
+        "tests":0,"skipped":0,"failures":0,"errors":0,"successful":False,
+        "events":{},"optimization":sys.flags.optimize,"assertions_enabled":__debug__}))
+    sys.exit(2)
 from collections import Counter,defaultdict
 class Result(unittest.TextTestResult):
     def __init__(self,*args,**kwargs):
@@ -43,7 +50,8 @@ result=unittest.TextTestRunner(verbosity=2,resultclass=Result).run(suite)
 print("CUE_TEST_SUMMARY "+json.dumps({
     "tests":result.testsRun,"skipped":len(result.skipped),
     "failures":len(result.failures),"errors":len(result.errors),
-    "successful":result.wasSuccessful(),"events":result.events}))
+    "successful":result.wasSuccessful(),"events":result.events,
+    "optimization":sys.flags.optimize,"assertions_enabled":__debug__}))
 sys.exit(0 if result.testsRun and result.wasSuccessful() else 1)
 """
 
@@ -81,13 +89,16 @@ def qualify(summary, required, *, require_no_skips=False):
         state=events.get(test_id,{})
         if not isinstance(state,dict) or any(type(n) is not int or n<=0 for n in state.values()):
             raise ValueError("invalid event counts")
-        if state=={"started":1,"passed":1}:continue
-        if state=={"started":1,"skipped":1} and not require_no_skips:continue
+        if test_id in required and state=={"started":1,"passed":1}:continue
+        if test_id in required and state=={"started":1,"skipped":1} and not require_no_skips:continue
         failed.append({"test_id":test_id,"events":state})
     count_matches=sum(row.get("started",0) for row in events.values())==summary["tests"]
-    return {"matched":bool(summary["tests"] and summary["successful"] and count_matches and not failed
+    runtime_matches=(type(summary.get("optimization")) is int and summary["optimization"]==0 and
+                     summary.get("assertions_enabled") is True)
+    return {"matched":bool(runtime_matches and summary["tests"] and summary["successful"] and count_matches and not failed
                             and not (require_no_skips and summary["skipped"])),
-            "required_tests":len(required),"started_count_matches":count_matches,"bad_test_events":failed}
+            "required_tests":len(required),"started_count_matches":count_matches,"bad_test_events":failed,
+            "runtime_matches":runtime_matches,"unexpected_tests":sorted(events.keys()-set(required))}
 
 
 def main():
@@ -99,6 +110,10 @@ def main():
     p.add_argument("--source-manifest",type=Path,default=SOURCE_MANIFEST,help="independently approved exact pilot test file bytes")
     p.add_argument("--require-source-manifest-sha256",help="independently approved source manifest bytes")
     args=p.parse_args()
+    if sys.flags.optimize!=0 or not __debug__:
+        print(json.dumps({"matched":False,"reason":"optimized verifier runtime",
+                          "optimization":sys.flags.optimize,"assertions_enabled":__debug__,"pilots":[]},indent=2))
+        return 2
     try:source_receipt=review_sources(ROOT,args.source_manifest,args.require_source_manifest_sha256)
     except (OSError,ValueError,TypeError,RecursionError):p.exit(2,"Approved pilot test source unavailable.\n")
     if not source_receipt["matched"]:
