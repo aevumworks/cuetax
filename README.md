@@ -17,6 +17,21 @@ the same change passing. The bundled example is not modified. This is a
 quick demonstration of what the evaluator can enforce, not a general
 documentation auditor.
 
+## Try context-continuation acceptance (Python only)
+
+```sh
+python -S -B pilots/genai-context-order/try_context_chain.py
+```
+
+No SDK, account or network. The actual local receipt creates a pinned
+digest manifest, archives the fictional original approval and compares
+five temporary request histories. It distinguishes a correct sequence,
+late or persistent drift, and missing middle evidence with or without
+later known drift. [Expected output](pilots/genai-context-order/trial-observed.json) ·
+[Native Gemini SDK evidence](pilots/genai-context-order/README.md).
+中文：一条命令体验多轮上下文验收，缺失的中间步骤不会掩盖后续错乱。
+A hash witness is not reversible compression or encryption.
+
 ## Reproduce the qualification
 
 ```sh

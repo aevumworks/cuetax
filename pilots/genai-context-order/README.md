@@ -108,6 +108,14 @@ guessable, and the reviewer still needs the actual captured request
 bodies. Share only authorized data. The witness is not proof of provenance,
 an untrusted provider's request authenticity, or authorization to run a tool.
 
+## Try without an SDK
+
+From the repository root, run `python -S -B pilots/genai-context-order/try_context_chain.py`.
+Five fictional request histories plus an invalid-pin control use the real
+capture and verify commands, with the original approval physically moved
+away from the review path. The executable trial needs Python 3.10+ only.
+[Expected JSON](trial-observed.json), available via `--json`.
+
 ## Identify the first broken boundary over several tool rounds
 
 A single continuation comparison does not check later tool rounds.

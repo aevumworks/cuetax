@@ -1,0 +1,85 @@
+{
+  "approved_bytes": 35502,
+  "cases": [
+    {
+      "case": "complete",
+      "exit": 0,
+      "first_nonmatching_step": null,
+      "step_ids_by_status": {
+        "differs": [],
+        "matches": [
+          "initial",
+          "round1",
+          "round2"
+        ],
+        "unverified": []
+      }
+    },
+    {
+      "case": "late-drift",
+      "exit": 1,
+      "first_nonmatching_step": "round2",
+      "step_ids_by_status": {
+        "differs": [
+          "round2"
+        ],
+        "matches": [
+          "initial",
+          "round1"
+        ],
+        "unverified": []
+      }
+    },
+    {
+      "case": "persistent-drift",
+      "exit": 1,
+      "first_nonmatching_step": "round1",
+      "step_ids_by_status": {
+        "differs": [
+          "round1",
+          "round2"
+        ],
+        "matches": [
+          "initial"
+        ],
+        "unverified": []
+      }
+    },
+    {
+      "case": "missing-middle-with-drift",
+      "exit": 2,
+      "first_nonmatching_step": "round1",
+      "step_ids_by_status": {
+        "differs": [
+          "round2"
+        ],
+        "matches": [
+          "initial"
+        ],
+        "unverified": [
+          "round1"
+        ]
+      }
+    },
+    {
+      "case": "missing-middle-without-drift",
+      "exit": 2,
+      "first_nonmatching_step": "round1",
+      "step_ids_by_status": {
+        "differs": [],
+        "matches": [
+          "initial",
+          "round2"
+        ],
+        "unverified": [
+          "round1"
+        ]
+      }
+    }
+  ],
+  "fictional": true,
+  "live_requests": 0,
+  "original_archived": true,
+  "witness_bytes": 711,
+  "wrong_pin_refused": true
+}
