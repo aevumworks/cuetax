@@ -1,0 +1,159 @@
+{
+  "native_log_markers": [
+    "SYNTHETIC_OUTCOME run=52055130171 attempt=1 head=70592c30a0068417f81bd289ae3de34528c2c7cd case=ordinary outcome=success conclusion=success",
+    "SYNTHETIC_OUTCOME run=52055130171 attempt=1 head=70592c30a0068417f81bd289ae3de34528c2c7cd case=tolerated_failure outcome=failure conclusion=success"
+  ],
+  "observation": {
+    "jobs": [
+      {
+        "completed_at": "2026-12-27T04:12:04Z",
+        "conclusion": "success",
+        "head_sha": "70592c30a0068417f81bd289ae3de34528c2c7cd",
+        "id": 160955055600,
+        "name": "Synthetic / ordinary",
+        "run_attempt": 1,
+        "run_id": 52055130171,
+        "started_at": "2026-12-27T04:12:01Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-27T04:12:02Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-27T04:12:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-27T04:12:02Z",
+            "conclusion": "success",
+            "name": "Fictional required probe",
+            "number": 2,
+            "started_at": "2026-12-27T04:12:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-27T04:12:02Z",
+            "conclusion": "success",
+            "name": "Observe pre-tolerance outcome and effective conclusion",
+            "number": 3,
+            "started_at": "2026-12-27T04:12:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-27T04:12:02Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 4,
+            "started_at": "2026-12-27T04:12:02Z",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "completed_at": "2026-12-27T04:12:04Z",
+        "conclusion": "success",
+        "head_sha": "70592c30a0068417f81bd289ae3de34528c2c7cd",
+        "id": 160955055869,
+        "name": "Synthetic / tolerated_failure",
+        "run_attempt": 1,
+        "run_id": 52055130171,
+        "started_at": "2026-12-27T04:12:02Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-27T04:12:03Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-27T04:12:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-27T04:12:03Z",
+            "conclusion": "success",
+            "name": "Fictional required probe",
+            "number": 2,
+            "started_at": "2026-12-27T04:12:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-27T04:12:03Z",
+            "conclusion": "success",
+            "name": "Observe pre-tolerance outcome and effective conclusion",
+            "number": 3,
+            "started_at": "2026-12-27T04:12:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-27T04:12:03Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 4,
+            "started_at": "2026-12-27T04:12:03Z",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "queried_commit": "70592c30a0068417f81bd289ae3de34528c2c7cd",
+    "repo": "aevumworks/cuetax",
+    "run": {
+      "conclusion": "success",
+      "head_sha": "70592c30a0068417f81bd289ae3de34528c2c7cd",
+      "id": 52055130171,
+      "name": "Synthetic CI step outcome replay",
+      "run_attempt": 1,
+      "run_started_at": "2026-12-27T04:11:56Z",
+      "status": "completed"
+    },
+    "step_outcomes": [
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "head_sha": "70592c30a0068417f81bd289ae3de34528c2c7cd",
+        "job": "Synthetic / ordinary",
+        "job_id": 160955055600,
+        "outcome": "success",
+        "run_id": 52055130171,
+        "step": "Fictional required probe"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "head_sha": "70592c30a0068417f81bd289ae3de34528c2c7cd",
+        "job": "Synthetic / tolerated_failure",
+        "job_id": 160955055869,
+        "outcome": "failure",
+        "run_id": 52055130171,
+        "step": "Fictional required probe"
+      }
+    ]
+  },
+  "plan": {
+    "attempt": 1,
+    "commit": "70592c30a0068417f81bd289ae3de34528c2c7cd",
+    "repo": "aevumworks/cuetax",
+    "require_fresh": true,
+    "required_jobs": {
+      "Synthetic / ordinary": [
+        "Fictional required probe",
+        "Observe pre-tolerance outcome and effective conclusion"
+      ],
+      "Synthetic / tolerated_failure": [
+        "Fictional required probe",
+        "Observe pre-tolerance outcome and effective conclusion"
+      ]
+    },
+    "required_step_outcomes": {
+      "Synthetic / ordinary": [
+        "Fictional required probe"
+      ],
+      "Synthetic / tolerated_failure": [
+        "Fictional required probe"
+      ]
+    },
+    "run_id": 52055130171,
+    "workflow": "Synthetic CI step outcome replay"
+  }
+}

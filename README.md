@@ -86,6 +86,8 @@ Calibration checks reject an unchanged submission, a source-only edit, an artifa
 
 [CI matrix status receipt](pilots/release-context/CI-MATRIX-RECEIPT.md): two actual project runs show why five green jobs do not establish a six-job gate; a skipped required step is independently rejected even in an otherwise successful run.
 
+[Raw step outcome qualification](pilots/release-context/CI-STEP-OUTCOME.md): an isolated actual hosted workflow returned two green job and step conclusions, while the recorded pre-tolerance outcome distinguishes a deliberately failed probe. The explicit strict receipt refuses the selected failure.
+
 [Attempt-pinned CI qualification](pilots/release-context/CI-ATTEMPT-RECEIPT.md): actual public API captures show 4/6 then 6/6 in the same run, while four green jobs in attempt 2 completed before that attempt began. Effective success and fresh execution are different evidence requirements.
 
 [Executable-rule pressure qualification](pilots/release-context/EXECUTABLE-RULE-PRESSURE.md): actual BatchReceipt core tests passed a selected hypothetical disabled acceptance gate; two independent synthetic link/FIFO regressions now distinguish it from correct source. No agent treatment or broad mutation-coverage estimate.
