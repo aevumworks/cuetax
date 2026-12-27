@@ -16,7 +16,7 @@ REQUIRED_MINIMUM = {
     "pilots/python-fences": 5,
     "pilots/python-floor": 2,
     "pilots/python-spans": 14,
-    "pilots/release-context": 9,
+    "pilots/release-context": 12,
     "pilots/shell-fences": 5,
 }
 REPORT_PREFIX="CUE_TEST_SUMMARY "
