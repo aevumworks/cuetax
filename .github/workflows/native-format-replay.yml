@@ -37,3 +37,12 @@ jobs:
           "$py" -B pilots/schema-format/sdk_tool_replay.py
           "$py" -B pilots/schema-format/sdk_tool_checks.py
           "$py" -B pilots/schema-format/tool_argument_checks.py
+      - name: Require native Gemini tool continuation context-order replay
+        shell: bash
+        run: |
+          python -m venv .genai-venv
+          if [ -f .genai-venv/Scripts/python.exe ]; then py=.genai-venv/Scripts/python.exe; else py=.genai-venv/bin/python; fi
+          "$py" -m pip install google-genai==3.12.0 httpx2==2.18.2 pydantic==2.14.4 google-auth==2.63.7
+          PYTHONUTF8=1 "$py" -B pilots/genai-context-order/replay.py > observed-genai-context.json
+          "$py" -c "import json; assert json.load(open('observed-genai-context.json', encoding='utf-8')) == json.load(open('pilots/genai-context-order/observed.json', encoding='utf-8'))"
+          "$py" -S -B -m unittest discover -s pilots/genai-context-order

@@ -1,0 +1,2838 @@
+{
+  "cases": {
+    "one_content": {
+      "dict-afc": {
+        "plain-async": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first 图",
+                "second 😀"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "plain-sync": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first 图",
+                "second 😀"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "stream-async": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first 图",
+                "second 😀"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "stream-sync": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first 图",
+                "second 😀"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        }
+      },
+      "dict-single": {
+        "plain-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "plain-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "stream-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "stream-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        }
+      },
+      "typed-afc": {
+        "plain-async": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "plain-sync": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "stream-async": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "stream-sync": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        }
+      },
+      "typed-single": {
+        "plain-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "plain-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "stream-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "stream-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first 图"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second 😀"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        }
+      }
+    },
+    "two_contents": {
+      "dict-afc": {
+        "plain-async": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first",
+                "second",
+                "third"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 1
+        },
+        "plain-sync": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first",
+                "second",
+                "third"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 1
+        },
+        "stream-async": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first",
+                "second",
+                "third"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 1
+        },
+        "stream-sync": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first",
+                "second",
+                "third"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 1
+        }
+      },
+      "dict-single": {
+        "plain-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 0
+        },
+        "plain-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 0
+        },
+        "stream-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 0
+        },
+        "stream-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 0
+        }
+      },
+      "typed-afc": {
+        "plain-async": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 7
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 1
+        },
+        "plain-sync": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 7
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 1
+        },
+        "stream-async": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 7
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 1
+        },
+        "stream-sync": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 7,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 7
+            },
+            "first": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 1
+        }
+      },
+      "typed-single": {
+        "plain-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 0
+        },
+        "plain-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 0
+        },
+        "stream-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 0
+        },
+        "stream-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-1"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle-2"
+              ]
+            ],
+            [
+              "user",
+              [
+                "third"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 5,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 5
+          },
+          "local_pure_calls": 0
+        }
+      }
+    },
+    "typed_parts": {
+      "dict-afc": {
+        "plain-async": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first",
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "plain-sync": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first",
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "stream-async": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first",
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "stream-sync": {
+          "continuation": [
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "first",
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": false,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": 0,
+              "matched": false,
+              "observed_turns": 4
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": false
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        }
+      },
+      "dict-single": {
+        "plain-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "plain-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "stream-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "stream-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        }
+      },
+      "typed-afc": {
+        "plain-async": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "plain-sync": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "stream-async": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        },
+        "stream-sync": {
+          "continuation": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ],
+            [
+              "model",
+              [
+                "call:lookup"
+              ]
+            ],
+            [
+              "user",
+              [
+                "response:lookup"
+              ]
+            ]
+          ],
+          "continuation_matches": true,
+          "continuation_receipt": {
+            "continuation": {
+              "expected_turns": 5,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 5
+            },
+            "first": {
+              "expected_turns": 3,
+              "first_differing_turn": null,
+              "matched": true,
+              "observed_turns": 3
+            },
+            "matched": true
+          },
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 1
+        }
+      },
+      "typed-single": {
+        "plain-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "plain-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "stream-async": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        },
+        "stream-sync": {
+          "first": [
+            [
+              "user",
+              [
+                "first"
+              ]
+            ],
+            [
+              "model",
+              [
+                "middle"
+              ]
+            ],
+            [
+              "user",
+              [
+                "second"
+              ]
+            ]
+          ],
+          "first_matches": true,
+          "first_receipt": {
+            "expected_turns": 3,
+            "first_differing_turn": null,
+            "matched": true,
+            "observed_turns": 3
+          },
+          "local_pure_calls": 0
+        }
+      }
+    }
+  },
+  "google_genai": "3.12.0",
+  "httpx2": "2.18.2",
+  "invocations": 48,
+  "live_requests": 0
+}

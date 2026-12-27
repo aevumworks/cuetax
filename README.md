@@ -255,3 +255,12 @@ This protects the tested source-backed import cache boundary in an
 ordinary trusted local checkout. It is not a general sandbox, proof
 against sourceless legacy bytecode or adversarial imports, an attestation
 of helper dependencies, or isolation from every startup customization.
+
+### A correct initial AI request does not prove its tool continuation preserves context
+
+[Gemini native context-order replay and local receipt](pilots/genai-context-order/README.md)
+captures the actual public SDK's first and subsequent automatic tool-call
+requests. 48 initial requests match independently approved histories;
+12 of 24 continuation requests unexpectedly reorder dictionary Content
+turns. The dependency-free receipt identifies the altered boundary without
+logging the message payload. No hosted API calls.

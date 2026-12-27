@@ -23,6 +23,12 @@
     "test_range_receipt.ReceiptTests.test_gap_and_adjacent_ranges",
     "test_range_receipt.ReceiptTests.test_invalid_and_cli"
   ],
+  "pilots/genai-context-order": [
+    "test_context_receipt.ContextTests.test_cli_pinned_read_only_counts",
+    "test_context_receipt.ContextTests.test_json_types_and_lexical_numbers",
+    "test_context_receipt.ContextTests.test_order_and_boundaries",
+    "test_context_receipt.ContextTests.test_refuse_bad_json_and_scope"
+  ],
   "pilots/go-command-scope": [
     "test_audit.GoScopeTests.test_nested_module_and_same_module_control"
   ],
