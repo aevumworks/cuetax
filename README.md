@@ -369,3 +369,11 @@ approach 3/8 in this version, and explicit known wire tokens 7/8.
 Duplicate wire identities remain ambiguous. The independent receipt
 checks canonical approved symbol/token mapping and actual parsed identity,
 not just whether any string was accepted. No tool dispatch or model calls.
+
+### Compare SDK-generated schema admission against parser acceptance
+
+Actual OpenAI Node/Zod v4 helpers can advertise the output of a transform
+as the wire type. Input-mode schemas fix that direction but can still
+admit strings rejected by a semantic transform. [48 native helper/fixture
+conditions and independent Draft 7 checks](pilots/schema-format/zod-wire/README.md)
+distinguish those two mismatch directions, with actual mocked parse.
