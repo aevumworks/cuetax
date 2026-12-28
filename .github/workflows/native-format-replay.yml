@@ -101,3 +101,6 @@ jobs:
         run: |
           python -S -B pilots/memory-candidate-budget/try_review.py > observed-memory-candidate.json
           python -c "import json;assert json.load(open('observed-memory-candidate.json', encoding='utf-8-sig'))==json.load(open('pilots/memory-candidate-budget/observed.json'))"
+          python -S -B pilots/memory-candidate-budget/try_retention.py > observed-memory-retention.json
+          python -c "import json;assert json.load(open('observed-memory-retention.json', encoding='utf-8-sig'))==json.load(open('pilots/memory-candidate-budget/retention-observed.json'))"
+          python -S -B pilots/memory-candidate-budget/retention_checks.py

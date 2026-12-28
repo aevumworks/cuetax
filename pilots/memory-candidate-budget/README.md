@@ -52,3 +52,35 @@ memory or raise the cap. The tool does not judge the truth, semantic
 retention, privacy or suitability of candidate memory, or prove that
 a prompt will fit a model context. No upstream PR or production repair
 is claimed.
+
+## Require explicitly protected prior text before selecting
+
+The optional plan member `required_ranges` lists approved, nonoverlapping
+complete-line byte ranges of the pinned prior file:
+`[{"offset":123,"size":28,"sha256":"..."}]`. Offsets and sizes refer to
+bytes, not Unicode character counts. Every range must contain valid UTF-8
+and match its separately supplied SHA-256. Up to 32 unique ranges are
+supported. Candidate acceptance checks each exact range's text occurs
+once at a line boundary, retaining the original line break bytes if
+included. Duplicate, missing or inline-only matches are not qualified.
+The candidate selector then ranks only variants that pass **both** the
+byte budget and this explicit preservation requirement.
+
+```sh
+python -S -B pilots/memory-candidate-budget/try_retention.py
+python -S -B pilots/memory-candidate-budget/retention_checks.py
+```
+
+The six CLI controls include a higher-priority, smaller variant that
+drops a protected Chinese line, an inline excerpt, a duplicate and a
+candidate missing the original final newline. The exact retained variant
+wins instead. If no approved qualified candidate fits, no candidate is
+selected. The byte-only plan intentionally has different behavior.
+An independent byte-start enumeration checks thousands of small
+Unicode/ASCII line-boundary cases. Results contain only ordinal
+diagnostics, never protected text.
+
+This is bounded evidence about explicit text retention, not proof that
+the candidate retains context, intent, truth or all important facts.
+It cannot distinguish a quotation from a genuine memory section and
+must not be used as automatic deletion/rewrite authorization.

@@ -1,0 +1,32 @@
+{
+  "anchor_bytes": 28,
+  "cases": {
+    "bad_anchor_pin": {
+      "exit": 2,
+      "selected": null
+    },
+    "byte_only_policy_distinct": {
+      "exit": 0,
+      "selected": "drops"
+    },
+    "lower_priority_exact_retainer": {
+      "exit": 0,
+      "selected": "retains"
+    },
+    "no_qualified_candidate": {
+      "exit": 1,
+      "selected": null
+    },
+    "partial_utf8_line": {
+      "exit": 2,
+      "selected": null
+    },
+    "repeated_range": {
+      "exit": 2,
+      "selected": null
+    }
+  },
+  "checks": 6,
+  "prior_bytes": 52,
+  "unchanged_inputs": true
+}
