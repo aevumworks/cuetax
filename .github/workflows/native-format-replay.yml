@@ -90,3 +90,10 @@ jobs:
         run: |
           node pilots/typescript-origin/source-origin-replay.cjs .type-origin/sdk/package .type-origin/ts/package > observed-ts-source-origin.json
           python -c "import json;assert json.load(open('observed-ts-source-origin.json'))==json.load(open('pilots/typescript-origin/source-origin-observed.json'))"
+      - name: Require exact TypeScript source receipt comparison
+        if: ${{ !cancelled() && steps.ts_setup.outcome == 'success' }}
+        shell: bash
+        run: |
+          python -S -B -m unittest discover -s pilots/typescript-origin -v
+          node pilots/typescript-origin/compare-replay.cjs .type-origin/ts/package python > observed-ts-compare.json
+          python -c "import json;assert json.load(open('observed-ts-compare.json'))==json.load(open('pilots/typescript-origin/compare-observed.json'))"

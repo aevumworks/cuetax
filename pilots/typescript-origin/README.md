@@ -96,7 +96,7 @@ root and TypeScript's default-library classification. The current
 eight CLI controls cover this case. External default-library and
 external-within-compiler-lib counts are separately reported, so a
 rejected clean project can be diagnosed without disclosing paths.
-The Windows clean-project failure is not yet qualified.
+The subsequent same-volume, verified-materialization fixture qualified both platforms.
 
 Windows CI's fixture reported 209 SDK declaration sources outside the
 temporary project even though the type check was green. The physical
@@ -104,5 +104,33 @@ origin gate rightly refused them. The replay now creates a disposable
 same-volume project, explicitly materializes ordinary SDK files and
 checks every copied file's bytes and physical containment before
 compilation. It adds diagnostics distinguishing the original SDK
-package, logical fixture path and physical fixture path. No external
-SDK path is silently allowlisted; the Windows result remains pending.
+package, logical fixture path and physical fixture path. No external SDK path is silently allowlisted. Both native replay steps passed on Linux and Windows: https://github.com/aevumworks/cuetax/actions/runs/52212659441
+
+
+## Compare two qualified source receipts
+
+```sh
+python -S -B pilots/typescript-origin/compare_source_receipt.py approved.json received.json --require-approved-sha256 HEX
+```
+
+Capture both receipts separately with the source-origin CLI and pin the
+approved receipt bytes independently. The comparator requires exact
+compiler version, admitted (origin, relative path, decoded text SHA-256,
+declaration flag) inventory, and a qualified observed result. It reports
+missing/changed approved source ordinals and unexpected counts, not file
+contents. Source row order is immaterial. It refuses duplicate identity,
+unsupported paths, contradictory counts and wrong approval pins.
+
+Two actual native TypeScript compilations both accept the same application
+source and have identical file counts. Changing only an included
+declaration from `type Peer = string` to `type Peer = "x"` changes the
+receipt, with exactly one differing source. This comparison does not
+establish configuration, package metadata, compiler executable hash or
+full build reproducibility; it verifies only the explicit captured scope.
+
+```sh
+node pilots/typescript-origin/compare-replay.cjs /path/to/typescript/package python
+```
+
+Eight native CLI controls, plus 10,000 independently generated file
+records exercising exact comparison and selected digest/path drift.

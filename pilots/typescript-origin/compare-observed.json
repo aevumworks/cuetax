@@ -1,0 +1,55 @@
+{
+  "checks": 8,
+  "both_native_compiles_green": true,
+  "same_application_source": true,
+  "cases": {
+    "exact": {
+      "exit": 0,
+      "changed": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "same_green_different_input": {
+      "exit": 1,
+      "changed": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "reordered": {
+      "exit": 0,
+      "changed": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "wrong_pin": {
+      "exit": 2,
+      "changed": null,
+      "missing": null,
+      "unexpected": null
+    },
+    "changed_version": {
+      "exit": 1,
+      "changed": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "duplicate_identity": {
+      "exit": 2,
+      "changed": null,
+      "missing": null,
+      "unexpected": null
+    },
+    "unqualified": {
+      "exit": 1,
+      "changed": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "inconsistent_count": {
+      "exit": 2,
+      "changed": null,
+      "missing": null,
+      "unexpected": null
+    }
+  }
+}
