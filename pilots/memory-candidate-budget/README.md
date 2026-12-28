@@ -84,3 +84,37 @@ This is bounded evidence about explicit text retention, not proof that
 the candidate retains context, intent, truth or all important facts.
 It cannot distinguish a quotation from a genuine memory section and
 must not be used as automatic deletion/rewrite authorization.
+
+## A visible heading is not proof of a visible section
+
+A distinct native replay reads the exact same two source file digests
+from Linger main commit
+[e92271cf](https://github.com/simplexai-labs/linger/tree/e92271cf705a6ddd71437a052c9c9be1aaae30f4).
+The coordinator builds `memory_sections` from persisted memory before
+clipping `previous.memory`; the independent `applyMemoryEdits` helper
+then applies edits to the original, not the clipped preview. We execute
+the actual clipping and edit helpers on fictional documents, with
+an isolated export of the existing parser solely for observing exact
+section boundaries.
+
+```sh
+python -S -B pilots/memory-candidate-budget/replay_visibility.py /path/to/linger
+```
+
+All seven scripted edit examples fit the original staged byte cap and
+the clipped previews fit their assigned budgets. Yet a full heading
+inventory can advertise a section whose original content is absent,
+or a clipped single section can retain its heading while losing the
+tail. The original helper would apply all seven syntactically valid
+edits. An experimental **complete-section visibility gate** refuses
+four ambiguous/destructive examples: hidden replace, hidden delete,
+partial section replace and duplicate heading replace. It accepts
+a fully visible replacement, visible recent-section replacement and
+an unused new heading. The refused fictional markers remain intact.
+
+[Recorded native observations](visibility-observed.json).
+This is a local helper composition study, not an actual model output,
+production consolidation run, authorization decision or proof that
+all edits to visible sections are safe. The gate only establishes exact
+unique prior-section visibility; it does not verify truth, relevance,
+intent or semantic retention. No upstream patch is claimed.

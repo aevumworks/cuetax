@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "case": "full_old",
+      "complete_visibility_gate": true,
+      "heading_advertised": true,
+      "heading_visible": true,
+      "marker_after_gated_edit": false,
+      "marker_after_underlying_edit": false,
+      "preview_fits": true,
+      "protected_marker_visible": true,
+      "underlying_edit_accepted": true
+    },
+    {
+      "case": "hidden_old_replace",
+      "complete_visibility_gate": false,
+      "heading_advertised": true,
+      "heading_visible": false,
+      "marker_after_gated_edit": true,
+      "marker_after_underlying_edit": false,
+      "preview_fits": true,
+      "protected_marker_visible": false,
+      "underlying_edit_accepted": true
+    },
+    {
+      "case": "hidden_old_delete",
+      "complete_visibility_gate": false,
+      "heading_advertised": true,
+      "heading_visible": false,
+      "marker_after_gated_edit": true,
+      "marker_after_underlying_edit": false,
+      "preview_fits": true,
+      "protected_marker_visible": false,
+      "underlying_edit_accepted": true
+    },
+    {
+      "case": "visible_recent",
+      "complete_visibility_gate": true,
+      "heading_advertised": true,
+      "heading_visible": true,
+      "marker_after_gated_edit": false,
+      "marker_after_underlying_edit": false,
+      "preview_fits": true,
+      "protected_marker_visible": true,
+      "underlying_edit_accepted": true
+    },
+    {
+      "case": "partial_single",
+      "complete_visibility_gate": false,
+      "heading_advertised": true,
+      "heading_visible": true,
+      "marker_after_gated_edit": true,
+      "marker_after_underlying_edit": false,
+      "preview_fits": true,
+      "protected_marker_visible": false,
+      "underlying_edit_accepted": true
+    },
+    {
+      "case": "new_add",
+      "complete_visibility_gate": true,
+      "heading_advertised": false,
+      "heading_visible": false,
+      "marker_after_gated_edit": true,
+      "marker_after_underlying_edit": true,
+      "preview_fits": true,
+      "protected_marker_visible": false,
+      "underlying_edit_accepted": true
+    },
+    {
+      "case": "duplicate_heading",
+      "complete_visibility_gate": false,
+      "heading_advertised": true,
+      "heading_visible": true,
+      "marker_after_gated_edit": true,
+      "marker_after_underlying_edit": false,
+      "preview_fits": true,
+      "protected_marker_visible": true,
+      "underlying_edit_accepted": true
+    }
+  ],
+  "refused": 4
+}

@@ -106,6 +106,16 @@ jobs:
           python -S -B pilots/memory-candidate-budget/try_retention.py > observed-memory-retention.json
           python -c "import json;assert json.load(open('observed-memory-retention.json', encoding='utf-8-sig'))==json.load(open('pilots/memory-candidate-budget/retention-observed.json'))"
           python -S -B pilots/memory-candidate-budget/retention_checks.py
+      - name: Require actual clipped memory visibility and edit-helper replay
+        shell: bash
+        run: |
+          root=.linger-visibility/apps/node-services/src/agent/agent-features/agent-memory
+          mkdir -p "$root"
+          base=https://raw.githubusercontent.com/simplexai-labs/linger/e92271cf705a6ddd71437a052c9c9be1aaae30f4/apps/node-services/src/agent/agent-features/agent-memory
+          curl -fsSL --retry 2 --max-time 30 "$base/coordinator.ts" -o "$root/coordinator.ts"
+          curl -fsSL --retry 2 --max-time 30 "$base/sections.ts" -o "$root/sections.ts"
+          PYTHONUTF8=1 python -S -B pilots/memory-candidate-budget/replay_visibility.py .linger-visibility > observed-memory-visibility.json
+          python -c "import json; assert json.load(open('observed-memory-visibility.json',encoding='utf-8-sig'))==json.load(open('pilots/memory-candidate-budget/visibility-observed.json'))"
       - name: Require actual tool-output retention writer and receipt
         shell: bash
         run: |
