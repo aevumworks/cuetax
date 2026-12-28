@@ -65,13 +65,12 @@ These are actual mock-model SDK observations; no live model or token
 cost is measured. Identity callback behavior is a separate control
 from wrapper recreation. Do not remove the history-coverage guard
 to force compaction: filtered history is not necessarily safe to
-compact. Use a separately pinned SDK installation in each directory:
+compact. The existing locked local pilot installs both exact versions as npm aliases. No ancestor node_modules are allowed:
 
 ```sh
-npm install --prefix ./v25 --ignore-scripts @openai/agents@0.25.0
-npm install --prefix ./v18 --ignore-scripts @openai/agents@0.18.0
-node callback-replay.mjs ./v25
-node callback-replay.mjs ./v18
+npm ci --ignore-scripts --include=optional
+node callback-replay.mjs 0.25.0
+node callback-replay.mjs 0.18.0
 ```
 
 [0.25.0 observation](callback-observed-025.json) · [0.18.0 observation](callback-observed-018.json).

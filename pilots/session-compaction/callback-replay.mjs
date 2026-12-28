@@ -1,10 +1,16 @@
-import { pathToFileURL } from "node:url";
-import { resolve } from "node:path";
-import { readFile } from "node:fs/promises";
+import {fileURLToPath} from "node:url";
+import {readFile} from "node:fs/promises";
+import {assertNoAncestorModules} from "./isolation.mjs";
 import {review} from "./receipt.mjs";
-const base=resolve(process.argv[2]);
-const pkg=JSON.parse(await readFile(base+"/node_modules/@openai/agents/package.json","utf8"));
-const sdk=await import(pathToFileURL(base+"/node_modules/@openai/agents/dist/index.mjs"));
+const here=fileURLToPath(new URL(".",import.meta.url));
+assertNoAncestorModules(here);
+const aliases={"0.18.0":"agents-old","0.25.0":"agents-new"};
+const version=process.argv[2];
+if(!Object.hasOwn(aliases,version))throw Error("select pinned SDK 0.18.0 or 0.25.0");
+const alias=aliases[version];
+const pkg=JSON.parse(await readFile(new URL("node_modules/"+alias+"/package.json",import.meta.url),"utf8"));
+if(pkg.version!==version)throw Error("installed SDK version differs");
+const sdk=await import(alias);
 sdk.setTracingDisabled(true);
 const {Agent,MemorySession,OpenAIResponsesCompactionSession,run,Usage}=sdk;
 async function trial({replay,rewrap,filtered,identity}) {

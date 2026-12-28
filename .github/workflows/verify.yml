@@ -30,6 +30,10 @@ jobs:
           npm ci --ignore-scripts --include=optional --prefix pilots/session-compaction
           node pilots/session-compaction/replay.mjs > observed-compaction.jsonl
           cmp observed-compaction.jsonl pilots/session-compaction/observed.jsonl
+          node pilots/session-compaction/callback-replay.mjs 0.25.0 > observed-callback-025.json
+          node pilots/session-compaction/callback-replay.mjs 0.18.0 > observed-callback-018.json
+          cmp observed-callback-025.json pilots/session-compaction/callback-observed-025.json
+          cmp observed-callback-018.json pilots/session-compaction/callback-observed-018.json
       - name: Require independently observed byte-read progress replay
         run: |
           python -S -B pilots/read-progress/replay.py > observed-read-progress.json
