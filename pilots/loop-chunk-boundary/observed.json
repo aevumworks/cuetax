@@ -1,0 +1,183 @@
+{
+  "source_sha256": "f45c4eb345d2bba3b0920eb0858316e563cc1f2274f2883e5bea85efa7ce361a",
+  "isolated_content_methods": true,
+  "model_called": false,
+  "rows": [
+    {
+      "name": "code_only_whole",
+      "chunk_count": 1,
+      "text_sha256": "931fbabf4b192a85b5484f1e918c1bfee598ac7c50925bbae5542cdb8c54d7aa",
+      "actual": {
+        "detected": true,
+        "first_chunk": 1,
+        "final_in_code": false
+      },
+      "regex_only_candidate": {
+        "detected": true,
+        "first_chunk": 1,
+        "final_in_code": false
+      }
+    },
+    {
+      "name": "code_only_aligned",
+      "chunk_count": 3,
+      "text_sha256": "931fbabf4b192a85b5484f1e918c1bfee598ac7c50925bbae5542cdb8c54d7aa",
+      "actual": {
+        "detected": false,
+        "first_chunk": null,
+        "final_in_code": false
+      },
+      "regex_only_candidate": {
+        "detected": false,
+        "first_chunk": null,
+        "final_in_code": false
+      }
+    },
+    {
+      "name": "code_only_split_open",
+      "chunk_count": 4,
+      "text_sha256": "931fbabf4b192a85b5484f1e918c1bfee598ac7c50925bbae5542cdb8c54d7aa",
+      "actual": {
+        "detected": true,
+        "first_chunk": 3,
+        "final_in_code": true
+      },
+      "regex_only_candidate": {
+        "detected": true,
+        "first_chunk": 3,
+        "final_in_code": true
+      }
+    },
+    {
+      "name": "code_only_split_close",
+      "chunk_count": 4,
+      "text_sha256": "931fbabf4b192a85b5484f1e918c1bfee598ac7c50925bbae5542cdb8c54d7aa",
+      "actual": {
+        "detected": false,
+        "first_chunk": null,
+        "final_in_code": true
+      },
+      "regex_only_candidate": {
+        "detected": false,
+        "first_chunk": null,
+        "final_in_code": true
+      }
+    },
+    {
+      "name": "code_then_text_aligned",
+      "chunk_count": 4,
+      "text_sha256": "89065b7b093dcc80952b3564bc58c511e7544745c6e90ce242366b05c0f81b2c",
+      "actual": {
+        "detected": true,
+        "first_chunk": 4,
+        "final_in_code": false
+      },
+      "regex_only_candidate": {
+        "detected": true,
+        "first_chunk": 4,
+        "final_in_code": false
+      }
+    },
+    {
+      "name": "code_then_text_split_close",
+      "chunk_count": 5,
+      "text_sha256": "89065b7b093dcc80952b3564bc58c511e7544745c6e90ce242366b05c0f81b2c",
+      "actual": {
+        "detected": false,
+        "first_chunk": null,
+        "final_in_code": true
+      },
+      "regex_only_candidate": {
+        "detected": false,
+        "first_chunk": null,
+        "final_in_code": true
+      }
+    },
+    {
+      "name": "plain_whole",
+      "chunk_count": 1,
+      "text_sha256": "3919de54be69fd2cd7b9ca03ea62fa8a65b7d3082338346451a91a93e398ff5b",
+      "actual": {
+        "detected": true,
+        "first_chunk": 1,
+        "final_in_code": false
+      },
+      "regex_only_candidate": {
+        "detected": true,
+        "first_chunk": 1,
+        "final_in_code": false
+      }
+    },
+    {
+      "name": "plain_split",
+      "chunk_count": 43,
+      "text_sha256": "3919de54be69fd2cd7b9ca03ea62fa8a65b7d3082338346451a91a93e398ff5b",
+      "actual": {
+        "detected": true,
+        "first_chunk": 10,
+        "final_in_code": false
+      },
+      "regex_only_candidate": {
+        "detected": true,
+        "first_chunk": 10,
+        "final_in_code": false
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "fenced_only",
+      "receipt": {
+        "matched": false,
+        "checked": 4,
+        "distinct_partitions": 4,
+        "distinct_outcomes": 4,
+        "failures": [
+          {
+            "name": "code_only_whole",
+            "reason": "decision_or_final_state"
+          },
+          {
+            "name": "code_only_split_open",
+            "reason": "decision_or_final_state"
+          },
+          {
+            "name": "code_only_split_close",
+            "reason": "decision_or_final_state"
+          },
+          {
+            "reason": "partition_dependent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fenced_then_plain",
+      "receipt": {
+        "matched": false,
+        "checked": 2,
+        "distinct_partitions": 2,
+        "distinct_outcomes": 2,
+        "failures": [
+          {
+            "name": "code_then_text_split_close",
+            "reason": "decision_or_final_state"
+          },
+          {
+            "reason": "partition_dependent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "plain_only",
+      "receipt": {
+        "matched": true,
+        "checked": 2,
+        "distinct_partitions": 2,
+        "distinct_outcomes": 1,
+        "failures": []
+      }
+    }
+  ]
+}

@@ -124,6 +124,13 @@ jobs:
           node --test pilots/tool-part-budget/receipt.test.mjs
           node pilots/tool-part-budget/replay.mjs fixture-tokenCalculation.ts > observed-tool-part-budget.json
           python -c "import json;assert json.load(open('observed-tool-part-budget.json',encoding='utf-8-sig'))==json.load(open('pilots/tool-part-budget/observed.json'))"
+      - name: Require actual content loop partition replay
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/services/loopDetectionService.ts -o fixture-loop.ts
+          node --test pilots/loop-chunk-boundary/receipt.test.mjs
+          node pilots/loop-chunk-boundary/replay.mjs fixture-loop.ts > observed-loop-chunk.json
+          python -c "import json;assert json.load(open('observed-loop-chunk.json',encoding='utf-8-sig'))==json.load(open('pilots/loop-chunk-boundary/observed.json'))"
       - name: Require actual slash-command argument fidelity replay
         shell: bash
         run: |

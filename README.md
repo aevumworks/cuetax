@@ -336,3 +336,11 @@ differently as plain text or a tool payload and has a nested depth
 shortcut. A bounded, explicitly declared local policy attributes text
 and tool payload estimates separately and refuses unsupported nesting.
 This is not provider tokenization or billing.
+
+### Stream partition invariance for loop detection
+
+[Loop chunk-boundary replay and receipt](pilots/loop-chunk-boundary/README.md):
+the actual pinned content-tracking logic can produce opposite decisions
+and different final fence states for byte-identical text delivered in
+different chunks. Eight synthetic partitions, independent expected
+decisions, no model calls or duplicate upstream PR.
