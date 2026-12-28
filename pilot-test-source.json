@@ -31,6 +31,11 @@
       "size": 1758
     },
     {
+      "path": "pilots/enum-wire-identity/test_receipt.py",
+      "sha256": "8f9411a113283843cd09bd727c0e14cb20cfcd59c80655c1d964c5a8ca08cd4f",
+      "size": 2574
+    },
+    {
       "path": "pilots/genai-context-order/test_chain_receipt.py",
       "sha256": "e2f19bdaabf3bddb6c2d3b795b63e49a6c6374e89ab9b4cc6597d9ba70998c5c",
       "size": 4518

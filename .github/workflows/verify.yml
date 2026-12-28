@@ -32,3 +32,22 @@ jobs:
           cmp observed-compaction.jsonl pilots/session-compaction/observed.jsonl
       - run: node bench.mjs calibrate
       - run: python -B verify_pilots.py --require-no-skips
+  native-java-enum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require installed Java SDK enum wire-identity replay
+        working-directory: pilots/enum-wire-identity
+        run: |
+          mvn -B -DincludeScope=runtime -Dmdep.outputFile=classpath.txt org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          java --class-path "$(cat classpath.txt)" EnumProbe.java > raw-run.json
+          python -B review_probe.py raw-run.json > observed-run.json
+          cmp observed-run.json observed.json

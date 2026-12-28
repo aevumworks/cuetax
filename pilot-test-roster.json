@@ -27,6 +27,12 @@
     "test_budget.BudgetTests.test_cli_no_chunk_dependent_budget",
     "test_budget.BudgetTests.test_exact_utf8_chunk_invariance"
   ],
+  "pilots/enum-wire-identity": [
+    "test_receipt.Tests.test_actual_eight_shapes",
+    "test_receipt.Tests.test_canonical_typed_enum_and_alias",
+    "test_receipt.Tests.test_cli_pins",
+    "test_receipt.Tests.test_duplicate_wire_ambiguity_and_missing_evidence"
+  ],
   "pilots/genai-context-order": [
     "test_chain_receipt.ChainTests.test_cli_original_removed_and_mixed_verdict",
     "test_chain_receipt.ChainTests.test_first_bad_step_and_missing",

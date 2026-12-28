@@ -358,3 +358,14 @@ histories. A missing remote total and an explicit zero both return zero;
 a nested-only image uses the local heuristic. The independent receipt binds
 the approved request, actual transport request, result origin and budget,
 rather than treating every returned number as verified. No live API calls.
+
+### Structured enum schemas can lose canonical identity
+
+[Canonical enum wire-identity pilot](pilots/enum-wire-identity/README.md)
+runs the actual Java SDK 5.12.0 serializer, schema generator and strict
+parser. Eight synthetic enum shapes distinguish constant names from typed
+wire literals; the original matches 1/8, the reported module-option
+approach 3/8 in this version, and explicit known wire tokens 7/8.
+Duplicate wire identities remain ambiguous. The independent receipt
+checks canonical approved symbol/token mapping and actual parsed identity,
+not just whether any string was accepted. No tool dispatch or model calls.

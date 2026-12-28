@@ -1,0 +1,706 @@
+{
+  "cases": [
+    {
+      "baseline": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": true,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "LOW",
+            "HIGH"
+          ],
+          "type": "string"
+        }
+      },
+      "canonical": [
+        {
+          "symbol": "LOW",
+          "wire": "LOW"
+        },
+        {
+          "symbol": "HIGH",
+          "wire": "HIGH"
+        }
+      ],
+      "case": "plain",
+      "explicit": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": true,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "LOW",
+            "HIGH"
+          ],
+          "type": "string"
+        }
+      },
+      "option": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": true,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "LOW",
+            "HIGH"
+          ],
+          "type": "string"
+        }
+      },
+      "parsed": [
+        {
+          "symbol": "LOW",
+          "wire": "LOW"
+        },
+        {
+          "symbol": "HIGH",
+          "wire": "HIGH"
+        }
+      ]
+    },
+    {
+      "baseline": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 2,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "LOW",
+            "HIGH"
+          ],
+          "type": "string"
+        }
+      },
+      "canonical": [
+        {
+          "symbol": "LOW",
+          "wire": "low"
+        },
+        {
+          "symbol": "HIGH",
+          "wire": "high"
+        }
+      ],
+      "case": "json_property",
+      "explicit": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": true,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "low",
+            "high"
+          ],
+          "type": "string"
+        }
+      },
+      "option": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": true,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "low",
+            "high"
+          ],
+          "type": "string"
+        }
+      },
+      "parsed": [
+        {
+          "symbol": "LOW",
+          "wire": "low"
+        },
+        {
+          "symbol": "HIGH",
+          "wire": "high"
+        },
+        {
+          "symbol": null,
+          "wire": "LOW"
+        },
+        {
+          "symbol": null,
+          "wire": "HIGH"
+        }
+      ]
+    },
+    {
+      "baseline": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 2,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "CELSIUS",
+            "FAHRENHEIT"
+          ],
+          "type": "string"
+        }
+      },
+      "canonical": [
+        {
+          "symbol": "CELSIUS",
+          "wire": "celsius"
+        },
+        {
+          "symbol": "FAHRENHEIT",
+          "wire": "fahrenheit"
+        }
+      ],
+      "case": "json_value",
+      "explicit": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": true,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "celsius",
+            "fahrenheit"
+          ],
+          "type": "string"
+        }
+      },
+      "option": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 2,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "CELSIUS",
+            "FAHRENHEIT"
+          ],
+          "type": "string"
+        }
+      },
+      "parsed": [
+        {
+          "symbol": "CELSIUS",
+          "wire": "celsius"
+        },
+        {
+          "symbol": "FAHRENHEIT",
+          "wire": "fahrenheit"
+        },
+        {
+          "symbol": null,
+          "wire": "CELSIUS"
+        },
+        {
+          "symbol": null,
+          "wire": "FAHRENHEIT"
+        }
+      ]
+    },
+    {
+      "baseline": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 2,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "CELSIUS",
+            "FAHRENHEIT"
+          ],
+          "type": "string"
+        }
+      },
+      "canonical": [
+        {
+          "symbol": "CELSIUS",
+          "wire": "celsius"
+        },
+        {
+          "symbol": "FAHRENHEIT",
+          "wire": "fahrenheit"
+        }
+      ],
+      "case": "json_value_field",
+      "explicit": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": true,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "celsius",
+            "fahrenheit"
+          ],
+          "type": "string"
+        }
+      },
+      "option": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 2,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "CELSIUS",
+            "FAHRENHEIT"
+          ],
+          "type": "string"
+        }
+      },
+      "parsed": [
+        {
+          "symbol": "CELSIUS",
+          "wire": "celsius"
+        },
+        {
+          "symbol": "FAHRENHEIT",
+          "wire": "fahrenheit"
+        },
+        {
+          "symbol": null,
+          "wire": "CELSIUS"
+        },
+        {
+          "symbol": null,
+          "wire": "FAHRENHEIT"
+        }
+      ]
+    },
+    {
+      "baseline": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 2,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "READY",
+            "BLOCKED"
+          ],
+          "type": "string"
+        }
+      },
+      "canonical": [
+        {
+          "symbol": "READY",
+          "wire": 10
+        },
+        {
+          "symbol": "BLOCKED",
+          "wire": 20
+        }
+      ],
+      "case": "numeric_json_value_field",
+      "explicit": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": true,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            10,
+            20
+          ],
+          "type": "integer"
+        }
+      },
+      "option": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 2,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "READY",
+            "BLOCKED"
+          ],
+          "type": "string"
+        }
+      },
+      "parsed": [
+        {
+          "symbol": "READY",
+          "wire": 10
+        },
+        {
+          "symbol": "BLOCKED",
+          "wire": 20
+        },
+        {
+          "symbol": null,
+          "wire": "READY"
+        },
+        {
+          "symbol": null,
+          "wire": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "baseline": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 2,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "READY",
+            "BLOCKED"
+          ],
+          "type": "string"
+        }
+      },
+      "canonical": [
+        {
+          "symbol": "READY",
+          "wire": 10
+        },
+        {
+          "symbol": "BLOCKED",
+          "wire": 20
+        }
+      ],
+      "case": "numeric_json_value",
+      "explicit": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": true,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            10,
+            20
+          ],
+          "type": "integer"
+        }
+      },
+      "option": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 2,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "READY",
+            "BLOCKED"
+          ],
+          "type": "string"
+        }
+      },
+      "parsed": [
+        {
+          "symbol": "READY",
+          "wire": 10
+        },
+        {
+          "symbol": "BLOCKED",
+          "wire": 20
+        },
+        {
+          "symbol": null,
+          "wire": "READY"
+        },
+        {
+          "symbol": null,
+          "wire": "BLOCKED"
+        },
+        {
+          "symbol": null,
+          "wire": 0
+        }
+      ]
+    },
+    {
+      "baseline": {
+        "receipt": {
+          "ambiguous_tokens": 1,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 1,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 1
+        },
+        "schema": {
+          "enum": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "type": "string"
+        }
+      },
+      "canonical": [
+        {
+          "symbol": "LEFT",
+          "wire": "same"
+        },
+        {
+          "symbol": "RIGHT",
+          "wire": "same"
+        }
+      ],
+      "case": "duplicate_json_value",
+      "explicit": {
+        "receipt": {
+          "ambiguous_tokens": 1,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 1
+        },
+        "schema": {
+          "enum": [
+            "same"
+          ],
+          "type": "string"
+        }
+      },
+      "option": {
+        "receipt": {
+          "ambiguous_tokens": 1,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 1,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 1
+        },
+        "schema": {
+          "enum": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "type": "string"
+        }
+      },
+      "parsed": [
+        {
+          "symbol": "LEFT",
+          "wire": "same"
+        },
+        {
+          "symbol": null,
+          "wire": "LEFT"
+        },
+        {
+          "symbol": null,
+          "wire": "RIGHT"
+        }
+      ]
+    },
+    {
+      "baseline": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 2,
+          "matched": false,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 2,
+          "unparseable_schema_tokens": 2,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "LOW",
+            "HIGH"
+          ],
+          "type": "string"
+        }
+      },
+      "canonical": [
+        {
+          "symbol": "LOW",
+          "wire": "low"
+        },
+        {
+          "symbol": "HIGH",
+          "wire": "high"
+        }
+      ],
+      "case": "json_alias",
+      "explicit": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": true,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "low",
+            "high"
+          ],
+          "type": "string"
+        }
+      },
+      "option": {
+        "receipt": {
+          "ambiguous_tokens": 0,
+          "duplicate_schema_tokens": 0,
+          "extra_schema_tokens": 0,
+          "matched": true,
+          "missing_parser_observations": 0,
+          "missing_schema_tokens": 0,
+          "unparseable_schema_tokens": 0,
+          "wrong_canonical_projections": 0
+        },
+        "schema": {
+          "enum": [
+            "low",
+            "high"
+          ],
+          "type": "string"
+        }
+      },
+      "parsed": [
+        {
+          "symbol": "LOW",
+          "wire": "low"
+        },
+        {
+          "symbol": "HIGH",
+          "wire": "high"
+        },
+        {
+          "symbol": null,
+          "wire": "LOW"
+        },
+        {
+          "symbol": null,
+          "wire": "HIGH"
+        },
+        {
+          "symbol": "LOW",
+          "wire": "small"
+        }
+      ]
+    }
+  ],
+  "jar_sha256": "aa2d2dd3d653553f4426b188ba13519e4c76b7b1f0e3374a591a3ce5a2363e00",
+  "model_called": false,
+  "sdk": "5.12.0"
+}
