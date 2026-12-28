@@ -526,3 +526,48 @@ python -B pilots/schema-format/genai_ref_native_replay.py
 
 Requires google-genai 3.12.0 and jsonschema 4.26.0 with their pinned
 native dependencies. [Recorded outcomes](observed-genai-ref.json).
+
+### Check the actual serialized request, not just the Schema object
+
+The previous experiment checks native conversion. A separate mock
+transport intercepts 24 actual Google GenAI SDK 3.12.0
+`models.generate_content` requests (sync/async).
+For this exact supported string-reference subset:
+
+- Legacy `response_schema` built by the original converter loses
+  use-site annotations in all four cases and effective assertions
+  in the two tighter-sibling cases.
+- Legacy `response_schema` after qualified intersection preserves
+  the chosen annotations and the tested local assertion outcomes.
+- Direct `response_json_schema` preserves the original raw
+  reference and siblings on the wire in all four cases.
+
+The last path may avoid legacy conversion when the intended API
+supports raw JSON schema. This experiment is serialization evidence
+only, not a statement that a remote service accepts or enforces
+every JSON Schema keyword. The observed legacy payload uses
+uppercase type names and snake_case bounds; the local checker maps
+only those observed fields to a narrow validation projection.
+
+```sh
+python -B pilots/schema-format/genai_ref_wire_receipt.py approved-schema.json captured-request.json --require-approved-sha256 HEX
+```
+
+The verifier needs an independently approved source in the same
+closed direct-string-reference subset. It accepts either an exact
+raw JSON schema declaration or the approved normalized legacy
+projection, and refuses ambiguous dual-path declarations, missing
+path or wrong MIME. It reports field-difference counts and hashes,
+not raw values. It does not authorize dispatch, inspect credentials,
+or establish which request was actually sent by a live service.
+Exit 0 match, 1 mismatch, 2 unsupported or unavailable evidence.
+
+```sh
+python -B pilots/schema-format/genai_ref_wire_replay.py
+```
+
+[Actual offline wire outcomes](observed-genai-ref-wire.json):
+four original legacy receipts reject, four normalized legacy and
+four direct raw declarations match; sync/async agree. Local
+assertion mismatch counts are 4, 0 and 0 respectively across the
+bounded probe cases. Four invalid/pin controls refuse.
