@@ -26,6 +26,11 @@
       "size": 2895
     },
     {
+      "path": "pilots/cjk-budget/test_budget.py",
+      "sha256": "d822197dfd0faca2dadce5fd16e56b101d797966dfa658573004c10deb146942",
+      "size": 1758
+    },
+    {
       "path": "pilots/genai-context-order/test_chain_receipt.py",
       "sha256": "e2f19bdaabf3bddb6c2d3b795b63e49a6c6374e89ab9b4cc6597d9ba70998c5c",
       "size": 4518

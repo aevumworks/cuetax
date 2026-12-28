@@ -287,3 +287,10 @@ executes pinned Gemini CLI writer functions against three synthetic outputs:
 session isolation alone leaves one overwritten reference after resume.
 A dependency-free receipt checks independently approved owner and content
 digests against the settled referenced files without printing their content.
+
+### Chunk-independent multilingual text budget
+
+[The CJK budget pilot](pilots/cjk-budget/README.md) reproduces the pinned
+Gemini CLI estimator's 100,000-unit discontinuity and verifies a separate
+streaming exact-weight heuristic against actual single/split text parts.
+It is not a provider tokenizer or context limit guarantee.

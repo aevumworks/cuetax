@@ -114,3 +114,10 @@ jobs:
           python -S -B -m unittest discover -s pilots/tool-output-retention -v
           node pilots/tool-output-retention/replay.mjs fixture-fileUtils.ts fixture-chatCompressionService.ts python > observed-tool-retention.json
           python -c "import json;assert json.load(open('observed-tool-retention.json',encoding='utf-8-sig'))==json.load(open('pilots/tool-output-retention/observed.json'))"
+      - name: Require actual multilingual estimator boundary replay
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/utils/tokenCalculation.ts -o fixture-tokenCalculation.ts
+          python -S -B -m unittest discover -s pilots/cjk-budget -v
+          node pilots/cjk-budget/replay.mjs fixture-tokenCalculation.ts python > observed-cjk-budget.json
+          python -c "import json;assert json.load(open('observed-cjk-budget.json',encoding='utf-8-sig'))==json.load(open('pilots/cjk-budget/observed.json'))"

@@ -23,6 +23,10 @@
     "test_range_receipt.ReceiptTests.test_gap_and_adjacent_ranges",
     "test_range_receipt.ReceiptTests.test_invalid_and_cli"
   ],
+  "pilots/cjk-budget": [
+    "test_budget.BudgetTests.test_cli_no_chunk_dependent_budget",
+    "test_budget.BudgetTests.test_exact_utf8_chunk_invariance"
+  ],
   "pilots/genai-context-order": [
     "test_chain_receipt.ChainTests.test_cli_original_removed_and_mixed_verdict",
     "test_chain_receipt.ChainTests.test_first_bad_step_and_missing",

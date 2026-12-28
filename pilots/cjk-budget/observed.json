@@ -1,0 +1,69 @@
+{
+  "source_pinned": true,
+  "model_called": false,
+  "cases": [
+    {
+      "name": "ascii100001",
+      "utf16_units": 100001,
+      "expected": 25000,
+      "actual_single": 25000,
+      "actual_split": 25000,
+      "candidate_single": 25000,
+      "candidate_split": 25000
+    },
+    {
+      "name": "cjk99999",
+      "utf16_units": 99999,
+      "expected": 149998,
+      "actual_single": 149998,
+      "actual_split": 149998,
+      "candidate_single": 149998,
+      "candidate_split": 149998
+    },
+    {
+      "name": "cjk100000",
+      "utf16_units": 100000,
+      "expected": 150000,
+      "actual_single": 150000,
+      "actual_split": 150000,
+      "candidate_single": 150000,
+      "candidate_split": 150000
+    },
+    {
+      "name": "cjk100001",
+      "utf16_units": 100001,
+      "expected": 150001,
+      "actual_single": 25000,
+      "actual_split": 150001,
+      "candidate_single": 150001,
+      "candidate_split": 150001
+    },
+    {
+      "name": "mixed100004",
+      "utf16_units": 100004,
+      "expected": 56252,
+      "actual_single": 25001,
+      "actual_split": 56252,
+      "candidate_single": 56252,
+      "candidate_split": 56252
+    },
+    {
+      "name": "emoji100002",
+      "utf16_units": 100002,
+      "expected": 150003,
+      "actual_single": 25000,
+      "actual_split": 150003,
+      "candidate_single": 150003,
+      "candidate_split": 150003
+    },
+    {
+      "name": "cjk200000",
+      "utf16_units": 200000,
+      "expected": 300000,
+      "actual_single": 50000,
+      "actual_split": 300000,
+      "candidate_single": 300000,
+      "candidate_split": 300000
+    }
+  ]
+}
