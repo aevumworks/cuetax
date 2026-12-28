@@ -39,6 +39,12 @@ jobs:
           curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/d4a41984ce984932e767746e417cb43b219ecc14/apps/computer/tools/pi-mcp.mjs -o pinned-pi-mcp.mjs
           node pilots/read-progress/linger-guard-replay.mjs pinned-pi-mcp.mjs > observed-linger-read-guard.json
           cmp observed-linger-read-guard.json pilots/read-progress/linger-guard-observed.json
+      - name: Require actual Gemini tool output reference replay
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/utils/fileUtils.ts -o pinned-file-utils.ts
+          node pilots/tool-output-identity/replay.mjs pinned-file-utils.ts > observed-tool-output-identity.json
+          cmp observed-tool-output-identity.json pilots/tool-output-identity/observed.json
+          node --test pilots/tool-output-identity/reference.test.mjs
       - run: node bench.mjs calibrate
       - run: python -B verify_pilots.py --require-no-skips
   native-java-enum:

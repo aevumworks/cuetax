@@ -1,0 +1,26 @@
+{
+  "source_sha256": "c65f862822101c44b99aa364b64c50b4793e581a626d582338ce1f20f9bc7f3b",
+  "results": [
+    {
+      "name": "shared-counter",
+      "logical_references": 3,
+      "original_distinct_paths": 1,
+      "original_correct": 1,
+      "pinned_correct": 3
+    },
+    {
+      "name": "scoped-resume",
+      "logical_references": 3,
+      "original_distinct_paths": 2,
+      "original_correct": 2,
+      "pinned_correct": 3
+    },
+    {
+      "name": "sanitized-name",
+      "logical_references": 2,
+      "original_distinct_paths": 1,
+      "original_correct": 1,
+      "pinned_correct": 2
+    }
+  ]
+}

@@ -386,3 +386,33 @@ a broad string contract still exposes 16 rejection gaps.
 ### Byte-read coverage and call budget
 
 [Read-progress pilot](pilots/read-progress/README.md): independently approve a finite byte range, then distinguish useful overlap and pagination from duplicate/no-progress reads or 256 one-byte calls. Actual local file reads, no model calls, no generic loop-detector claim.
+
+### A compressed output pointer needs immutable occurrence identity
+
+[Gemini CLI #31092](https://github.com/google-gemini/gemini-cli/issues/31092)
+describes overwritten tool output references after compression/resume. The
+reporter has an upstream candidate; this is a separate CueTax experiment.
+
+We independently execute the exact file-saving helper from
+[the report's pinned revision](https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/utils/fileUtils.ts)
+with native Node and filesystem operations, not a whole Gemini session.
+
+| Synthetic writer sequence | Prior saved references correct | Immutable occurrence references correct |
+| --- | ---: | ---: |
+| Shared project counter | 1/3 | 3/3 |
+| Session-scoped counter after resume | 2/3 | 3/3 |
+| Tool-call IDs sanitizing to same name | 1/2 | 2/2 |
+
+The [small reference module](pilots/tool-output-identity/reference.mjs)
+uses a length-structured session/occurrence/tool/call identity, exclusive
+creation and a separate original byte digest/length. Before consuming a
+pointer, require the expected occurrence and matching bytes. It refuses
+duplicate writes and detects later changed/missing content. Preserve the
+receipt independently; never regenerate it from the received file. Use a
+private, quiet directory, bounded payloads and unique occurrence IDs.
+This is not a sandbox against concurrent hostile filesystem changes or a
+durable crash-transaction store. An interrupted write cannot receive a
+successful capture receipt. No provider calls or real user sessions.
+
+See the [actual replay](pilots/tool-output-identity/replay.mjs) and
+[recorded results](pilots/tool-output-identity/observed.json).
