@@ -114,6 +114,7 @@ jobs:
           base=https://raw.githubusercontent.com/simplexai-labs/linger/e92271cf705a6ddd71437a052c9c9be1aaae30f4/apps/node-services/src/agent/agent-features/agent-memory
           curl -fsSL --retry 2 --max-time 30 "$base/coordinator.ts" -o "$root/coordinator.ts"
           curl -fsSL --retry 2 --max-time 30 "$base/sections.ts" -o "$root/sections.ts"
+          python -S -B -m unittest discover -s pilots/memory-candidate-budget -p test_visibility_receipt.py -v
           PYTHONUTF8=1 python -S -B pilots/memory-candidate-budget/replay_visibility.py .linger-visibility > observed-memory-visibility.json
           python -c "import json; assert json.load(open('observed-memory-visibility.json',encoding='utf-8-sig'))==json.load(open('pilots/memory-candidate-budget/visibility-observed.json'))"
       - name: Require actual tool-output retention writer and receipt

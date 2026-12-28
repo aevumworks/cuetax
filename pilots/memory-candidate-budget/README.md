@@ -118,3 +118,31 @@ production consolidation run, authorization decision or proof that
 all edits to visible sections are safe. The gate only establishes exact
 unique prior-section visibility; it does not verify truth, relevance,
 intent or semantic retention. No upstream patch is claimed.
+
+### Reuse the independent structured visibility receipt
+
+```sh
+cd pilots/memory-candidate-budget
+python -S -B visibility_receipt.py visibility-prior.json visibility-visible.json visibility-edits.json --require-prior-sha256 aacdbeadf39318d2a5fcafde067353dc499a59734a0008bf56b268f3e40f5d02 --require-visible-sha256 78a908980a0adc46e613a7546fa4eb62c5e3dd1904933c10dcb92250a16df2d9
+python -S -B -m unittest test_visibility_receipt -v
+```
+
+The example returns 1 because the earlier section is absent from the
+visible capture, even though the current section qualifies. Supply the
+actual structured section roster from your own parser for both persisted
+prior memory and the exact preview delivered to the model; bind both
+independently approved capture bytes to the same checkpoint. The receipt
+compares exact section line sequences (including blank lines and Unicode)
+and headings, not just heading membership. A duplicate heading, partial
+section, missing prior or existing add target is refused; raw heading
+aliases are unavailable rather than silently normalized. A new unused
+heading or uniquely and exactly visible existing section qualifies only
+for this narrow evidence check.
+
+The actual seven-case Linger helper replay now independently feeds the
+structured receipts from the native parser into this verifier and checks
+that verdicts agree. Reports contain edit ordinals, classification and
+capture SHA-256 values, never memory text. They do not parse arbitrary
+Markdown, establish completeness of supplied captures, validate the
+proposed edit content, execute edits, prove semantic retention or
+authorize replacement/deletion. No approval or retry is inferred.

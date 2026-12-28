@@ -1,0 +1,16 @@
+{
+  "checkpoint_id": "trial",
+  "edits": [
+    {
+      "content": "",
+      "heading": "旧",
+      "op": "replace"
+    },
+    {
+      "content": "",
+      "heading": "Current",
+      "op": "replace"
+    }
+  ],
+  "schema": "cuetax.memory-visibility.v1"
+}

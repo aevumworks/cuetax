@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from visibility_receipt import review
 
 PINS = {
     "coordinator.ts": "340523acb2f80729626f4b6df26a786c27e2169c0bc471756fc31bc99f485fae",
@@ -56,7 +57,7 @@ const cases=[
  ["new_add",full,500,{op:"add",heading:"New",content:"new"},"APPROVED-OLD-ONLY",true],
  ["duplicate_heading",dup,20000,{op:"replace",heading:"Duplicate",content:"revised"},"second",false],
 ];
-const out=[];
+const out=[], captures=[];
 for(const [id,prior,budget,edit,marker,wanted] of cases){
  const shown=fitPreviousMemory({summary:"",memory:prior},budget);
  const fullRoster=memorySectionHeadings(prior);
@@ -64,6 +65,8 @@ for(const [id,prior,budget,edit,marker,wanted] of cases){
  // Actual editing uses persisted memory, not the clipped preview.
  const result=applyMemoryEdits(prior,[edit]);
  const withinBudget=Buffer.byteLength(result,"utf8")<=49152;
+ const make=(kind,memory)=>({schema:"cuetax.memory-visibility.v1",checkpoint_id:id,kind,complete:true,sections:parse(memory).sections});
+ captures.push([make("prior",prior),make("visible",shown.memory),{schema:"cuetax.memory-visibility.v1",checkpoint_id:id,edits:[edit]}]);
  const guard=(edit.op==="add" ? !fullRoster.includes(edit.heading) :
  visibleExact(prior,shown.memory,edit.heading));
  if(guard!==wanted || !withinBudget)throw Error("fixture mismatch: "+id);
@@ -74,12 +77,18 @@ for(const [id,prior,budget,edit,marker,wanted] of cases){
    underlying_edit_accepted:withinBudget,marker_after_underlying_edit:result.includes(marker),
    complete_visibility_gate:guard,marker_after_gated_edit:(guard?result:prior).includes(marker)});
 }
-console.log(JSON.stringify({cases:out,refused:out.filter(x=>!x.complete_visibility_gate).length}));
+console.log(JSON.stringify({report:{cases:out,refused:out.filter(x=>!x.complete_visibility_gate).length},captures}));
 '''
         (base / "run.mjs").write_text(runner, encoding="utf8")
         p = subprocess.run(["node", str(base / "run.mjs")], check=True,
                            capture_output=True, timeout=30)
-        report = json.loads(p.stdout)
+        data = json.loads(p.stdout)
+        report = data["report"]
+        if len(report["cases"]) != len(data["captures"]):
+            raise ValueError("native case coverage mismatch")
+        for result, captured in zip(report["cases"], data["captures"]):
+            if review(*captured)["matches"] != result["complete_visibility_gate"]:
+                raise ValueError("independent structured receipt disagrees")
         print(json.dumps(report, sort_keys=True, indent=2))
 
 

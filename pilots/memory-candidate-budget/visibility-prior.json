@@ -1,0 +1,24 @@
+{
+  "checkpoint_id": "trial",
+  "complete": true,
+  "kind": "prior",
+  "schema": "cuetax.memory-visibility.v1",
+  "sections": [
+    {
+      "heading": "旧",
+      "lines": [
+        "## 旧",
+        "保留原记录",
+        ""
+      ]
+    },
+    {
+      "heading": "Current",
+      "lines": [
+        "## Current",
+        "new evidence",
+        ""
+      ]
+    }
+  ]
+}

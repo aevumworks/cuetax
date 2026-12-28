@@ -1,0 +1,16 @@
+{
+  "checkpoint_id": "trial",
+  "complete": true,
+  "kind": "visible",
+  "schema": "cuetax.memory-visibility.v1",
+  "sections": [
+    {
+      "heading": "Current",
+      "lines": [
+        "## Current",
+        "new evidence",
+        ""
+      ]
+    }
+  ]
+}
