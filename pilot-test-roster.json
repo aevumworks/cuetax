@@ -56,6 +56,13 @@
     "test_token_selection.SelectionTests.test_never_assume_isolated_counts_are_additive",
     "test_token_selection.SelectionTests.test_required_and_invalid_selection"
   ],
+  "pilots/memory-candidate-budget": [
+    "test_visibility_receipt.TestVisibility.test_duplicate_and_unused",
+    "test_visibility_receipt.TestVisibility.test_exact_omitted_partial",
+    "test_visibility_receipt.TestVisibility.test_malformed_association",
+    "test_visibility_receipt.TestVisibility.test_missing_and_multiple_targets",
+    "test_visibility_receipt.TestVisibility.test_native_cli_and_pins"
+  ],
   "pilots/navigation-labels": [
     "test_extend_suite.ExtensionTests.test_augmented_minimal_subsets_independent_pair_oracle",
     "test_extend_suite.ExtensionTests.test_observed_report",

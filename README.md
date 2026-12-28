@@ -50,12 +50,13 @@ python -B verify_pilots.py
 
 The runner discovers each directory containing Python pilot tests and
 runs it in a separate process, avoiding import-name collisions.
-The [reviewed exact roster](pilot-test-roster.json) includes the 88
-existing test identities from the prior trusted source and five new
-runner/source controls. It requires each approved identity to actually start
+The [reviewed exact roster](pilot-test-roster.json) includes 123
+explicitly reviewed test identities, including the five new memory
+visibility controls. It requires each approved identity to actually start
 once and finish with a successful outcome. Missing, repeated or expected
 failure events cannot be replaced by unrelated passing tests with the
-same count. New tests are allowed; a new pilot still needs nonzero tests.
+same count. A new test or pilot requires reviewed additions to the exact
+source and identity rosters.
 The report retains aggregate counts, bad identities and the exact roster
 SHA-256. On a local runtime, explicit single skipped tests are allowed
 unless `--require-no-skips` is present; CI requires no skips.

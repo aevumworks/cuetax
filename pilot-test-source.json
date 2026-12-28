@@ -66,6 +66,11 @@
       "size": 1621
     },
     {
+      "path": "pilots/memory-candidate-budget/test_visibility_receipt.py",
+      "sha256": "46de3ec26c2053ee949d335ed55b50ccfe97338acb495b3334690212ee47871f",
+      "size": 3761
+    },
+    {
       "path": "pilots/navigation-labels/test_extend_suite.py",
       "sha256": "c1e8db47bdfda49a848719f4e0a31f28d907c1eb6763aef456fbc67749f8a63e",
       "size": 2269
