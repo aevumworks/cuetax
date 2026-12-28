@@ -40,8 +40,15 @@ try {
   const r=spawnSync(python,['-S','-B',path.join(import.meta.dirname,'review.py'),tmp,p,o,'--require-approved-sha256',dig(approved)],{encoding:'utf8'});
   if(r.status!==Number(mode!=='generation_scoped'))throw Error(r.stderr||r.stdout);
   const verdict=JSON.parse(r.stdout);
+  const receiver=[];
+  for(let i=0;i<refs.length;i++){
+   const content=await fs.readFile(path.join(tmp,refs[i].path));
+   if(dig(content)!==contract.outputs[i].sha256)receiver.push(i);
+  }
+  if(JSON.stringify(receiver)!==JSON.stringify(verdict.rejected.map(x=>x.approved_ordinal)))
+   throw Error('synthetic writer vs reader disagreement: '+JSON.stringify({mode,receiver,rejected:verdict.rejected}));
   entries.push({mode,unique_paths:new Set(refs.map(x=>x.path)).size,rejected:verdict.rejected});
  }
- if(JSON.stringify(entries.map(x=>x.rejected.map(y=>y.approved_ordinal)))!==JSON.stringify([[0,1],[0],[]]))throw Error('unexpected selection');
+ if(JSON.stringify(entries.map(x=>x.rejected.map(y=>y.approved_ordinal)))!==JSON.stringify([[0,1],[0],[]]))throw Error('unexpected selection: '+JSON.stringify(entries));
  console.log(JSON.stringify({source_pinned:true,actual_writer_executed:true,model_called:false,entries},null,2));
 }finally{await fs.rm(root,{recursive:true,force:true});}

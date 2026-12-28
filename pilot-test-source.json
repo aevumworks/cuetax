@@ -187,8 +187,8 @@
     },
     {
       "path": "pilots/tool-output-retention/test_review.py",
-      "sha256": "6093102713891ac73fe163c8a6cdfd17d24d5598d4859764c3cc47fc455b4f5d",
-      "size": 2415
+      "sha256": "99943cad570bc717c83a9e86b71779e0c8d9d1a5756d842cd372ec4cd38cbedb",
+      "size": 2829
     },
     {
       "path": "pilots/typescript-origin/test_compare_source_receipt.py",

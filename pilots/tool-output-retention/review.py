@@ -73,7 +73,12 @@ def retained(root,relative):
         finished=os.fstat(f.fileno())
     after=path.stat()
     key=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
-    if key(info)!=key(before) or key(before)!=key(finished) or key(finished)!=key(after) or len(content)!=info.st_size:
+    # Path and descriptor metadata may use different timestamp representations
+    # (notably NTFS after replacing a file's contents). Compare like snapshots;
+    # tie the open descriptor to the path by size and available file identity.
+    if (key(info)!=key(after) or key(before)!=key(finished)
+            or len(content)!=info.st_size or len(content)!=before.st_size
+            or (info.st_ino and before.st_ino and (info.st_dev,info.st_ino)!=(before.st_dev,before.st_ino))):
         raise ValueError("changed reference snapshot")
     return len(content),hash_bytes(content)
 

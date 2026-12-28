@@ -37,3 +37,8 @@ class Tests(unittest.TestCase):
                 self.assertEqual(r.returncode,code,r.stderr)
             self.assertEqual((root/"old.txt").read_bytes(),b"old")
             self.assertEqual((root/"new.txt").read_bytes(),b"new")
+            # Repeated overwrite of the very same path: the retained original
+            # digest must be rejected as changed content, not an unreadable file.
+            (root/"old.txt").write_bytes(b"new")
+            r=review(root,approved,raw([dict(owners[0],path="old.txt"),dict(owners[1],path="new.txt")]),pin)
+            self.assertEqual(r["rejected"],[{"approved_ordinal":0,"reason":"changed_content"}])
