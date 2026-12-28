@@ -68,3 +68,14 @@ jobs:
           "$py" -c "import json; assert json.load(open('observed-genai-ref-wire.json')) == json.load(open('pilots/schema-format/observed-genai-ref-wire.json'))"
           "$py" -B pilots/schema-format/genai_ref_contract_replay.py > observed-genai-ref-contract.json
           "$py" -c "import json; assert json.load(open('observed-genai-ref-contract.json')) == json.load(open('pilots/schema-format/observed-genai-ref-contract.json'))"
+      - name: Require native TypeScript declaration origin replay
+        shell: bash
+        run: |
+          mkdir -p .type-origin/sdk .type-origin/ts
+          curl -fsSL --max-time 45 https://registry.npmjs.org/openai/-/openai-7.82.1.tgz -o .type-origin/openai.tgz
+          curl -fsSL --max-time 45 https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz -o .type-origin/typescript.tgz
+          python -c "import hashlib;from pathlib import Path;assert hashlib.sha256(Path('.type-origin/openai.tgz').read_bytes()).hexdigest()=='f8a5e81ce40c3135928ffe20afd7a54a95a7ca5c871e0b0f1e5cd7738f01b754';assert hashlib.sha256(Path('.type-origin/typescript.tgz').read_bytes()).hexdigest()=='33cd0ee1beaa8c9e9d15a9da836c62ddea4c34a42d7c2d349dbc80d94165d22a'"
+          tar -xzf .type-origin/openai.tgz -C .type-origin/sdk
+          tar -xzf .type-origin/typescript.tgz -C .type-origin/ts
+          node pilots/typescript-origin/replay.cjs .type-origin/sdk/package .type-origin/ts/package > observed-typescript-origin.json
+          python -c "import json;assert json.load(open('observed-typescript-origin.json'))==json.load(open('pilots/typescript-origin/observed.json'))"

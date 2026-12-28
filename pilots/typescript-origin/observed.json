@@ -1,0 +1,171 @@
+{
+  "sdk": "7.82.1",
+  "typescript": "6.0.3",
+  "source_sha256": "4fad7a901644558e190f3affe5c14544b6b7b36322918cd8614a28e2781b0032",
+  "declaration_sha256": {
+    ".d.ts": "64c9c2fcafa292c3765929c1c5206f4281b9218b7df94687e21d0ff416e39c53",
+    ".d.mts": "0dad065f7ebb9468e14bdf28aa5e724ed0ee2c443c9e4cc88f364ca91210812a"
+  },
+  "cases": [
+    {
+      "variant": "original",
+      "placement": "none",
+      "mode": "cts",
+      "parent_loaded": false,
+      "local_loaded": false,
+      "parent_accepted": false,
+      "local_accepted": false,
+      "standard_accepted": true
+    },
+    {
+      "variant": "original",
+      "placement": "none",
+      "mode": "mts",
+      "parent_loaded": false,
+      "local_loaded": false,
+      "parent_accepted": false,
+      "local_accepted": false,
+      "standard_accepted": true
+    },
+    {
+      "variant": "original",
+      "placement": "ancestor",
+      "mode": "cts",
+      "parent_loaded": true,
+      "local_loaded": false,
+      "parent_accepted": true,
+      "local_accepted": false,
+      "standard_accepted": true
+    },
+    {
+      "variant": "original",
+      "placement": "ancestor",
+      "mode": "mts",
+      "parent_loaded": true,
+      "local_loaded": false,
+      "parent_accepted": true,
+      "local_accepted": false,
+      "standard_accepted": true
+    },
+    {
+      "variant": "original",
+      "placement": "local",
+      "mode": "cts",
+      "parent_loaded": false,
+      "local_loaded": true,
+      "parent_accepted": false,
+      "local_accepted": true,
+      "standard_accepted": true
+    },
+    {
+      "variant": "original",
+      "placement": "local",
+      "mode": "mts",
+      "parent_loaded": false,
+      "local_loaded": true,
+      "parent_accepted": false,
+      "local_accepted": true,
+      "standard_accepted": true
+    },
+    {
+      "variant": "original",
+      "placement": "both",
+      "mode": "cts",
+      "parent_loaded": true,
+      "local_loaded": true,
+      "parent_accepted": true,
+      "local_accepted": true,
+      "standard_accepted": true
+    },
+    {
+      "variant": "original",
+      "placement": "both",
+      "mode": "mts",
+      "parent_loaded": true,
+      "local_loaded": true,
+      "parent_accepted": true,
+      "local_accepted": true,
+      "standard_accepted": true
+    },
+    {
+      "variant": "bare",
+      "placement": "none",
+      "mode": "cts",
+      "parent_loaded": false,
+      "local_loaded": false,
+      "parent_accepted": false,
+      "local_accepted": false,
+      "standard_accepted": true
+    },
+    {
+      "variant": "bare",
+      "placement": "none",
+      "mode": "mts",
+      "parent_loaded": false,
+      "local_loaded": false,
+      "parent_accepted": false,
+      "local_accepted": false,
+      "standard_accepted": true
+    },
+    {
+      "variant": "bare",
+      "placement": "ancestor",
+      "mode": "cts",
+      "parent_loaded": true,
+      "local_loaded": false,
+      "parent_accepted": true,
+      "local_accepted": false,
+      "standard_accepted": true
+    },
+    {
+      "variant": "bare",
+      "placement": "ancestor",
+      "mode": "mts",
+      "parent_loaded": true,
+      "local_loaded": false,
+      "parent_accepted": true,
+      "local_accepted": false,
+      "standard_accepted": true
+    },
+    {
+      "variant": "bare",
+      "placement": "local",
+      "mode": "cts",
+      "parent_loaded": false,
+      "local_loaded": true,
+      "parent_accepted": false,
+      "local_accepted": true,
+      "standard_accepted": true
+    },
+    {
+      "variant": "bare",
+      "placement": "local",
+      "mode": "mts",
+      "parent_loaded": false,
+      "local_loaded": true,
+      "parent_accepted": false,
+      "local_accepted": true,
+      "standard_accepted": true
+    },
+    {
+      "variant": "bare",
+      "placement": "both",
+      "mode": "cts",
+      "parent_loaded": false,
+      "local_loaded": true,
+      "parent_accepted": false,
+      "local_accepted": true,
+      "standard_accepted": true
+    },
+    {
+      "variant": "bare",
+      "placement": "both",
+      "mode": "mts",
+      "parent_loaded": false,
+      "local_loaded": true,
+      "parent_accepted": false,
+      "local_accepted": true,
+      "standard_accepted": true
+    }
+  ]
+}

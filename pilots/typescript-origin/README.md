@@ -1,0 +1,47 @@
+# TypeScript declaration origin: same source, different acceptance
+
+[OpenAI Node issue #3367](https://github.com/openai/openai-node/issues/3367)
+reports that the SDK's relative ancestor declaration imports can alter
+the types accepted by an unchanged consumer. We independently checked
+the published openai 7.82.1 package and TypeScript 6.0.3. Registry archive
+SHA-256:
+
+- openai: `f8a5e81ce40c3135928ffe20afd7a54a95a7ca5c871e0b0f1e5cd7738f01b754`
+- typescript: `33cd0ee1beaa8c9e9d15a9da836c62ddea4c34a42d7c2d349dbc80d94165d22a`
+
+Both archives were checked against their registry SHA-512 integrities
+before extraction. No SDK module is executed. TypeScript's native
+compiler API runs 16 isolated program compilations using the same
+application source, with CommonJS and ESM entry points, strict mode and
+skipLibCheck. Synthetic peer package declarations contain two distinct
+properties, and the compiler's loaded source files are observed directly.
+
+| Peer declaration placement | Released SDK accepts ancestor/local properties | Bare-import control accepts ancestor/local properties |
+| --- | --- | --- |
+| Neither | no/no | no/no |
+| Ancestor only | yes/no | yes/no |
+| Local only | no/yes | no/yes |
+| Both | yes/yes | no/yes |
+
+Both module modes agree. The unchanged SDK loads both versions when
+both are available; replacing just the UndiciTypesRequestInit alias
+with a bare import in disposable copies of both declaration files
+limits that alias to the nearest package, but **does not prevent
+ancestor resolution when no local package is present**. This control
+is not an upstream patch; changes to optional peer-import resolution
+require a wider compatibility review. A valid dispatcher option is
+accepted in every scenario. The original and control never contact an
+API or issue a request.
+
+To replay, download the two named npm archives, verify the hashes,
+extract them separately and run:
+
+```sh
+node pilots/typescript-origin/replay.cjs /path/to/openai/package /path/to/typescript/package
+```
+
+[Actual compiler observations](observed.json). Record actual loaded
+declaration origins instead of inferring compilation inputs only from
+the project lockfile or final exit code. This is a bounded experiment
+with fictional peer packages, not a claim about all TS resolver modes,
+nor an independent newly submitted bug.
