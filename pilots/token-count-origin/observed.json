@@ -1,0 +1,115 @@
+{
+  "source_sha256": "f7e1ebfd8dcb651622bf4280bf83adb0d73a94a3de21e486a4a5a51c5dfee95a",
+  "model_called": false,
+  "cases": [
+    {
+      "name": "plain_text",
+      "remote_calls": 0,
+      "returned_count": 1,
+      "origin": "local",
+      "matched": true,
+      "reasons": []
+    },
+    {
+      "name": "plain_remote_required",
+      "remote_calls": 0,
+      "returned_count": 1,
+      "origin": "local",
+      "matched": false,
+      "reasons": [
+        "remote_required"
+      ]
+    },
+    {
+      "name": "top_image",
+      "remote_calls": 1,
+      "returned_count": 789,
+      "origin": "remote",
+      "matched": true,
+      "reasons": []
+    },
+    {
+      "name": "top_pdf",
+      "remote_calls": 1,
+      "returned_count": 789,
+      "origin": "remote",
+      "matched": true,
+      "reasons": []
+    },
+    {
+      "name": "nested_image",
+      "remote_calls": 0,
+      "returned_count": 3001,
+      "origin": "local",
+      "matched": false,
+      "reasons": [
+        "remote_required"
+      ]
+    },
+    {
+      "name": "mixed_top_and_nested",
+      "remote_calls": 1,
+      "returned_count": 789,
+      "origin": "remote",
+      "matched": true,
+      "reasons": []
+    },
+    {
+      "name": "image_transport_error",
+      "remote_calls": 1,
+      "returned_count": 3000,
+      "origin": "local_after_error",
+      "matched": false,
+      "reasons": [
+        "remote_required"
+      ]
+    },
+    {
+      "name": "local_allowed_after_error",
+      "remote_calls": 1,
+      "returned_count": 3000,
+      "origin": "local_after_error",
+      "matched": true,
+      "reasons": []
+    },
+    {
+      "name": "image_missing_total",
+      "remote_calls": 1,
+      "returned_count": 0,
+      "origin": "unverified_remote_result",
+      "matched": false,
+      "reasons": [
+        "unverified_remote_result",
+        "remote_required"
+      ]
+    },
+    {
+      "name": "image_missing_total_local_allowed",
+      "remote_calls": 1,
+      "returned_count": 0,
+      "origin": "unverified_remote_result",
+      "matched": false,
+      "reasons": [
+        "unverified_remote_result"
+      ]
+    },
+    {
+      "name": "image_zero_total",
+      "remote_calls": 1,
+      "returned_count": 0,
+      "origin": "remote",
+      "matched": true,
+      "reasons": []
+    },
+    {
+      "name": "image_count_over_limit",
+      "remote_calls": 1,
+      "returned_count": 10001,
+      "origin": "remote",
+      "matched": false,
+      "reasons": [
+        "over_limit"
+      ]
+    }
+  ]
+}

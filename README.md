@@ -349,3 +349,12 @@ decisions, no model calls or duplicate upstream PR.
 eight native Agents SDK offline traces show that six compactions may still
 end with 70 request items; an independent cadence plus peak-count contract
 separates compaction progress from a structural request budget.
+
+### Distinguish counted tokens from a fallback estimate
+
+The [token-count provenance pilot](pilots/token-count-origin/README.md)
+uses the actual pinned Gemini CLI estimator with twelve fictional transport
+histories. A missing remote total and an explicit zero both return zero;
+a nested-only image uses the local heuristic. The independent receipt binds
+the approved request, actual transport request, result origin and budget,
+rather than treating every returned number as verified. No live API calls.

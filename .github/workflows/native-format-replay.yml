@@ -123,6 +123,9 @@ jobs:
           python -c "import json;assert json.load(open('observed-cjk-budget.json',encoding='utf-8-sig'))==json.load(open('pilots/cjk-budget/observed.json'))"
           node --test pilots/tool-part-budget/receipt.test.mjs
           node pilots/tool-part-budget/replay.mjs fixture-tokenCalculation.ts > observed-tool-part-budget.json
+          node --test pilots/token-count-origin/receipt.test.mjs
+          node pilots/token-count-origin/replay.mjs fixture-tokenCalculation.ts > observed-token-count-origin.json
+          python -c "import json;assert json.load(open('observed-token-count-origin.json',encoding='utf-8-sig'))==json.load(open('pilots/token-count-origin/observed.json',encoding='utf-8-sig'))"
           python -c "import json;assert json.load(open('observed-tool-part-budget.json',encoding='utf-8-sig'))==json.load(open('pilots/tool-part-budget/observed.json'))"
       - name: Require actual content loop partition replay
         shell: bash
