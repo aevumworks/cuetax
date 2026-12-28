@@ -1,0 +1,1 @@
+{"actual_mock_requests": 6, "cases": [{"changed": 2, "checked": 6, "missing": 4, "mode": "legacy_original"}, {"changed": 0, "checked": 6, "missing": 0, "mode": "raw_json"}, {"changed": 0, "checked": 6, "missing": 0, "mode": "fixture_expanded"}], "network_requests": 0, "pydantic": "2.14.4", "refused_controls": 5, "sdk": "3.12.0", "swapped_defaults_detected": 2}

@@ -615,3 +615,30 @@ the unqualified legacy and an actual reversed property ordering
 are rejected. Direct and compact receipts agree in all four cases.
 Wrong pin, extra context and existing output are refused. No live
 service interaction. [Recorded results](observed-genai-ref-contract.json).
+
+### Explicit object-reference annotations from Pydantic
+
+The existing direct-string normalization/qualification is deliberately
+narrow. [python-genai #3618](https://github.com/googleapis/python-genai/issues/3618)
+reports a related real object-reference use. Pydantic 2.14.4 generates
+two references to a shared address model with distinct descriptions,
+titles and object defaults. In six actual mock SDK calls (3.12.0,
+sync/async), legacy conversion loses four use annotations and changes
+two; raw JSON transport preserves all six. Explicitly expanding this
+particular assertion-free use site also preserves all six, but that is
+a fixture control, not a general reference-normalization strategy.
+
+```sh
+python -B pilots/schema-format/genai_ref_object_replay.py
+python -S -B pilots/schema-format/genai_ref_annotation_review.py approved.json selected-config.json --require-approved-sha256 HEX
+```
+
+The standalone review accepts only the schema-only configuration and
+explicit annotations on direct local references to object definitions.
+It reports property names and missing/changed annotation names, not
+annotation values. Swapping two object defaults is detected. Floating
+numbers, duplicates, excessive input/tree depth, missing paths and wrong
+source pins are refused. Exit 0 means the selected use annotations
+match, 1 means a mismatch, 2 means unavailable evidence. It deliberately
+does not verify assertions, other annotations, output validation,
+remote resolution, or provider enforcement. No live API call.

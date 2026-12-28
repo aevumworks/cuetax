@@ -68,6 +68,8 @@ jobs:
           "$py" -c "import json; assert json.load(open('observed-genai-ref-wire.json')) == json.load(open('pilots/schema-format/observed-genai-ref-wire.json'))"
           "$py" -B pilots/schema-format/genai_ref_contract_replay.py > observed-genai-ref-contract.json
           "$py" -c "import json; assert json.load(open('observed-genai-ref-contract.json')) == json.load(open('pilots/schema-format/observed-genai-ref-contract.json'))"
+          "$py" -B pilots/schema-format/genai_ref_object_replay.py > observed-genai-ref-object.json
+          "$py" -c "import json; assert json.load(open('observed-genai-ref-object.json')) == json.load(open('pilots/schema-format/observed-genai-ref-object.json'))"
       - name: Fetch pinned TypeScript and SDK declarations
         id: ts_setup
         shell: bash
