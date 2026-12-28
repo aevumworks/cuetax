@@ -131,5 +131,9 @@
     "test_check.ShellFenceTests.test_real_syntax_not_prose",
     "test_check.ShellFenceTests.test_remove_block_does_not_pass_vacuously",
     "test_extra_replay.ExtraReplayTests.test_syntax_pass_does_not_imply_exact_argument"
+  ],
+  "pilots/typescript-origin": [
+    "test_compare_source_receipt.Receipt.test_bad_receipts",
+    "test_compare_source_receipt.Receipt.test_independent_10000"
   ]
 }

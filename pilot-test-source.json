@@ -184,6 +184,11 @@
       "path": "pilots/shell-fences/test_extra_replay.py",
       "sha256": "38b34f9229fb6d9d560a2738fd4adecb89b32d6601151c75eb846876b93726d9",
       "size": 1011
+    },
+    {
+      "path": "pilots/typescript-origin/test_compare_source_receipt.py",
+      "sha256": "a3995e156a2beecd5b27c29f0bf9edc2401b1319882d8b7131975c336141a0cc",
+      "size": 1869
     }
   ],
   "scope": "pilots/**/test_*.py"
