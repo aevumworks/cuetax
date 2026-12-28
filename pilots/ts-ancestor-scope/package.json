@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "openai": "7.82.1",
+    "typescript": "6.0.3"
+  },
+  "name": "cuetax-ts-ancestor-scope"
+}

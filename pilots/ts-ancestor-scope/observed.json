@@ -1,0 +1,41 @@
+{
+  "openai": "7.82.1",
+  "typescript": "6.0.3",
+  "rows": [
+    {
+      "mode": "clean",
+      "compile_exit": 2,
+      "unknown_option": true,
+      "outside_count": 0,
+      "declared_roster_match": true
+    },
+    {
+      "mode": "inside",
+      "compile_exit": 0,
+      "unknown_option": false,
+      "outside_count": 0,
+      "declared_roster_match": false
+    },
+    {
+      "mode": "ancestor",
+      "compile_exit": 0,
+      "unknown_option": false,
+      "outside_count": 1,
+      "declared_roster_match": false
+    },
+    {
+      "mode": "both",
+      "compile_exit": 0,
+      "unknown_option": false,
+      "outside_count": 1,
+      "declared_roster_match": false
+    },
+    {
+      "mode": "wrong_ancestor",
+      "compile_exit": 2,
+      "unknown_option": true,
+      "outside_count": 1,
+      "declared_roster_match": false
+    }
+  ]
+}

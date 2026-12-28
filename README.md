@@ -319,3 +319,11 @@ hardlink relationship, leaving the approved target unchanged. The local
 receipt checks the explicitly approved alias roster, target, symlink text,
 POSIX modes, and intended SHA-256 separately. Eight synthetic native writer
 controls, no model calls.
+
+### TypeScript source-closure scope
+
+[Native ancestor-type replay and read-only receipt](pilots/ts-ancestor-scope/README.md):
+a fictional OpenAI Node 7.82.1 project passes TypeScript 6.0.3 when an
+ancestor supplies a declaration not in the project. The chosen source
+roster, file hashes and root boundary can be checked independently of
+compiler success; no outside file contents are read by the receipt.

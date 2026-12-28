@@ -20,5 +20,10 @@ jobs:
       - run: python -m pip install markdown-it-py==3.0.0 mdurl==0.1.2 packaging==26.4
       - run: sudo apt-get update && sudo apt-get install -y zsh
       - run: node --test
+      - name: Require actual TypeScript ancestor scope replay
+        run: |
+          npm ci --ignore-scripts --omit=optional --prefix pilots/ts-ancestor-scope
+          node pilots/ts-ancestor-scope/replay.mjs > observed-ts-ancestor.json
+          cmp observed-ts-ancestor.json pilots/ts-ancestor-scope/observed.json
       - run: node bench.mjs calibrate
       - run: python -B verify_pilots.py --require-no-skips
