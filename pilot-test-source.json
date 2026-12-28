@@ -186,6 +186,11 @@
       "size": 1011
     },
     {
+      "path": "pilots/tool-output-retention/test_review.py",
+      "sha256": "6093102713891ac73fe163c8a6cdfd17d24d5598d4859764c3cc47fc455b4f5d",
+      "size": 2415
+    },
+    {
       "path": "pilots/typescript-origin/test_compare_source_receipt.py",
       "sha256": "a3995e156a2beecd5b27c29f0bf9edc2401b1319882d8b7131975c336141a0cc",
       "size": 1869

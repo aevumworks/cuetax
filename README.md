@@ -279,3 +279,11 @@ requests. 48 initial requests match independently approved histories;
 12 of 24 continuation requests unexpectedly reorder dictionary Content
 turns. The dependency-free receipt identifies the altered boundary without
 logging the message payload. No hosted API calls.
+
+### Retained tool-output references across resumed sessions
+
+[The tool-output retention pilot](pilots/tool-output-retention/README.md)
+executes pinned Gemini CLI writer functions against three synthetic outputs:
+session isolation alone leaves one overwritten reference after resume.
+A dependency-free receipt checks independently approved owner and content
+digests against the settled referenced files without printing their content.

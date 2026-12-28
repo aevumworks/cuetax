@@ -106,3 +106,11 @@ jobs:
           python -S -B pilots/memory-candidate-budget/try_retention.py > observed-memory-retention.json
           python -c "import json;assert json.load(open('observed-memory-retention.json', encoding='utf-8-sig'))==json.load(open('pilots/memory-candidate-budget/retention-observed.json'))"
           python -S -B pilots/memory-candidate-budget/retention_checks.py
+      - name: Require actual tool-output retention writer and receipt
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659/packages/core/src/utils/fileUtils.ts -o fixture-fileUtils.ts
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659/packages/core/src/context/chatCompressionService.ts -o fixture-chatCompressionService.ts
+          python -S -B -m unittest discover -s pilots/tool-output-retention -v
+          node pilots/tool-output-retention/replay.mjs fixture-fileUtils.ts fixture-chatCompressionService.ts python > observed-tool-retention.json
+          python -c "import json;assert json.load(open('observed-tool-retention.json',encoding='utf-8-sig'))==json.load(open('pilots/tool-output-retention/observed.json'))"

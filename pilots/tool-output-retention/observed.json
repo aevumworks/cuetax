@@ -1,0 +1,36 @@
+{
+  "source_pinned": true,
+  "actual_writer_executed": true,
+  "model_called": false,
+  "entries": [
+    {
+      "mode": "shared_counter",
+      "unique_paths": 1,
+      "rejected": [
+        {
+          "approved_ordinal": 0,
+          "reason": "changed_content"
+        },
+        {
+          "approved_ordinal": 1,
+          "reason": "changed_content"
+        }
+      ]
+    },
+    {
+      "mode": "session_only",
+      "unique_paths": 2,
+      "rejected": [
+        {
+          "approved_ordinal": 0,
+          "reason": "changed_content"
+        }
+      ]
+    },
+    {
+      "mode": "generation_scoped",
+      "unique_paths": 3,
+      "rejected": []
+    }
+  ]
+}
