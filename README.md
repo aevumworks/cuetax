@@ -302,3 +302,11 @@ replays the Gemini CLI parser on 13 inputs and detects 10 changed
 argument payloads, including multiline indentation and quoted spaces,
 with unchanged route resolution. The independent checker verifies a
 pinned UTF-8 span against delivered bytes without executing a command.
+
+### Configuration update preservation
+
+[The configuration mutation pilot](pilots/env-mutation/README.md)
+uses the pinned Gemini CLI workspace writer with actual dotenv and 14
+non-secret fixtures. Twelve updates fail exact target/unrelated-variable
+or unapproved-byte preservation; a read-only receipt separates these
+failure modes without printing values.

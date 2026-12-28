@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {loadDotenv,receipt} from './receipt.mjs';
+const dotenv=loadDotenv(process.argv[2]);
+const source=Buffer.from('# comment\r\nDEMO_A=one\r\nDEMO_B=two\r\n');
+const start=source.indexOf('DEMO_A'),end=source.indexOf('DEMO_B');
+const c={source_sha256:createHash('sha256').update(source).digest('hex'),start,end,target:'DEMO_A',value:'#abc'};
+const delivered=Buffer.concat([source.subarray(0,start),Buffer.from("DEMO_A='#abc'\r\n"),source.subarray(end)]);
+assert.equal(receipt(dotenv,source,delivered,c).accepted,true);
+assert.equal(receipt(dotenv,source,Buffer.from(delivered.toString().replace('DEMO_B=two','DEMO_B=one')),c).changed,1);
+assert.equal(receipt(dotenv,source,Buffer.from(delivered.toString().replace('# comment','# changed')),c).unapproved_bytes_exact,false);
+assert.equal(receipt(dotenv,source,Buffer.from(delivered.toString().replace("'#abc'","#abc")),c).target_exact,false);
+assert.equal(receipt(dotenv,source,Buffer.concat([delivered,Buffer.from('DEMO_C=extra\n')]),c).unexpected,1);
+assert.equal(receipt(dotenv,source,Buffer.concat([source.subarray(0,start),source.subarray(end)]),{...c,value:null}).accepted,true);
+assert.throws(()=>receipt(dotenv,source,delivered,{...c,source_sha256:'0'.repeat(64)}));
+assert.throws(()=>receipt(dotenv,source,Buffer.from([0xff]),c));
+console.log('eight mutation controls passed');

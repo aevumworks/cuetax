@@ -1,0 +1,268 @@
+{
+  "source_pinned": true,
+  "dotenv_version": "17.1.0",
+  "cases": [
+    {
+      "name": "simple",
+      "first": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": true,
+        "accepted": true
+      },
+      "second": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": true,
+        "accepted": true
+      }
+    },
+    {
+      "name": "comment",
+      "first": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      },
+      "second": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      }
+    },
+    {
+      "name": "colour",
+      "first": {
+        "missing": 0,
+        "changed": 1,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      },
+      "second": {
+        "missing": 0,
+        "changed": 1,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      }
+    },
+    {
+      "name": "fragment",
+      "first": {
+        "missing": 0,
+        "changed": 1,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      },
+      "second": {
+        "missing": 0,
+        "changed": 1,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      }
+    },
+    {
+      "name": "windows_git",
+      "first": {
+        "missing": 0,
+        "changed": 1,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      },
+      "second": {
+        "missing": 0,
+        "changed": 1,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      }
+    },
+    {
+      "name": "windows_node",
+      "first": {
+        "missing": 0,
+        "changed": 1,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      },
+      "second": {
+        "rejected_by_writer": true,
+        "unchanged_since_first": true
+      }
+    },
+    {
+      "name": "double_quote",
+      "first": {
+        "missing": 0,
+        "changed": 1,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      },
+      "second": {
+        "missing": 0,
+        "changed": 1,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      }
+    },
+    {
+      "name": "dup",
+      "first": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      },
+      "second": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      }
+    },
+    {
+      "name": "tab",
+      "first": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      },
+      "second": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      }
+    },
+    {
+      "name": "crlf",
+      "first": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      },
+      "second": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": false,
+        "accepted": false
+      }
+    },
+    {
+      "name": "new_colour",
+      "first": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": false,
+        "unapproved_bytes_exact": true,
+        "accepted": false
+      },
+      "control": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": true,
+        "accepted": true
+      }
+    },
+    {
+      "name": "new_fragment",
+      "first": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": false,
+        "unapproved_bytes_exact": true,
+        "accepted": false
+      },
+      "control": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": true,
+        "accepted": true
+      }
+    },
+    {
+      "name": "new_windows",
+      "first": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": false,
+        "unapproved_bytes_exact": true,
+        "accepted": false
+      },
+      "control": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": true,
+        "accepted": true
+      }
+    },
+    {
+      "name": "new_plain",
+      "first": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": true,
+        "accepted": true
+      },
+      "control": {
+        "missing": 0,
+        "changed": 0,
+        "unexpected": 0,
+        "target_exact": true,
+        "unapproved_bytes_exact": true,
+        "accepted": true
+      }
+    }
+  ]
+}

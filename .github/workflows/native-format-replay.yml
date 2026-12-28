@@ -128,3 +128,14 @@ jobs:
           python -S -B -m unittest discover -s pilots/slash-argument-span -v
           node pilots/slash-argument-span/replay.mjs fixture-slash-commands.ts python > observed-slash-arguments.json
           python -c "import json;assert json.load(open('observed-slash-arguments.json',encoding='utf-8-sig'))==json.load(open('pilots/slash-argument-span/observed.json'))"
+      - name: Require actual configuration mutation preservation replay
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/cli/src/config/extensions/extensionSettings.ts -o fixture-extensionSettings.ts
+          curl -fsSL --retry 2 --max-time 30 https://registry.npmjs.org/dotenv/-/dotenv-17.1.0.tgz -o fixture-dotenv.tgz
+          echo '73ae178cde2f79cfe645636021639a78667095e823b20195a5fd01177d34dda9  fixture-dotenv.tgz' | sha256sum -c -
+          mkdir -p fixture-dotenv
+          tar -xzf fixture-dotenv.tgz -C fixture-dotenv
+          node pilots/env-mutation/controls.mjs fixture-dotenv/package
+          node pilots/env-mutation/replay.mjs fixture-extensionSettings.ts fixture-dotenv/package > observed-env-mutation.json
+          python -c "import json;assert json.load(open('observed-env-mutation.json',encoding='utf-8-sig'))==json.load(open('pilots/env-mutation/observed.json'))"
