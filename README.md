@@ -382,3 +382,7 @@ For a caller-side remediation, [separate an explicit raw wire schema from
 domain conversion](pilots/schema-format/zod-wire/README.md#an-application-level-two-stage-pattern):
 28 constrained native helper cases agree on 364 independent fixture probes;
 a broad string contract still exposes 16 rejection gaps.
+
+### Byte-read coverage and call budget
+
+[Read-progress pilot](pilots/read-progress/README.md): independently approve a finite byte range, then distinguish useful overlap and pagination from duplicate/no-progress reads or 256 one-byte calls. Actual local file reads, no model calls, no generic loop-detector claim.

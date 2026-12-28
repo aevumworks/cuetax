@@ -30,6 +30,10 @@ jobs:
           npm ci --ignore-scripts --include=optional --prefix pilots/session-compaction
           node pilots/session-compaction/replay.mjs > observed-compaction.jsonl
           cmp observed-compaction.jsonl pilots/session-compaction/observed.jsonl
+      - name: Require independently observed byte-read progress replay
+        run: |
+          python -S -B pilots/read-progress/replay.py > observed-read-progress.json
+          cmp observed-read-progress.json pilots/read-progress/observed.json
       - run: node bench.mjs calibrate
       - run: python -B verify_pilots.py --require-no-skips
   native-java-enum:
