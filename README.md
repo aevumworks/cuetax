@@ -310,3 +310,12 @@ uses the pinned Gemini CLI workspace writer with actual dotenv and 14
 non-secret fixtures. Twelve updates fail exact target/unrelated-variable
 or unapproved-byte preservation; a read-only receipt separates these
 failure modes without printing values.
+
+### Atomic configuration path identity
+
+[Path-mutation receipt](pilots/path-mutation/README.md): a successful
+atomic save can update the selected entry while severing its symlink or
+hardlink relationship, leaving the approved target unchanged. The local
+receipt checks the explicitly approved alias roster, target, symlink text,
+POSIX modes, and intended SHA-256 separately. Eight synthetic native writer
+controls, no model calls.

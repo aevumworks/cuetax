@@ -1,0 +1,288 @@
+{
+  "source_sha256": "dd69be740e6416e32f3857afb5876f78d6a0fa2b8698384eb63aad1f63bc4574",
+  "umask": "022",
+  "node": "v24.24.0",
+  "isolated_writer": true,
+  "cases": [
+    {
+      "kind": "plain",
+      "before": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        }
+      },
+      "after": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "59f1f70d4eb151efef373fe3694bfb691c06d4033d50da69ee2d79ef8b467f43"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "59f1f70d4eb151efef373fe3694bfb691c06d4033d50da69ee2d79ef8b467f43"
+        }
+      },
+      "entryUpdated": true,
+      "targetUpdated": true,
+      "entryTypePreserved": true,
+      "modePreserved": true
+    },
+    {
+      "kind": "relative-link",
+      "before": {
+        "entry": {
+          "type": "symlink",
+          "link": "target.json",
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        }
+      },
+      "after": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "59f1f70d4eb151efef373fe3694bfb691c06d4033d50da69ee2d79ef8b467f43"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        }
+      },
+      "entryUpdated": true,
+      "targetUpdated": false,
+      "entryTypePreserved": false,
+      "modePreserved": false
+    },
+    {
+      "kind": "absolute-link",
+      "before": {
+        "entry": {
+          "type": "symlink",
+          "link": "$FIXTURE_ROOT/absolute-link/target.json",
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        }
+      },
+      "after": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "59f1f70d4eb151efef373fe3694bfb691c06d4033d50da69ee2d79ef8b467f43"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        }
+      },
+      "entryUpdated": true,
+      "targetUpdated": false,
+      "entryTypePreserved": false,
+      "modePreserved": false
+    },
+    {
+      "kind": "chain",
+      "before": {
+        "entry": {
+          "type": "symlink",
+          "link": "hop.json",
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        }
+      },
+      "after": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "59f1f70d4eb151efef373fe3694bfb691c06d4033d50da69ee2d79ef8b467f43"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        }
+      },
+      "entryUpdated": true,
+      "targetUpdated": false,
+      "entryTypePreserved": false,
+      "modePreserved": false
+    },
+    {
+      "kind": "linked-parent",
+      "before": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        }
+      },
+      "after": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "59f1f70d4eb151efef373fe3694bfb691c06d4033d50da69ee2d79ef8b467f43"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "59f1f70d4eb151efef373fe3694bfb691c06d4033d50da69ee2d79ef8b467f43"
+        }
+      },
+      "entryUpdated": true,
+      "targetUpdated": true,
+      "entryTypePreserved": true,
+      "modePreserved": true
+    },
+    {
+      "kind": "hardlink",
+      "before": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        }
+      },
+      "after": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "59f1f70d4eb151efef373fe3694bfb691c06d4033d50da69ee2d79ef8b467f43"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        }
+      },
+      "entryUpdated": true,
+      "targetUpdated": false,
+      "entryTypePreserved": true,
+      "modePreserved": false
+    },
+    {
+      "kind": "dangling",
+      "before": {
+        "entry": {
+          "type": "symlink",
+          "link": "target.json",
+          "mode": null,
+          "content": null
+        },
+        "target": {
+          "type": "missing",
+          "link": null,
+          "mode": null,
+          "content": null
+        }
+      },
+      "after": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "59f1f70d4eb151efef373fe3694bfb691c06d4033d50da69ee2d79ef8b467f43"
+        },
+        "target": {
+          "type": "missing",
+          "link": null,
+          "mode": null,
+          "content": null
+        }
+      },
+      "entryUpdated": true,
+      "targetUpdated": false,
+      "entryTypePreserved": false,
+      "modePreserved": false
+    },
+    {
+      "kind": "private-mode",
+      "before": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 384,
+          "content": "58569e6e63cd27eae5279dfa1d8e26a47137df68f57302e6d9628699da1b5a48"
+        }
+      },
+      "after": {
+        "entry": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "59f1f70d4eb151efef373fe3694bfb691c06d4033d50da69ee2d79ef8b467f43"
+        },
+        "target": {
+          "type": "file",
+          "link": null,
+          "mode": 420,
+          "content": "59f1f70d4eb151efef373fe3694bfb691c06d4033d50da69ee2d79ef8b467f43"
+        }
+      },
+      "entryUpdated": true,
+      "targetUpdated": true,
+      "entryTypePreserved": true,
+      "modePreserved": false
+    }
+  ]
+}
