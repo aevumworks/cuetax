@@ -97,3 +97,12 @@ eight CLI controls cover this case. External default-library and
 external-within-compiler-lib counts are separately reported, so a
 rejected clean project can be diagnosed without disclosing paths.
 The Windows clean-project failure is not yet qualified.
+
+Windows CI's fixture reported 209 SDK declaration sources outside the
+temporary project even though the type check was green. The physical
+origin gate rightly refused them. The replay now creates a disposable
+same-volume project, explicitly materializes ordinary SDK files and
+checks every copied file's bytes and physical containment before
+compilation. It adds diagnostics distinguishing the original SDK
+package, logical fixture path and physical fixture path. No external
+SDK path is silently allowlisted; the Windows result remains pending.
