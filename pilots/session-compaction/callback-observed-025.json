@@ -1,0 +1,223 @@
+{
+  "version": "0.25.0",
+  "rows": {
+    "baseline": {
+      "compactions": [
+        10
+      ],
+      "first_input": 1,
+      "last_input": 52,
+      "max_input": 52,
+      "stored_items": 63,
+      "receipt": {
+        "matched": false,
+        "overBudget": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "missing": [
+          20,
+          30
+        ],
+        "extra": [],
+        "totalItems": 802,
+        "peakItems": 52,
+        "lastVisibleUsers": 26
+      }
+    },
+    "retained": {
+      "compactions": [
+        10,
+        20,
+        30
+      ],
+      "first_input": 1,
+      "last_input": 42,
+      "max_input": 42,
+      "stored_items": 43,
+      "receipt": {
+        "matched": false,
+        "overBudget": [
+          18,
+          19,
+          20,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "missing": [],
+        "extra": [],
+        "totalItems": 842,
+        "peakItems": 42,
+        "lastVisibleUsers": 36
+      }
+    },
+    "rewrapper": {
+      "compactions": [
+        10
+      ],
+      "first_input": 1,
+      "last_input": 52,
+      "max_input": 52,
+      "stored_items": 63,
+      "receipt": {
+        "matched": false,
+        "overBudget": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "missing": [
+          20,
+          30
+        ],
+        "extra": [],
+        "totalItems": 802,
+        "peakItems": 52,
+        "lastVisibleUsers": 26
+      }
+    },
+    "filtered": {
+      "compactions": [
+        10
+      ],
+      "first_input": 1,
+      "last_input": 51,
+      "max_input": 51,
+      "stored_items": 63,
+      "receipt": {
+        "matched": false,
+        "overBudget": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "missing": [
+          20,
+          30
+        ],
+        "extra": [],
+        "totalItems": 777,
+        "peakItems": 51,
+        "lastVisibleUsers": 25
+      }
+    },
+    "retained_identity": {
+      "compactions": [
+        10
+      ],
+      "first_input": 1,
+      "last_input": 52,
+      "max_input": 52,
+      "stored_items": 63,
+      "receipt": {
+        "matched": false,
+        "overBudget": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "missing": [
+          20,
+          30
+        ],
+        "extra": [],
+        "totalItems": 802,
+        "peakItems": 52,
+        "lastVisibleUsers": 26
+      }
+    },
+    "retained_filtered": {
+      "compactions": [
+        10
+      ],
+      "first_input": 1,
+      "last_input": 51,
+      "max_input": 51,
+      "stored_items": 63,
+      "receipt": {
+        "matched": false,
+        "overBudget": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "missing": [
+          20,
+          30
+        ],
+        "extra": [],
+        "totalItems": 777,
+        "peakItems": 51,
+        "lastVisibleUsers": 25
+      }
+    }
+  }
+}

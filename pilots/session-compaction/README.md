@@ -47,3 +47,31 @@ isolated clean install reproduced the hosted failure; including optional
 dependencies passed all 480 turns with byte-identical observations. The fixture
 now refuses ancestor node_modules before dynamic SDK imports. This is a strict
 research prerequisite rather than a general monorepo policy or sandbox.
+
+## Identity callbacks can also defeat retained-message replay
+
+A second, actual 36-turn native SDK comparison activates a
+`sessionInputCallback` from turn 11. A callback that simply returns the
+same history and new items is distinct from a callback that drops one
+post-compaction item. In 0.25.0, retained replay without a callback
+compacts at 10/20/30 and ends with 42 request items. The identity
+callback with replay enabled compacts only at 10 and ends at 52 items;
+the dropping callback compacts only at 10 and ends at 51.
+In 0.18.0, all three compact at 10/20/30, ending at 12/12/11.
+The existing structural receipt with an illustrative 24-item ceiling
+distinguishes completed periodic compaction from an input bound.
+
+These are actual mock-model SDK observations; no live model or token
+cost is measured. Identity callback behavior is a separate control
+from wrapper recreation. Do not remove the history-coverage guard
+to force compaction: filtered history is not necessarily safe to
+compact. Use a separately pinned SDK installation in each directory:
+
+```sh
+npm install --prefix ./v25 --ignore-scripts @openai/agents@0.25.0
+npm install --prefix ./v18 --ignore-scripts @openai/agents@0.18.0
+node callback-replay.mjs ./v25
+node callback-replay.mjs ./v18
+```
+
+[0.25.0 observation](callback-observed-025.json) · [0.18.0 observation](callback-observed-018.json).

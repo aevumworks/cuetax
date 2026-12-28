@@ -1,0 +1,125 @@
+{
+  "version": "0.18.0",
+  "rows": {
+    "baseline": {
+      "compactions": [
+        10,
+        20,
+        30
+      ],
+      "first_input": 1,
+      "last_input": 12,
+      "max_input": 20,
+      "stored_items": 43,
+      "receipt": {
+        "matched": true,
+        "overBudget": [],
+        "missing": [],
+        "extra": [],
+        "totalItems": 362,
+        "peakItems": 20,
+        "lastVisibleUsers": 6
+      }
+    },
+    "retained": {
+      "compactions": [
+        10,
+        20,
+        30
+      ],
+      "first_input": 1,
+      "last_input": 12,
+      "max_input": 20,
+      "stored_items": 43,
+      "receipt": {
+        "matched": true,
+        "overBudget": [],
+        "missing": [],
+        "extra": [],
+        "totalItems": 362,
+        "peakItems": 20,
+        "lastVisibleUsers": 6
+      }
+    },
+    "rewrapper": {
+      "compactions": [
+        10,
+        20,
+        30
+      ],
+      "first_input": 1,
+      "last_input": 12,
+      "max_input": 20,
+      "stored_items": 43,
+      "receipt": {
+        "matched": true,
+        "overBudget": [],
+        "missing": [],
+        "extra": [],
+        "totalItems": 362,
+        "peakItems": 20,
+        "lastVisibleUsers": 6
+      }
+    },
+    "filtered": {
+      "compactions": [
+        10,
+        20,
+        30
+      ],
+      "first_input": 1,
+      "last_input": 11,
+      "max_input": 19,
+      "stored_items": 43,
+      "receipt": {
+        "matched": true,
+        "overBudget": [],
+        "missing": [],
+        "extra": [],
+        "totalItems": 339,
+        "peakItems": 19,
+        "lastVisibleUsers": 5
+      }
+    },
+    "retained_identity": {
+      "compactions": [
+        10,
+        20,
+        30
+      ],
+      "first_input": 1,
+      "last_input": 12,
+      "max_input": 20,
+      "stored_items": 43,
+      "receipt": {
+        "matched": true,
+        "overBudget": [],
+        "missing": [],
+        "extra": [],
+        "totalItems": 362,
+        "peakItems": 20,
+        "lastVisibleUsers": 6
+      }
+    },
+    "retained_filtered": {
+      "compactions": [
+        10,
+        20,
+        30
+      ],
+      "first_input": 1,
+      "last_input": 11,
+      "max_input": 19,
+      "stored_items": 43,
+      "receipt": {
+        "matched": true,
+        "overBudget": [],
+        "missing": [],
+        "extra": [],
+        "totalItems": 339,
+        "peakItems": 19,
+        "lastVisibleUsers": 5
+      }
+    }
+  }
+}
