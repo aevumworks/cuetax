@@ -482,3 +482,47 @@ No model, API, dispatch, existing project data, or permanent output
 is involved. The fixture pins simulate independent approval; a real
 deployment needs trusted pins from its own review process.
 [Machine-readable outcomes](observed-registry-trial.json).
+
+## Gemini reference siblings: preserving annotations is not enough
+
+[python-genai #3618](https://github.com/googleapis/python-genai/issues/3618)
+describes lost use-site annotations during `Schema.from_json_schema`.
+Our independent SDK 3.12.0 conversion uses the actual lower-case
+JSONSchema type enum and Draft 2020-12 validation. The native
+converter drops description/title/default at a reference use.
+Simply overlaying every sibling onto its target can introduce a
+different error: assertions are conjunctive, not precedence rules.
+
+Across four fictional string-reference cases, 36 bounded instance
+probes compare the original Draft 2020-12 schema to the actual
+SDK output (using a narrow observed object/string Type enum mapping).
+Tighter minimum/maximum siblings are lost by the original converter,
+giving four mismatches. Looser siblings wrongly override tighter target
+bounds in a blind merge, also giving four mismatches. Intersecting
+the supported lengths and explicitly choosing the use-site annotation
+when flattening gives zero mismatches in these probes and retains both
+distinct descriptions of a shared definition. This is local validation,
+not Gemini service enforcement or a claim of full schema equivalence.
+
+```sh
+python -B pilots/schema-format/genai_ref_normalize.py approved-schema.json --require-source-sha256 HEX --out normalized-schema.json
+```
+
+Requires jsonschema 4.26.0. Supports a closed object root with direct
+property references to simple string definitions containing only
+minLength/maxLength and string description/title/default annotations.
+Uses the tightest lower/upper bounds and refuses an impossible
+intersection rather than pretend it can represent it. Use-site
+annotation precedence is explicit (a projection policy, not a general
+JSON Schema annotation-collection algorithm). Unsupported assertions,
+external or chained references, unused definitions and unknown
+dialects are rejected. Source pin independently required, output
+exclusive, no model calls or dispatch. It does not mutate the SDK.
+Inspect the result against your intended provider dialect separately.
+
+```sh
+python -B pilots/schema-format/genai_ref_native_replay.py
+```
+
+Requires google-genai 3.12.0 and jsonschema 4.26.0 with their pinned
+native dependencies. [Recorded outcomes](observed-genai-ref.json).

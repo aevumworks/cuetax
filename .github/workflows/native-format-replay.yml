@@ -61,3 +61,6 @@ jobs:
           "$py" -c "import json; assert json.load(open('observed-genai-chain.json', encoding='utf-8')) == json.load(open('pilots/genai-context-order/chain-observed.json', encoding='utf-8'))"
           PYTHONUTF8=1 "$py" -S -B pilots/genai-context-order/try_context_chain.py --json > observed-context-trial.json
           "$py" -c "import json; assert json.load(open('observed-context-trial.json', encoding='utf-8')) == json.load(open('pilots/genai-context-order/trial-observed.json', encoding='utf-8'))"
+          "$py" -m pip install jsonschema==4.26.0 attrs==26.1.0 referencing==0.37.0 jsonschema-specifications==2025.9.1 rpds-py==2026.6.3
+          "$py" -B pilots/schema-format/genai_ref_native_replay.py > observed-genai-ref.json
+          "$py" -c "import json; assert json.load(open('observed-genai-ref.json')) == json.load(open('pilots/schema-format/observed-genai-ref.json'))"
