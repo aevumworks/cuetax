@@ -10,13 +10,18 @@ from genai_ref_normalize import normalize
 def legacy_projection(wire):
     # The SDK 3.12.0 mock request exposes legacy enum names and
     # snake_case bounds. Only the explicitly observed subset is admitted.
-    if not isinstance(wire,dict) or set(wire)-{"type","properties","required"} or wire.get("type")!="OBJECT":
+    if not isinstance(wire,dict) or set(wire)-{"type","properties","required","property_ordering"} or wire.get("type")!="OBJECT":
         raise ValueError("unsupported legacy root")
     props=wire.get("properties")
     if not isinstance(props,dict) or not 1<=len(props)<=64:
         raise ValueError("unsupported legacy properties")
     result={"type":"object","properties":{}}
     if "required" in wire:result["required"]=wire["required"]
+    if "property_ordering" in wire:
+        order=wire["property_ordering"]
+        if not isinstance(order,list) or any(not isinstance(k,str) for k in order) or len(order)!=len(props) or set(order)!=set(props):
+            raise ValueError("unsupported explicit property ordering")
+        result["propertyOrdering"]=order
     for k,v in props.items():
         if not isinstance(v,dict) or set(v)-{"type","description","title","default","min_length","max_length"} or v.get("type")!="STRING":
             raise ValueError("unsupported legacy assertion")
@@ -31,8 +36,17 @@ def legacy_projection(wire):
     return result
 
 
-def review(source,request,pin):
+def legacy_expected(source,pin):
     expected=decode(normalize(source,pin))
+    if len(expected["properties"])>1:
+        # The normalized output sorts keys; native SDK 3.12.0 emits
+        # this observed explicit ordering for multiple properties.
+        expected["propertyOrdering"]=sorted(expected["properties"])
+    return expected
+
+
+def review(source,request,pin):
+    expected=legacy_expected(source,pin)
     wire=decode(request)
     if not isinstance(wire,dict) or not isinstance(wire.get("generationConfig"),dict):
         raise ValueError("captured request generation config required")

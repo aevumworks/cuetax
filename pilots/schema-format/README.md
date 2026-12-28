@@ -571,3 +571,47 @@ four original legacy receipts reject, four normalized legacy and
 four direct raw declarations match; sync/async agree. Local
 assertion mismatch counts are 4, 0 and 0 respectively across the
 bounded probe cases. Four invalid/pin controls refuse.
+
+### Retain a schema-only compact observation, not a large prompt
+
+Capture an independently approved, bounded schema and verify an
+observed response-schema projection with separately pinned evidence:
+
+```sh
+python -B pilots/schema-format/genai_ref_wire_contract.py capture approved.json --require-source-sha256 HEX --out contract.json
+python -B pilots/schema-format/genai_ref_wire_contract.py observe selected-config.json --out observation.json
+python -B pilots/schema-format/genai_ref_wire_contract.py verify contract.json observation.json --require-contract-sha256 HEX
+```
+
+`selected-config.json` contains only the actual observed
+`responseMimeType` and exactly one of `responseSchema` or
+`responseJsonSchema` from the SDK's generation config, not the full
+request. A trusted transport observer must make this selection.
+The observer refuses additional fields rather than retaining prompts
+or credentials; the compact observation contains only the path and
+a canonical schema digest. The approval contains both permitted
+declaration digests and the independently approved source hash.
+These hashes are not encryption, authentication, or evidence of
+the actual live request or model enforcement.
+
+With multiple properties, SDK 3.12.0 also emits a legacy
+`property_ordering` declaration. This reference normalizer's explicit
+policy is lexically sorted property keys in the flattened source.
+The legacy receipt checks that corresponding order, including presence,
+instead of dropping the observed extra declaration. This is a delivery
+policy, not an assertion of unordered JSON Schema object semantics.
+A direct raw JSON schema must preserve its independently approved
+value tree; it does not establish an output ordering policy.
+
+```sh
+python -B pilots/schema-format/genai_ref_contract_replay.py
+```
+
+Eight actual sync/async mock requests include 128,000 bytes of
+fictional prompt content and a 32-property, 31,218-byte schema.
+The schema-only approval is 321 bytes and observations 161–165
+bytes. The qualified legacy and original raw JSON paths match;
+the unqualified legacy and an actual reversed property ordering
+are rejected. Direct and compact receipts agree in all four cases.
+Wrong pin, extra context and existing output are refused. No live
+service interaction. [Recorded results](observed-genai-ref-contract.json).

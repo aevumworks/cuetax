@@ -18,23 +18,29 @@ HERE=Path(__file__).resolve().parent
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def raw(d):return json.dumps(d,sort_keys=True).encode()
 
-async def capture(src,mode,asynchronous):
+async def capture(src,mode,asynchronous,contents="fictional",config_only=False):
     observed=[]
     def handler(req):
         assert req.url.host=="fixture.invalid" and req.method=="POST"
-        observed.append(json.loads(req.content))
+        body=json.loads(req.content)
+        if config_only:
+            from genai_ref_wire_contract import select
+            observed.append(select(body["generationConfig"]))
+        else:observed.append(body)
         return httpx2.Response(200,json={"candidates":[{"content":{"role":"model","parts":[{"text":"{}"}]},"finishReason":"STOP"}]})
     if mode=="raw_json":
         config=types.GenerateContentConfig(response_mime_type="application/json",response_json_schema=src)
     else:
         schema=src if mode=="legacy_original" else json.loads(normalize(raw(src),sha(raw(src))))
-        config=types.GenerateContentConfig(response_mime_type="application/json",
-            response_schema=types.Schema.from_json_schema(json_schema=types.JSONSchema.model_validate(schema)))
+        projected=types.Schema.from_json_schema(json_schema=types.JSONSchema.model_validate(schema))
+        if mode=="legacy_reordered":
+            projected.property_ordering=list(reversed(sorted(schema["properties"])))
+        config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=projected)
     async with httpx2.AsyncClient(transport=httpx2.MockTransport(handler),trust_env=False) as a:
         with httpx2.Client(transport=httpx2.MockTransport(handler),trust_env=False) as s:
             with genai.Client(api_key="fictional",vertexai=False,http_options=types.HttpOptions(
                     base_url="https://fixture.invalid",httpx_client=s,httpx_async_client=a)) as c:
-                args={"model":"gemini-fixture","contents":"fictional","config":config}
+                args={"model":"gemini-fixture","contents":contents,"config":config}
                 if asynchronous:
                     async with c.aio as cli:await cli.models.generate_content(**args)
                 else:c.models.generate_content(**args)
