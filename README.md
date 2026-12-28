@@ -344,3 +344,8 @@ the actual pinned content-tracking logic can produce opposite decisions
 and different final fence states for byte-identical text delivered in
 different chunks. Eight synthetic partitions, independent expected
 decisions, no model calls or duplicate upstream PR.
+
+[Session compaction cadence and request-item budget](pilots/session-compaction/README.md):
+eight native Agents SDK offline traces show that six compactions may still
+end with 70 request items; an independent cadence plus peak-count contract
+separates compaction progress from a structural request budget.

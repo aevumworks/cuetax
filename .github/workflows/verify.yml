@@ -25,5 +25,10 @@ jobs:
           npm ci --ignore-scripts --omit=optional --prefix pilots/ts-ancestor-scope
           node pilots/ts-ancestor-scope/replay.mjs > observed-ts-ancestor.json
           cmp observed-ts-ancestor.json pilots/ts-ancestor-scope/observed.json
+      - name: Require real Agents SDK session compaction comparison
+        run: |
+          npm ci --ignore-scripts --omit=optional --prefix pilots/session-compaction
+          node pilots/session-compaction/replay.mjs > observed-compaction.jsonl
+          cmp observed-compaction.jsonl pilots/session-compaction/observed.jsonl
       - run: node bench.mjs calibrate
       - run: python -B verify_pilots.py --require-no-skips

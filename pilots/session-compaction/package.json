@@ -1,0 +1,9 @@
+{
+  "name": "cuetax-session-compaction",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "agents-new": "npm:@openai/agents@0.25.0",
+    "agents-old": "npm:@openai/agents@0.18.0"
+  }
+}
