@@ -27,7 +27,7 @@ Production retention, semantic fidelity, actual tokens and billing require
 separate evidence.
 
 ```sh
-npm ci --ignore-scripts --omit=optional
+npm ci --ignore-scripts --include=optional
 node replay.mjs > actual.jsonl
 node --test receipt.test.mjs
 node receipt.mjs contract.json actual.jsonl
@@ -36,3 +36,14 @@ node receipt.mjs contract.json actual.jsonl
 Receipt exit 0 means every supplied trace satisfies the structural policy,
 1 means one or more do not, 2 is malformed. The bundled deliberately mixed
 comparison exits 1. This tool reads only offline trace counts and markers.
+
+## Clean-install control
+
+The first hosted replay failed because 0.18.0 statically imports
+`@modelcontextprotocol/client` through its Node shim, although that package
+is omitted with `--omit=optional`. A nested local installation initially
+looked successful by resolving it from an ancestor node_modules. A genuinely
+isolated clean install reproduced the hosted failure; including optional
+dependencies passed all 480 turns with byte-identical observations. The fixture
+now refuses ancestor node_modules before dynamic SDK imports. This is a strict
+research prerequisite rather than a general monorepo policy or sandbox.

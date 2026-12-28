@@ -1,5 +1,8 @@
-import * as old from 'agents-old';
-import * as current from 'agents-new';
+import {fileURLToPath} from 'node:url';
+import {assertNoAncestorModules} from './isolation.mjs';
+assertNoAncestorModules(fileURLToPath(new URL('.',import.meta.url)));
+const old=await import('agents-old');
+const current=await import('agents-new');
 async function trial(sdk,version,mode,retain=-1) {
   sdk.setTracingDisabled(true);
   let turn=0;
