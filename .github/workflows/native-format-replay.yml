@@ -79,3 +79,5 @@ jobs:
           tar -xzf .type-origin/typescript.tgz -C .type-origin/ts
           node pilots/typescript-origin/replay.cjs .type-origin/sdk/package .type-origin/ts/package > observed-typescript-origin.json
           python -c "import json;assert json.load(open('observed-typescript-origin.json'))==json.load(open('pilots/typescript-origin/observed.json'))"
+          node pilots/typescript-origin/source-origin-replay.cjs .type-origin/sdk/package .type-origin/ts/package > observed-ts-source-origin.json
+          python -c "import json;assert json.load(open('observed-ts-source-origin.json'))==json.load(open('pilots/typescript-origin/source-origin-observed.json'))"

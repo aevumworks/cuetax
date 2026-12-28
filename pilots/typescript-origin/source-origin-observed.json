@@ -1,0 +1,59 @@
+{
+  "cases": {
+    "clean_project": {
+      "exit": 0,
+      "external": 0,
+      "external_declarations": 0,
+      "diagnostics": [],
+      "accepted": true,
+      "project_type_loaded": false
+    },
+    "valid_code_external_origin": {
+      "exit": 1,
+      "external": 1,
+      "external_declarations": 1,
+      "diagnostics": [],
+      "accepted": false,
+      "project_type_loaded": false
+    },
+    "ancestor_changes_acceptance": {
+      "exit": 1,
+      "external": 1,
+      "external_declarations": 1,
+      "diagnostics": [],
+      "accepted": false,
+      "project_type_loaded": false
+    },
+    "ancestor_removed": {
+      "exit": 1,
+      "external": 0,
+      "external_declarations": 0,
+      "diagnostics": [
+        {
+          "code": 2353,
+          "count": 1
+        }
+      ],
+      "accepted": false,
+      "project_type_loaded": false
+    },
+    "local_peer": {
+      "exit": 0,
+      "external": 0,
+      "external_declarations": 0,
+      "diagnostics": [],
+      "accepted": true,
+      "project_type_loaded": true
+    },
+    "physical_link_outside": {
+      "exit": 1,
+      "external": true,
+      "external_declarations": true,
+      "diagnostics": [],
+      "accepted": false,
+      "project_type_loaded": false
+    }
+  },
+  "missing_config_exit": 2,
+  "checks": 7
+}

@@ -45,3 +45,42 @@ declaration origins instead of inferring compilation inputs only from
 the project lockfile or final exit code. This is a bounded experiment
 with fictional peer packages, not a claim about all TS resolver modes,
 nor an independent newly submitted bug.
+
+## Audit a selected project before trusting a green type check
+
+```sh
+node pilots/typescript-origin/source-origin.cjs /path/to/trusted/typescript/package /path/to/project/tsconfig.json
+```
+
+This invokes the specified trusted TypeScript compiler on the selected
+configuration with noEmit, then records the actual loaded program
+sources and diagnostics. Project files are admitted only when their
+**physical** path is within the configuration's directory. Recognized
+compiler default library files within the selected compiler package's
+lib directory are reported separately. The receipt includes per-source
+relative path and SHA-256 of decoded compiler source text (not raw file
+bytes), count of unqualified external sources/declarations and diagnostic
+codes. It never emits external paths or source text. Exit 0 requires
+both no external sources and no diagnostics, exit 1 means rejected,
+exit 2 means unavailable. Project references are explicitly unsupported.
+
+This is not a sandbox or a complete configuration/lockfile dependency
+capture: TypeScript can resolve/read external files before the tool
+reports their presence. Use only a trusted compiler and projects you
+are allowed to read. Monorepos, legitimate external peers, symlinked
+package stores and alternate compiler layouts may require broader
+explicit policy; this intentionally narrow policy does not silently
+admit them. It never modifies the project or executes the SDK.
+
+```sh
+node pilots/typescript-origin/source-origin-replay.cjs /path/to/openai/package /path/to/typescript/package
+```
+
+Seven actual CLI controls include a green type-check importing an
+external declaration, same code after removal, locally owned peer,
+physical symlink/junction escape and missing config. The only output
+normalization for the link case is presence/absence of an external
+declaration: OS/resolver alias count is permitted to differ. The
+original 16-case replay uses canonical physical case-aware comparison
+for path evidence, fixing a Windows string comparison mismatch while
+retaining every type-acceptance assertion.
