@@ -121,3 +121,10 @@ jobs:
           python -S -B -m unittest discover -s pilots/cjk-budget -v
           node pilots/cjk-budget/replay.mjs fixture-tokenCalculation.ts python > observed-cjk-budget.json
           python -c "import json;assert json.load(open('observed-cjk-budget.json',encoding='utf-8-sig'))==json.load(open('pilots/cjk-budget/observed.json'))"
+      - name: Require actual slash-command argument fidelity replay
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/cli/src/utils/commands.ts -o fixture-slash-commands.ts
+          python -S -B -m unittest discover -s pilots/slash-argument-span -v
+          node pilots/slash-argument-span/replay.mjs fixture-slash-commands.ts python > observed-slash-arguments.json
+          python -c "import json;assert json.load(open('observed-slash-arguments.json',encoding='utf-8-sig'))==json.load(open('pilots/slash-argument-span/observed.json'))"

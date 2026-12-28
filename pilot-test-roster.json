@@ -136,6 +136,10 @@
     "test_check.ShellFenceTests.test_remove_block_does_not_pass_vacuously",
     "test_extra_replay.ExtraReplayTests.test_syntax_pass_does_not_imply_exact_argument"
   ],
+  "pilots/slash-argument-span": [
+    "test_span.SpanTests.test_cli_controls",
+    "test_span.SpanTests.test_exact_and_unsupported_splits"
+  ],
   "pilots/tool-output-retention": [
     "test_review.Tests.test_owner_content_and_invalid_paths"
   ],

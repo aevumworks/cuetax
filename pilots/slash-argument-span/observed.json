@@ -1,0 +1,98 @@
+{
+  "source_pinned": true,
+  "shell_executed": false,
+  "model_called": false,
+  "cases": [
+    {
+      "name": "plain",
+      "expected_bytes": 5,
+      "baseline_bytes": 5,
+      "baseline_exact": true,
+      "candidate_exact": true
+    },
+    {
+      "name": "python",
+      "expected_bytes": 21,
+      "baseline_bytes": 17,
+      "baseline_exact": false,
+      "candidate_exact": true
+    },
+    {
+      "name": "quoted",
+      "expected_bytes": 6,
+      "baseline_bytes": 5,
+      "baseline_exact": false,
+      "candidate_exact": true
+    },
+    {
+      "name": "crlf",
+      "expected_bytes": 13,
+      "baseline_bytes": 11,
+      "baseline_exact": false,
+      "candidate_exact": true
+    },
+    {
+      "name": "unicode",
+      "expected_bytes": 18,
+      "baseline_bytes": 16,
+      "baseline_exact": false,
+      "candidate_exact": true
+    },
+    {
+      "name": "nbsp",
+      "expected_bytes": 4,
+      "baseline_bytes": 3,
+      "baseline_exact": false,
+      "candidate_exact": true
+    },
+    {
+      "name": "nested",
+      "expected_bytes": 4,
+      "baseline_bytes": 3,
+      "baseline_exact": false,
+      "candidate_exact": true
+    },
+    {
+      "name": "backtrack",
+      "expected_bytes": 7,
+      "baseline_bytes": 5,
+      "baseline_exact": false,
+      "candidate_exact": true
+    },
+    {
+      "name": "exact-before-alias",
+      "expected_bytes": 4,
+      "baseline_bytes": 3,
+      "baseline_exact": false,
+      "candidate_exact": true
+    },
+    {
+      "name": "no-args",
+      "expected_bytes": 0,
+      "baseline_bytes": 0,
+      "baseline_exact": true,
+      "candidate_exact": true
+    },
+    {
+      "name": "outer-space",
+      "expected_bytes": 4,
+      "baseline_bytes": 3,
+      "baseline_exact": false,
+      "candidate_exact": true
+    },
+    {
+      "name": "alias-path",
+      "expected_bytes": 1,
+      "baseline_bytes": 1,
+      "baseline_exact": true,
+      "candidate_exact": true
+    },
+    {
+      "name": "literal-placeholder",
+      "expected_bytes": 22,
+      "baseline_bytes": 21,
+      "baseline_exact": false,
+      "candidate_exact": true
+    }
+  ]
+}

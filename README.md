@@ -294,3 +294,11 @@ digests against the settled referenced files without printing their content.
 Gemini CLI estimator's 100,000-unit discontinuity and verifies a separate
 streaming exact-weight heuristic against actual single/split text parts.
 It is not a provider tokenizer or context limit guarantee.
+
+### Preserve raw command arguments before model delivery
+
+[The slash-argument span pilot](pilots/slash-argument-span/README.md)
+replays the Gemini CLI parser on 13 inputs and detects 10 changed
+argument payloads, including multiline indentation and quoted spaces,
+with unchanged route resolution. The independent checker verifies a
+pinned UTF-8 span against delivered bytes without executing a command.

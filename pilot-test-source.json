@@ -191,6 +191,11 @@
       "size": 1011
     },
     {
+      "path": "pilots/slash-argument-span/test_span.py",
+      "sha256": "782a3a547716b0d7846b2720a007519a4d5c75e000f4a4c44014ea5024f21cf2",
+      "size": 1983
+    },
+    {
       "path": "pilots/tool-output-retention/test_review.py",
       "sha256": "99943cad570bc717c83a9e86b71779e0c8d9d1a5756d842cd372ec4cd38cbedb",
       "size": 2829
