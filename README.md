@@ -377,3 +377,8 @@ as the wire type. Input-mode schemas fix that direction but can still
 admit strings rejected by a semantic transform. [48 native helper/fixture
 conditions and independent Draft 7 checks](pilots/schema-format/zod-wire/README.md)
 distinguish those two mismatch directions, with actual mocked parse.
+
+For a caller-side remediation, [separate an explicit raw wire schema from
+domain conversion](pilots/schema-format/zod-wire/README.md#an-application-level-two-stage-pattern):
+28 constrained native helper cases agree on 364 independent fixture probes;
+a broad string contract still exposes 16 rejection gaps.

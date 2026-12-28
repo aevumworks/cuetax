@@ -171,3 +171,7 @@ jobs:
           python -B receipt.py raw.json > actual.json
           cmp actual.json observed.json
           python -B checks.py
+          node wire-domain-replay.mjs > domain-raw.json
+          python -B receipt.py domain-raw.json > domain-actual.json
+          cmp domain-actual.json observed-wire-domain.json
+          python -B wire-domain-checks.py

@@ -49,3 +49,53 @@ parse with in-memory fake HTTP responses. No external call is made.
 This finite comparison is not a general proof of schema equivalence or
 a proposed universal Zod rewrite; constrain and independently test the
 specific raw wire contract before dispatch. No upstream patch is claimed.
+
+## An application-level two-stage pattern
+
+Instead of advertising a transformed domain schema, explicitly describe
+the permitted **raw wire** values, then separately perform the domain
+conversion. The small [wire-domain adapter](wire_domain.mjs) exposes actual
+SDK response/text/function helpers plus a decode method; it does not
+generate a wire contract from the domain schema or execute any tool.
+
+```javascript
+import {z} from 'zod/v4';
+import {wireDomain} from './wire_domain.mjs';
+
+const quantity = wireDomain({
+  name: 'quantity',
+  // This finite allowlist is an illustrative deliberately narrow business rule.
+  wire: z.object({quantity: z.enum(['3', '5'])}),
+  domain: z.object({quantity: z.string().pipe(z.coerce.number())}),
+});
+// Use quantity.helpers.response in the SDK parse request.
+// Keep the parsed raw value separate from the transformed domain value.
+const decoded = quantity.decode('response', '{"quantity":"3"}');
+// decoded.value.quantity === 3
+```
+
+Seven constrained invented wire/domain pairs across the four actual strict
+helpers cover numeric pipes, transforms, boolean strings, codecs, dates,
+required defaults and nested objects. Independent Draft 7 validation
+and the two-stage decoder agree on all **364** finite probes (28 cases ×
+13 payloads, 68 positive). A deliberately broad string wire contract
+still admits sixteen parser-rejected probes across the four helpers:
+merely splitting phases without defining actual domain constraints is
+insufficient.
+
+Three actual mocked chat.completions.parse requests advertise a string
+enum: number 3 and string "true" are rejected; string "3" is preserved
+as the wire value, then decoded to number 3. The adapter expects a
+nontransforming wire schema and does not infer or verify that property
+on arbitrary Zod programs. The finite probe results do not establish
+universal equivalence, nor do they justify loosening required fields.
+No live model or tool callback was invoked.
+
+```sh
+node wire-domain-replay.mjs > domain-raw.json
+python receipt.py domain-raw.json
+python wire-domain-checks.py
+```
+
+[Normalized native controls](observed-wire-domain.json) include both the
+constrained positive cases and broad negative control.
