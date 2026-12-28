@@ -37,3 +37,30 @@ for arbitrary shell-command interpretation, live mutable files, semantic
 reading quality, general pagination or token/billing estimates. A separately
 designed execution guard would need to apply the rule before admitting
 more calls.
+
+## Actual native repeat-tracker control
+
+A second experiment executes the pinned repeat tracker from current public
+Linger source d4a41984ce984932e767746e417cb43b219ecc14, SHA-256
+`19fe7282acc4bd04b4f6314a3e168c28b472ce1da720c51b92e5fcfbd47fdecb`.
+The exact class and repeat helper slice are isolated in Node24; only
+fictional successful non-shell read events and actual tiny file reads are
+supplied. This is *not* Pi RPC or a general shell/UI guard.
+
+| Sequence | Actual tracker admitted | Blocked | Warnings | Independent coverage/budget |
+|---|---:|---:|---:|---|
+| Whole | 1 | 0 | 0 | pass |
+| 64-byte pages | 4 | 0 | 0 | pass |
+| One byte at a time | 256 | 0 | 0 | differs, first call-budget violation 9 |
+| Same page requested 25 times | 5 | 20 | 1 | differs, only 64/256 covered |
+| Useful overlap | 3 | 0 | 0 | pass |
+
+The existing tracker protects against identical repetitions, while a
+separately approved finite-range budget catches micro-progress. Neither
+can infer a general task's semantic progress. The independent receipt
+assesses after observation; it does not override or bypass any upstream
+guard, proactively stop tool use, or imply an upstream fix.
+
+```sh
+node pilots/read-progress/linger-guard-replay.mjs pinned-pi-mcp.mjs
+```
