@@ -74,3 +74,14 @@ node callback-replay.mjs 0.18.0
 ```
 
 [0.25.0 observation](callback-observed-025.json) · [0.18.0 observation](callback-observed-018.json).
+
+A transient callback clarifies the boundary: on 0.25.0 an identity
+callback used **only at the normally scheduled 20th turn** defers
+compaction to 21 and then 31; applying the identity only at turn 11
+preserves 10/20/30. Dropping a visible item only at turn 20 also
+defers to 21/31 after the callback is removed. This distinguishes
+persistent callback suppression from a missed eligibility opportunity,
+not a permanent inability to compact after any callback. The fixed
+24-item example policy still fails, even when cadence resumes.
+No callback that intentionally filters context should be bypassed
+merely to force a scheduled compaction.

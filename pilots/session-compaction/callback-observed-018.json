@@ -120,6 +120,66 @@
         "peakItems": 19,
         "lastVisibleUsers": 5
       }
+    },
+    "identity_once_20": {
+      "compactions": [
+        10,
+        20,
+        30
+      ],
+      "first_input": 1,
+      "last_input": 12,
+      "max_input": 20,
+      "stored_items": 43,
+      "receipt": {
+        "matched": true,
+        "overBudget": [],
+        "missing": [],
+        "extra": [],
+        "totalItems": 362,
+        "peakItems": 20,
+        "lastVisibleUsers": 6
+      }
+    },
+    "identity_once_11": {
+      "compactions": [
+        10,
+        20,
+        30
+      ],
+      "first_input": 1,
+      "last_input": 12,
+      "max_input": 20,
+      "stored_items": 43,
+      "receipt": {
+        "matched": true,
+        "overBudget": [],
+        "missing": [],
+        "extra": [],
+        "totalItems": 362,
+        "peakItems": 20,
+        "lastVisibleUsers": 6
+      }
+    },
+    "filtered_once_20": {
+      "compactions": [
+        10,
+        20,
+        30
+      ],
+      "first_input": 1,
+      "last_input": 12,
+      "max_input": 20,
+      "stored_items": 43,
+      "receipt": {
+        "matched": true,
+        "overBudget": [],
+        "missing": [],
+        "extra": [],
+        "totalItems": 361,
+        "peakItems": 20,
+        "lastVisibleUsers": 6
+      }
     }
   }
 }

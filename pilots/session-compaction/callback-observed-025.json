@@ -218,6 +218,132 @@
         "peakItems": 51,
         "lastVisibleUsers": 25
       }
+    },
+    "identity_once_20": {
+      "compactions": [
+        10,
+        21,
+        31
+      ],
+      "first_input": 1,
+      "last_input": 41,
+      "max_input": 41,
+      "stored_items": 42,
+      "receipt": {
+        "matched": false,
+        "overBudget": [
+          18,
+          19,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "missing": [
+          20,
+          30
+        ],
+        "extra": [
+          21,
+          31
+        ],
+        "totalItems": 837,
+        "peakItems": 41,
+        "lastVisibleUsers": 36
+      }
+    },
+    "identity_once_11": {
+      "compactions": [
+        10,
+        20,
+        30
+      ],
+      "first_input": 1,
+      "last_input": 42,
+      "max_input": 42,
+      "stored_items": 43,
+      "receipt": {
+        "matched": false,
+        "overBudget": [
+          18,
+          19,
+          20,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "missing": [],
+        "extra": [],
+        "totalItems": 832,
+        "peakItems": 42,
+        "lastVisibleUsers": 36
+      }
+    },
+    "filtered_once_20": {
+      "compactions": [
+        10,
+        21,
+        31
+      ],
+      "first_input": 1,
+      "last_input": 41,
+      "max_input": 41,
+      "stored_items": 42,
+      "receipt": {
+        "matched": false,
+        "overBudget": [
+          18,
+          19,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "missing": [
+          20,
+          30
+        ],
+        "extra": [
+          21,
+          31
+        ],
+        "totalItems": 836,
+        "peakItems": 41,
+        "lastVisibleUsers": 36
+      }
     }
   }
 }
