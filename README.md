@@ -327,3 +327,12 @@ a fictional OpenAI Node 7.82.1 project passes TypeScript 6.0.3 when an
 ancestor supplies a declaration not in the project. The chosen source
 roster, file hashes and root boundary can be checked independently of
 compiler success; no outside file contents are read by the receipt.
+
+### Representation-sensitive tool text budgets
+
+[Weighted text/tool-payload budget](pilots/tool-part-budget/README.md):
+the actual pinned Gemini CLI estimator counts the same Chinese text
+differently as plain text or a tool payload and has a nested depth
+shortcut. A bounded, explicitly declared local policy attributes text
+and tool payload estimates separately and refuses unsupported nesting.
+This is not provider tokenization or billing.

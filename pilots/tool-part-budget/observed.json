@@ -1,0 +1,46 @@
+{
+  "source_sha256": "f7e1ebfd8dcb651622bf4280bf83adb0d73a94a3de21e486a4a5a51c5dfee95a",
+  "model_called": false,
+  "rows": [
+    {
+      "name": "ascii_plain",
+      "pinned_sdk_estimate": 1500,
+      "declared_weighted_policy": 1500
+    },
+    {
+      "name": "ascii_tool",
+      "pinned_sdk_estimate": 1501,
+      "declared_weighted_policy": 1501
+    },
+    {
+      "name": "cjk_plain",
+      "pinned_sdk_estimate": 9000,
+      "declared_weighted_policy": 9000
+    },
+    {
+      "name": "cjk_tool_string",
+      "pinned_sdk_estimate": 1501,
+      "declared_weighted_policy": 9001
+    },
+    {
+      "name": "cjk_tool_object",
+      "pinned_sdk_estimate": 1504,
+      "declared_weighted_policy": 9004
+    },
+    {
+      "name": "emoji_tool",
+      "pinned_sdk_estimate": 1501,
+      "declared_weighted_policy": 9001
+    },
+    {
+      "name": "nested_text",
+      "pinned_sdk_estimate": 9001,
+      "declared_weighted_policy": 9001
+    },
+    {
+      "name": "nested_over_depth",
+      "pinned_sdk_estimate": 4,
+      "declared_weighted_policy": null
+    }
+  ]
+}

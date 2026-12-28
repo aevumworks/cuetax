@@ -121,6 +121,9 @@ jobs:
           python -S -B -m unittest discover -s pilots/cjk-budget -v
           node pilots/cjk-budget/replay.mjs fixture-tokenCalculation.ts python > observed-cjk-budget.json
           python -c "import json;assert json.load(open('observed-cjk-budget.json',encoding='utf-8-sig'))==json.load(open('pilots/cjk-budget/observed.json'))"
+          node --test pilots/tool-part-budget/receipt.test.mjs
+          node pilots/tool-part-budget/replay.mjs fixture-tokenCalculation.ts > observed-tool-part-budget.json
+          python -c "import json;assert json.load(open('observed-tool-part-budget.json',encoding='utf-8-sig'))==json.load(open('pilots/tool-part-budget/observed.json'))"
       - name: Require actual slash-command argument fidelity replay
         shell: bash
         run: |
