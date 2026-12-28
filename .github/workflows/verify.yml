@@ -60,3 +60,18 @@ jobs:
           java --class-path "$(cat classpath.txt)" EnumProbe.java > raw-run.json
           python -B review_probe.py raw-run.json > observed-run.json
           cmp observed-run.json observed.json
+  native-agent-read-budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openai-agents==0.30.0 openai==3.76.1
+      - name: Run actual scripted SDK without provider calls
+        run: |
+          python -B pilots/read-progress/agent-admission-replay.py > observed-agent-admission.json
+          cmp observed-agent-admission.json pilots/read-progress/agent-admission-observed.json

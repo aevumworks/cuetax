@@ -93,3 +93,31 @@ contract. Supply bytes from an already authorized immutable snapshot and
 verify the plan hash independently. Keep the same instance through
 context compaction; do not reset budget counters on prompts or retries.
 The byte budget is not a token meter or an account-level spending limit.
+
+## Propagate the terminal budget signal to an actual agent runner
+
+The [native Agents SDK replay](agent-admission-replay.py) runs the real
+Python 0.30.0 Runner with its public ScriptedModel and an asynchronous
+function tool backed by ApprovedReader. No provider call occurs; tracing
+is disabled with an empty local trace provider rather than constructing
+the default network exporter. A local lock serializes reads.
+
+In a deliberately uncooperative scripted sequence, the default
+`run_llm_again` continues until its outer 20-turn cap, even though the
+reader admitted only eight calls. A `tool_use_behavior` callback checks
+trusted reader state, returns an explicit incomplete terminal output
+at the request cap, and stops after twelve scripted model calls.
+Both retain exactly eight bytes of coverage. Useful pages achieve all
+256 bytes in four model calls; a mixed invalid-range plus valid-page batch
+still recovers and completes in five. Terminal coverage vs incomplete
+is reported explicitly, not inferred from a successful run status.
+
+```sh
+python -m pip install openai-agents==0.30.0 openai==3.76.1
+python -B pilots/read-progress/agent-admission-replay.py
+```
+
+This example is deliberately limited to one finite immutable-source
+function-tool task, not a generic stop policy, model evaluation, hosted
+tool control or Linger implementation. Model-call counts are scripted
+runner observations, not real inference usage, latency or savings.
