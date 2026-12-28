@@ -80,7 +80,10 @@ Seven actual CLI controls include a green type-check importing an
 external declaration, same code after removal, locally owned peer,
 physical symlink/junction escape and missing config. The only output
 normalization for the link case is presence/absence of an external
-declaration: OS/resolver alias count is permitted to differ. The
-original 16-case replay uses canonical physical case-aware comparison
-for path evidence, fixing a Windows string comparison mismatch while
-retaining every type-acceptance assertion.
+declaration: OS/resolver alias count is permitted to differ. The original 16-case replay identifies the actual loaded fictional peer
+declarations using their distinct exact source text, independent of
+path spelling. This is fixture-specific origin evidence, not a general
+physical-path proof. It replaces the path comparison that failed on
+Windows while retaining every type-acceptance assertion. The separate
+source-origin CLI continues to evaluate physical paths, including a
+symlink/junction control.

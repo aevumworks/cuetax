@@ -10,6 +10,7 @@ const fixture=fs.mkdtempSync(path.join(os.tmpdir(),'ts-input-origin-'));
 const home=path.join(fixture,'home'),app=path.join(home,'work','app'),installed=path.join(app,'node_modules','openai');
 function put(p,s){fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s);}
 const parent=path.join(home,'node_modules','undici-types','index.d.ts'),local=path.join(app,'node_modules','undici-types','index.d.ts');
+const parentText='export interface RequestInit { parentOnly: string }',localText='export interface RequestInit { localOnly: string }';
 const originals={};
 try{
  fs.cpSync(sdk,installed,{recursive:true});
@@ -29,19 +30,23 @@ try{
   }
   for(const placement of ['none','ancestor','local','both']){
    for(const f of [parent,local])fs.rmSync(path.dirname(f),{recursive:true,force:true});
-   if(['ancestor','both'].includes(placement)){put(parent,'export interface RequestInit { parentOnly: string }');put(path.join(path.dirname(parent),'package.json'),JSON.stringify({name:'undici-types',version:'0.0.0',types:'index.d.ts'}));}
-   if(['local','both'].includes(placement)){put(local,'export interface RequestInit { localOnly: string }');put(path.join(path.dirname(local),'package.json'),JSON.stringify({name:'undici-types',version:'0.0.1',types:'index.d.ts'}));}
+   if(['ancestor','both'].includes(placement)){put(parent,parentText);put(path.join(path.dirname(parent),'package.json'),JSON.stringify({name:'undici-types',version:'0.0.0',types:'index.d.ts'}));}
+   if(['local','both'].includes(placement)){put(local,localText);put(path.join(path.dirname(local),'package.json'),JSON.stringify({name:'undici-types',version:'0.0.1',types:'index.d.ts'}));}
    for(const mode of ['cts','mts']){
     const source=path.join(app,'test.'+mode);
     const program=ts.createProgram([source],opts);
     const diagnostics=ts.getPreEmitDiagnostics(program);
     if(diagnostics.some(d=>d.code!==2353||!d.file||canonical(d.file.fileName)!==canonical(source)))throw Error(JSON.stringify(diagnostics.map(d=>d.code)));
     const rejected=diagnostics.map(d=>d.file.getLineAndCharacterOfPosition(d.start).line+1).sort((a,b)=>a-b);
-    const fileNames=program.getSourceFiles().map(f=>canonical(f.fileName));
-    const hasParent=fs.existsSync(parent)&&fileNames.includes(canonical(parent)),hasLocal=fs.existsSync(local)&&fileNames.includes(canonical(local));
+    const admitted=program.getSourceFiles();
+    // Unique controlled declaration text identifies the loaded fixture without relying on path spelling.
+    const parentFiles=admitted.filter(f=>f.text===parentText),localFiles=admitted.filter(f=>f.text===localText);
+    const hasParent=parentFiles.length>0,hasLocal=localFiles.length>0;
     const expectedParent=placement==='ancestor'||(variant==='original'&&placement==='both');
     const expectedLocal=placement==='local'||placement==='both';
-    if(hasParent!==expectedParent||hasLocal!==expectedLocal||JSON.stringify(rejected)!==JSON.stringify([...(expectedParent?[]:[2]),...(expectedLocal?[]:[3])]))throw Error(JSON.stringify({variant,placement,mode,rejected,hasParent,hasLocal}));
+    if(hasParent!==expectedParent||hasLocal!==expectedLocal||JSON.stringify(rejected)!==JSON.stringify([...(expectedParent?[]:[2]),...(expectedLocal?[]:[3])]))throw Error(JSON.stringify({variant,placement,mode,rejected,hasParent,hasLocal,
+     peerFiles:admitted.filter(f=>f.fileName.includes('undici-types')).map(f=>({name:f.fileName,sha256:sha(f.text)})),
+     expectedParentPath:parent,expectedLocalPath:local}));
     cases.push({variant,placement,mode,parent_loaded:hasParent,local_loaded:hasLocal,parent_accepted:!rejected.includes(2),local_accepted:!rejected.includes(3),standard_accepted:!rejected.includes(4)});
    }
   }
