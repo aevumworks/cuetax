@@ -7,7 +7,28 @@ const put=(f,s)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSyn
 const results={};
 function run(name,want){
  const p=cp.spawnSync(process.execPath,[path.join(__dirname,"source-origin.cjs"),compiler,path.join(app,"tsconfig.json")],{encoding:"utf8",timeout:30000,maxBuffer:16*1024*1024});
- assert.equal(p.status,want,JSON.stringify({name,status:p.status,stderr:p.stderr}));
+ if(p.status!==want){
+  // Keep diagnostic content narrow, even if runner-global packages leaked into
+  // the synthetic project. Only relative paths under our controlled fixture
+  // or compiler directory are emitted, never unrelated external paths.
+  const r=p.stdout?JSON.parse(p.stdout):null;
+  const {capture,relative}=require("./source-origin.cjs");
+  const observed=[];
+  if(r)capture(compiler,path.join(app,"tsconfig.json"),x=>{
+   const fixturePath=relative(fs.realpathSync(root),x.physical);
+   const compilerPath=relative(fs.realpathSync(compiler),x.physical);
+   observed.push({location:fixturePath?"fixture":compilerPath?"compiler":"other",
+      relative_path:fixturePath??compilerPath??null,basename:path.basename(x.physical),
+      defaultLibrary:x.defaultLibrary,inCompilerLib:x.inCompilerLib});
+  });
+  throw Error(JSON.stringify({name,status:p.status,want,stderr:p.stderr,
+      summary:r?{source_count:r.source_count,admitted_count:r.admitted_count,
+        external_count:r.external_count,external_declarations:r.external_declaration_count,
+        external_default_libraries:r.external_default_library_count,
+        external_within_compiler_lib:r.external_within_compiler_lib_count,
+        diagnostics:r.diagnostics,admitted_project:r.sources.filter(x=>x.origin==="project").length}:null,
+      external:observed.slice(0,20)}));
+ }
  const r=JSON.parse(p.stdout);assert.equal(r.source_count,r.admitted_count+r.external_count);
  assert(!p.stdout.includes(root));assert(r.sources.every(x=>/^[a-f0-9]{64}$/.test(x.source_text_sha256)));
  results[name]={exit:p.status,external:name==="physical_link_outside"?r.external_count>0:r.external_count,external_declarations:name==="physical_link_outside"?r.external_declaration_count>0:r.external_declaration_count,
@@ -35,6 +56,10 @@ try{
  fs.rmSync(local,{recursive:true});fs.symlinkSync(outside,local,process.platform==="win32"?"junction":"dir");
  const linked=run("physical_link_outside",1);assert(linked.external_count>=1);assert(!results.physical_link_outside.project_type_loaded);
  fs.rmSync(local,{recursive:true,force:true});
+ put(path.join(app,"test.cts"),"const n: number = 1;\n");
+ put(path.join(app,"tsconfig.json"),JSON.stringify({compilerOptions:{strict:true,skipLibCheck:true,target:"ES5",ignoreDeprecations:"6.0",types:[]},files:["test.cts"]}));
+ const low=run("legacy_default_library",0);
+ assert(low.sources.some(s=>s.origin==="compiler_lib"&&s.path==="lib.d.ts"));
  const wrong=cp.spawnSync(process.execPath,[path.join(__dirname,"source-origin.cjs"),compiler,path.join(app,"missing.json")],{encoding:"utf8",timeout:30000});
  assert.equal(wrong.status,2);
  console.log(JSON.stringify({cases:results,missing_config_exit:2,checks:Object.keys(results).length+1},null,2));

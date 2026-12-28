@@ -5,7 +5,7 @@ function relative(root,child){
  const p=path.relative(root,child);
  return p&&p!==".."&&!p.startsWith(".."+path.sep)&&!path.isAbsolute(p)?p.split(path.sep).join("/"):null;
 }
-function capture(compilerPackage,config){
+function capture(compilerPackage,config,observeExternal){
  const compilerRoot=fs.realpathSync(compilerPackage),lib=fs.realpathSync(path.join(compilerRoot,"lib"));
  const ts=require(path.join(lib,"typescript.js"));
  const cfg=fs.realpathSync(config),project=path.dirname(cfg);
@@ -21,9 +21,15 @@ function capture(compilerPackage,config){
   const physical=fs.realpathSync(s.fileName);
   const local=relative(project,physical),compilerLib=relative(lib,physical);
   let origin,rel;
-  if(compilerLib&&program.isSourceFileDefaultLibrary(s)&&/^lib\..+\.d\.ts$/.test(compilerLib)){origin="compiler_lib";rel=compilerLib;}
+  const defaultLibrary=program.isSourceFileDefaultLibrary(s);
+  if(compilerLib&&defaultLibrary&&/^lib(?:\..+)?\.d\.ts$/.test(compilerLib)){origin="compiler_lib";rel=compilerLib;}
   else if(local){origin="project";rel=local;}
-  else{outside.push({declaration:s.isDeclarationFile});continue;}
+  else{
+   outside.push({declaration:s.isDeclarationFile,defaultLibrary,inCompilerLib:!!compilerLib});
+   // Optional internal observer for locally generated fixtures only; CLI never emits external paths.
+   if(observeExternal)observeExternal({physical,logical:s.fileName,defaultLibrary,inCompilerLib:!!compilerLib});
+   continue;
+  }
   const key=origin+":"+rel;if(seen.has(key))throw Error("ambiguous source identity");seen.add(key);
   admitted.push({origin,path:rel,source_text_sha256:digest(s.text),declaration:s.isDeclarationFile});
  }
@@ -32,6 +38,8 @@ function capture(compilerPackage,config){
  const diagnostics=Object.entries(codes).map(([code,count])=>({code:Number(code),count})).sort((a,b)=>a.code-b.code);
  return {typescript:ts.version,source_count:sources.length,admitted_count:admitted.length,
          external_count:outside.length,external_declaration_count:outside.filter(x=>x.declaration).length,
+         external_default_library_count:outside.filter(x=>x.defaultLibrary).length,
+         external_within_compiler_lib_count:outside.filter(x=>x.inCompilerLib).length,
          diagnostics,accepted:outside.length===0&&diagnostics.length===0,sources:admitted,
          scope:"selected program source text and physical file origin; not complete compiler input, sandbox or build"};
 }

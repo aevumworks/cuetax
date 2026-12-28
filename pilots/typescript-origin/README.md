@@ -87,3 +87,13 @@ physical-path proof. It replaces the path comparison that failed on
 Windows while retaining every type-acceptance assertion. The separate
 source-origin CLI continues to evaluate physical paths, including a
 symlink/junction control.
+
+An ES5-target default-library control also distinguishes `lib.d.ts`
+from the `lib.*.d.ts` naming pattern. The earlier receipt refused
+the actual compiler's own default `lib.d.ts` with zero TS diagnostics;
+the corrected policy still requires both the physical compiler lib
+root and TypeScript's default-library classification. The current
+eight CLI controls cover this case. External default-library and
+external-within-compiler-lib counts are separately reported, so a
+rejected clean project can be diagnosed without disclosing paths.
+The Windows clean-project failure is not yet qualified.

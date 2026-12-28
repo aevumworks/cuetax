@@ -52,8 +52,16 @@
       "diagnostics": [],
       "accepted": false,
       "project_type_loaded": false
+    },
+    "legacy_default_library": {
+      "exit": 0,
+      "external": 0,
+      "external_declarations": 0,
+      "diagnostics": [],
+      "accepted": true,
+      "project_type_loaded": false
     }
   },
   "missing_config_exit": 2,
-  "checks": 7
+  "checks": 8
 }
