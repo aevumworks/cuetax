@@ -1,0 +1,54 @@
+{
+  "adaptive": {
+    "input": 4096,
+    "memory": 49152
+  },
+  "budget": {
+    "input": 98304,
+    "memory": 49152
+  },
+  "cases": [
+    {
+      "candidate_bytes": 50200,
+      "fits": false,
+      "headroom": 4969,
+      "limit": 49152,
+      "previous_bytes": 44183
+    },
+    {
+      "candidate_bytes": 55168,
+      "fits": false,
+      "headroom": 1,
+      "limit": 49152,
+      "previous_bytes": 49151
+    },
+    {
+      "candidate_bytes": 55169,
+      "fits": false,
+      "headroom": 0,
+      "limit": 49152,
+      "previous_bytes": 49152
+    },
+    {
+      "candidate_bytes": 55170,
+      "fits": true,
+      "headroom": 24576,
+      "limit": 73729,
+      "previous_bytes": 49153
+    },
+    {
+      "candidate_bytes": 196017,
+      "fits": true,
+      "headroom": 10000,
+      "limit": 200000,
+      "previous_bytes": 190000
+    },
+    {
+      "candidate_bytes": 206017,
+      "fits": false,
+      "headroom": 0,
+      "limit": 200000,
+      "previous_bytes": 200000
+    }
+  ]
+}

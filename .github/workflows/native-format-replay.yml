@@ -97,3 +97,7 @@ jobs:
           python -S -B -m unittest discover -s pilots/typescript-origin -v
           node pilots/typescript-origin/compare-replay.cjs .type-origin/ts/package python > observed-ts-compare.json
           python -c "import json;assert json.load(open('observed-ts-compare.json'))==json.load(open('pilots/typescript-origin/compare-observed.json'))"
+      - name: Require exact memory candidate byte-budget trial
+        run: |
+          python -S -B pilots/memory-candidate-budget/try_review.py > observed-memory-candidate.json
+          python -c "import json;assert json.load(open('observed-memory-candidate.json', encoding='utf-8-sig'))==json.load(open('pilots/memory-candidate-budget/observed.json'))"

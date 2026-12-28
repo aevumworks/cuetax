@@ -1,0 +1,35 @@
+{
+  "cases": {
+    "bounded_select_compact": {
+      "exit": 0,
+      "selected": "compact"
+    },
+    "candidate_substitution": {
+      "exit": 2,
+      "selected": null
+    },
+    "full_fits": {
+      "exit": 0,
+      "selected": "full"
+    },
+    "no_approved_fit": {
+      "exit": 1,
+      "selected": null
+    },
+    "no_automatic_unchanged_fallback": {
+      "exit": 1,
+      "selected": null
+    },
+    "unchanged_explicit": {
+      "exit": 0,
+      "selected": "unchanged"
+    },
+    "wrong_pin": {
+      "exit": 2,
+      "selected": null
+    }
+  },
+  "checks": 7,
+  "prior_bytes": 44183,
+  "unchanged_inputs": true
+}
