@@ -64,3 +64,32 @@ guard, proactively stop tool use, or imply an upstream fix.
 ```sh
 node pilots/read-progress/linger-guard-replay.mjs pinned-pi-mcp.mjs
 ```
+
+## Admit bounded local snapshot reads before returning bytes
+
+[ApprovedReader](reader.py) is an optional scoped reference adapter
+for one independently approved, immutable byte snapshot. Its receiver-owned
+state is separate from conversational history. It refuses reads outside the
+approved range, excessive admitted calls, returned-byte budget, or consecutive
+zero-gain budget *before* returning more bytes. A distinct request budget
+returns a terminal signal even when requests keep being refused. The outer
+runner must actually stop on that signal; this class does not stop model
+inferences and is not a shell guard or Linger integration.
+
+The actual local snapshot replay demonstrates: four useful pages fully cover
+the range; micro-progress is limited to eight accepted bytes and the request
+cap triggers after twelve requests; three repeated page requests are admitted,
+the fourth refused, and later new pages still recover; two 256-byte reads
+exhaust a 512-byte return cap; outside-range reads never return data.
+No model, network, live files or command execution.
+
+```sh
+python -S -B pilots/read-progress/admission-replay.py
+```
+
+This adapter has a different plan from the read-only receipt: add
+`max_total_return_bytes` and `max_requests` to the existing source/coverage
+contract. Supply bytes from an already authorized immutable snapshot and
+verify the plan hash independently. Keep the same instance through
+context compaction; do not reset budget counters on prompts or retries.
+The byte budget is not a token meter or an account-level spending limit.

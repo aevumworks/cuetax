@@ -34,6 +34,8 @@ jobs:
         run: |
           python -S -B pilots/read-progress/replay.py > observed-read-progress.json
           cmp observed-read-progress.json pilots/read-progress/observed.json
+          python -S -B pilots/read-progress/admission-replay.py > observed-read-admission.json
+          cmp observed-read-admission.json pilots/read-progress/admission-observed.json
           curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/d4a41984ce984932e767746e417cb43b219ecc14/apps/computer/tools/pi-mcp.mjs -o pinned-pi-mcp.mjs
           node pilots/read-progress/linger-guard-replay.mjs pinned-pi-mcp.mjs > observed-linger-read-guard.json
           cmp observed-linger-read-guard.json pilots/read-progress/linger-guard-observed.json
