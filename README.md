@@ -50,9 +50,9 @@ python -B verify_pilots.py
 
 The runner discovers each directory containing Python pilot tests and
 runs it in a separate process, avoiding import-name collisions.
-The [reviewed exact roster](pilot-test-roster.json) includes 131
-explicitly reviewed test identities, including the two new tool-roster
-controls. It requires each approved identity to actually start
+The [reviewed exact roster](pilot-test-roster.json) includes 133
+explicitly reviewed test identities, including the four tool-roster and
+declaration controls. It requires each approved identity to actually start
 once and finish with a successful outcome. Missing, repeated or expected
 failure events cannot be replaced by unrelated passing tests with the
 same count. A new test or pilot requires reviewed additions to the exact

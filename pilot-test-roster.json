@@ -163,6 +163,8 @@
     "test_review.Tests.test_owner_content_and_invalid_paths"
   ],
   "pilots/tool-roster-budget": [
+    "test_declaration.DeclarationTests.test_name_roster_not_declaration_identity",
+    "test_declaration.DeclarationTests.test_pin_duplicate_exact_number_and_cli",
     "test_receipt.ToolRosterTests.test_invalid_contract_and_unsupported_wire",
     "test_receipt.ToolRosterTests.test_mandatory_atomic_and_order"
   ],

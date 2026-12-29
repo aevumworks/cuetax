@@ -88,3 +88,46 @@ python -O -S -B pilots/tool-roster-budget/priority_exhaustive.py
 ```
 
 [Observed exact counts](priority-observed.json).
+
+## A matching roster still does not prove matching tool payloads
+
+The selected tool names and count are unchanged in fourteen additional
+actual sync/async mock requests (seven paired cases). The independent
+approved declaration list binds every selected name to its full wire
+description, parameter and response declaration, rather than relying
+on the roster alone.
+
+| Actual wire control | Name roster | Full declaration receipt |
+| --- | --- | --- |
+| Exact approved declarations | match | match |
+| Separate wrappers merged by SDK | match | match |
+| Two parameter schemas swapped | match | different |
+| Description changed | match | different |
+| Legacy typed schema instead of raw JSON schema | match | different |
+| Response schema removed | match | different |
+| Adjacent integer constraint 9007199254740993 → 9007199254740992 | match | different |
+
+This is an exact structural comparison of the actual SDK's raw wire
+representation, not a claim that two different schema representations
+have different model semantics. Numeric comparison uses bounded exact
+integer/decimal parsing without floating-point collapse, preserves
+array order and ignores object member order. Numeric JSON integer and
+decimal types remain distinct. Duplicate decoded members anywhere in
+the captured JSON are unavailable. All tool fields participate, even
+fields outside description/parameters/response; differences are
+reported as counts rather than tool names or contents.
+
+Independently retain both the roster contract and the exact selected
+wire declaration array (in selected order). For the SDK tested here,
+the captured raw keys include `parameters_json_schema` and
+`response_json_schema`; the receipt does not translate key names
+across providers or infer defaults.
+
+```sh
+python -S -B pilots/tool-roster-budget/declaration_receipt.py roster.json approved-declarations.json captured.json \
+  --require-roster-sha256 ROSTER_PIN --require-declaration-sha256 DECLARATION_PIN
+python -B pilots/tool-roster-budget/declaration_replay.py
+```
+
+[Native observations](declaration-observed.json). A matching receipt
+does not authorize dispatch or verify callable behavior.

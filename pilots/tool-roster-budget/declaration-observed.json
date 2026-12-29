@@ -1,0 +1,141 @@
+{
+  "actual_mock_requests": 14,
+  "httpx2": "2.18.2",
+  "network_requests": 0,
+  "rows": [
+    {
+      "case": "exact",
+      "receipt": {
+        "changed_declarations": 0,
+        "changed_fields": {
+          "description": 0,
+          "other": 0,
+          "parameters": 0,
+          "response": 0
+        },
+        "declaration_contract_sha256": "3e42f941c0bc65003470f7b659b99a177fb5359e1b85dee5d1d5619cb286a952",
+        "declaration_count": 2,
+        "dispatch_authorized": false,
+        "matched": true,
+        "roster_contract_sha256": "d34c6fbb470d56cf85fb769c513ecc0a12708d3734ef451d6fb836699f2fb789",
+        "roster_matches": true,
+        "scope": "exact selected wire declarations; not schema semantic equivalence or tool execution"
+      }
+    },
+    {
+      "case": "split",
+      "receipt": {
+        "changed_declarations": 0,
+        "changed_fields": {
+          "description": 0,
+          "other": 0,
+          "parameters": 0,
+          "response": 0
+        },
+        "declaration_contract_sha256": "3e42f941c0bc65003470f7b659b99a177fb5359e1b85dee5d1d5619cb286a952",
+        "declaration_count": 2,
+        "dispatch_authorized": false,
+        "matched": true,
+        "roster_contract_sha256": "d34c6fbb470d56cf85fb769c513ecc0a12708d3734ef451d6fb836699f2fb789",
+        "roster_matches": true,
+        "scope": "exact selected wire declarations; not schema semantic equivalence or tool execution"
+      }
+    },
+    {
+      "case": "swapped_schemas",
+      "receipt": {
+        "changed_declarations": 2,
+        "changed_fields": {
+          "description": 0,
+          "other": 0,
+          "parameters": 2,
+          "response": 0
+        },
+        "declaration_contract_sha256": "3e42f941c0bc65003470f7b659b99a177fb5359e1b85dee5d1d5619cb286a952",
+        "declaration_count": 2,
+        "dispatch_authorized": false,
+        "matched": false,
+        "roster_contract_sha256": "d34c6fbb470d56cf85fb769c513ecc0a12708d3734ef451d6fb836699f2fb789",
+        "roster_matches": true,
+        "scope": "exact selected wire declarations; not schema semantic equivalence or tool execution"
+      }
+    },
+    {
+      "case": "description_changed",
+      "receipt": {
+        "changed_declarations": 1,
+        "changed_fields": {
+          "description": 1,
+          "other": 0,
+          "parameters": 0,
+          "response": 0
+        },
+        "declaration_contract_sha256": "3e42f941c0bc65003470f7b659b99a177fb5359e1b85dee5d1d5619cb286a952",
+        "declaration_count": 2,
+        "dispatch_authorized": false,
+        "matched": false,
+        "roster_contract_sha256": "d34c6fbb470d56cf85fb769c513ecc0a12708d3734ef451d6fb836699f2fb789",
+        "roster_matches": true,
+        "scope": "exact selected wire declarations; not schema semantic equivalence or tool execution"
+      }
+    },
+    {
+      "case": "legacy_representation",
+      "receipt": {
+        "changed_declarations": 1,
+        "changed_fields": {
+          "description": 0,
+          "other": 0,
+          "parameters": 2,
+          "response": 0
+        },
+        "declaration_contract_sha256": "3e42f941c0bc65003470f7b659b99a177fb5359e1b85dee5d1d5619cb286a952",
+        "declaration_count": 2,
+        "dispatch_authorized": false,
+        "matched": false,
+        "roster_contract_sha256": "d34c6fbb470d56cf85fb769c513ecc0a12708d3734ef451d6fb836699f2fb789",
+        "roster_matches": true,
+        "scope": "exact selected wire declarations; not schema semantic equivalence or tool execution"
+      }
+    },
+    {
+      "case": "response_removed",
+      "receipt": {
+        "changed_declarations": 1,
+        "changed_fields": {
+          "description": 0,
+          "other": 0,
+          "parameters": 0,
+          "response": 1
+        },
+        "declaration_contract_sha256": "3e42f941c0bc65003470f7b659b99a177fb5359e1b85dee5d1d5619cb286a952",
+        "declaration_count": 2,
+        "dispatch_authorized": false,
+        "matched": false,
+        "roster_contract_sha256": "d34c6fbb470d56cf85fb769c513ecc0a12708d3734ef451d6fb836699f2fb789",
+        "roster_matches": true,
+        "scope": "exact selected wire declarations; not schema semantic equivalence or tool execution"
+      }
+    },
+    {
+      "case": "adjacent_large_integer",
+      "receipt": {
+        "changed_declarations": 1,
+        "changed_fields": {
+          "description": 0,
+          "other": 0,
+          "parameters": 1,
+          "response": 0
+        },
+        "declaration_contract_sha256": "3e42f941c0bc65003470f7b659b99a177fb5359e1b85dee5d1d5619cb286a952",
+        "declaration_count": 2,
+        "dispatch_authorized": false,
+        "matched": false,
+        "roster_contract_sha256": "d34c6fbb470d56cf85fb769c513ecc0a12708d3734ef451d6fb836699f2fb789",
+        "roster_matches": true,
+        "scope": "exact selected wire declarations; not schema semantic equivalence or tool execution"
+      }
+    }
+  ],
+  "sdk": "3.12.0"
+}
