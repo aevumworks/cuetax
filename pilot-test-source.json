@@ -186,6 +186,11 @@
       "size": 4000
     },
     {
+      "path": "pilots/release-context/test_protected_tree_receipt.py",
+      "sha256": "31aa8883f9d5ce31892ced5966fa01fbbc27b2ceed90ae2e4074dab5d0959d4e",
+      "size": 4190
+    },
+    {
       "path": "pilots/release-context/test_replay.py",
       "sha256": "6d08ca82704e0d950eb8e215c7e7948fcfa93649a66b20ae73204c6305c42791",
       "size": 1134
