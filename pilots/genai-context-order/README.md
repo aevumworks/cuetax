@@ -172,3 +172,66 @@ history, not an assertion that all application histories should be
 append-only. Summarization, truncation or a legitimate changed history
 needs a separate approval. The witness is neither encryption nor proof
 of request chronology, authorization, completeness, or tool settlement.
+
+## Flat memory imports: order and depth limits interact
+
+Gemini CLI [#31137](https://github.com/google-gemini/gemini-cli/issues/31137)
+and [#31138](https://github.com/google-gemini/gemini-cli/pull/31138) address
+reverse first-encounter order in flat memory imports. A different older
+[depth-limit proposal #28976](https://github.com/google-gemini/gemini-cli/pull/28976)
+addressed the missing recursion guard. The native calibration here tests
+the interaction of these two small changes rather than duplicating either PR.
+
+At exact source revision
+[65067659](https://github.com/google-gemini/gemini-cli/tree/65067659da4db7a7f354379b7aa118b3cf2b749a),
+three complete TypeScript files are hash-checked and compiled with Node's
+type stripping. Real local synthetic Markdown fixtures are read by the
+actual flat import function. No Gemini model, API, account, or user files.
+Original output, a forward-order control, a forward-order-plus-depth
+control, and an experimental shallower-visit control are compared.
+The controls are minimal local transformations, not claims of exact
+upstream PR revisions.
+
+Consider a diamond graph: root imports deep, then shared. Deep imports
+middle, middle imports shared, shared imports leaf. With maxDepth=3, the
+first path to shared consumes all the depth allowance. A naive
+"already visited" set then skips the later direct import, so leaf goes
+missing despite being reachable at depth 2. Emission deduplication and
+traversal state are different: the experimental control emits each file
+once but re-explores a previously seen node only at a strictly shallower
+depth, retaining ordinary code-region and path admission checks. The bound here
+concerns emitted context membership, not the number of file reads or
+filesystem permissions.
+
+Across four graphs (two diamond orders, a cycle, a simple ordered list)
+and five depth limits, 80 actual function invocations give the following
+**reachable-set** results:
+
+| Path | Exact bounded membership |
+| --- | ---: |
+| Original | 17/20 |
+| Source order only | 17/20 |
+| Source order + naive depth guard | 18/20 |
+| Shallower revisit control | 20/20 |
+
+The original also reverses the simple source order even when membership
+matches. The independent Python receipt uses shortest-distance BFS,
+not the candidate traversal. An optional independently approved exact
+order can be required, without claiming which instruction a model
+will obey. Its exhaustive test checks all 512 three-node directed
+graphs at depth 0 through 3 (2,048 controls, including cycles).
+
+```sh
+node pilots/genai-context-order/flat_import_native.mjs /path/to/pinned/source/utils
+python -S -B pilots/genai-context-order/flat_import_receipt.py approved.json observed.json --require-graph-sha256 PIN
+python -S -B -m unittest discover -s pilots/genai-context-order -p test_flat_import_receipt.py
+```
+
+The contract contains `root`, `max_depth`, `edges` (document IDs to
+declared import IDs), and `approved_order` (null for membership only,
+or an independent exact order). The observation is an object containing
+`order`, the structured observed document IDs. Do not derive the
+approved graph from the observed output. Exit 0 match, 1 mismatch,
+2 unavailable. It does not attest file bytes, access permissions or
+model semantics, and does not authorize dispatch. [Recorded native
+evidence](flat-import-observed.json). No new upstream issue or PR.

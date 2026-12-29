@@ -43,7 +43,12 @@
     "test_context_receipt.ContextTests.test_cli_pinned_read_only_counts",
     "test_context_receipt.ContextTests.test_json_types_and_lexical_numbers",
     "test_context_receipt.ContextTests.test_order_and_boundaries",
-    "test_context_receipt.ContextTests.test_refuse_bad_json_and_scope"
+    "test_context_receipt.ContextTests.test_refuse_bad_json_and_scope",
+    "test_flat_import_receipt.FlatImportTests.test_cli_independent_pin_and_order",
+    "test_flat_import_receipt.FlatImportTests.test_diamond_depth_order_and_duplicate",
+    "test_flat_import_receipt.FlatImportTests.test_exhaustive_small_cyclic_graphs",
+    "test_flat_import_receipt.FlatImportTests.test_invalid_graph_or_order",
+    "test_flat_import_receipt.FlatImportTests.test_native_recorded_graph_calibration"
   ],
   "pilots/go-command-scope": [
     "test_audit.GoScopeTests.test_nested_module_and_same_module_control"
