@@ -1,0 +1,35 @@
+name: Native patterned map schema
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pattern_map_*.py'
+      - 'test_pattern_map_schema.py'
+      - 'pattern-map-*-observed.json'
+      - '.github/workflows/pattern-map.yml'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        include:
+          - pydantic: '2.13.4'
+            report: '2134'
+          - pydantic: '2.14.4'
+            report: '2144'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_pattern_map_schema
+      - run: |
+          python -m pip install "pydantic==${{ matrix.pydantic }}" jsonschema==4.26.0
+          python -B pattern_map_replay.py > /tmp/observed.json
+          cmp /tmp/observed.json "pattern-map-${{ matrix.report }}-observed.json"

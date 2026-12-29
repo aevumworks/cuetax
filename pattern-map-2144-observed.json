@@ -1,0 +1,9 @@
+{
+  "cases": 3906,
+  "closed_mismatch": 0,
+  "generated_false_accept": 2083,
+  "generated_mismatch": 2083,
+  "jsonschema": "4.26.0",
+  "pydantic": "2.14.4",
+  "runtime_mismatch": 0
+}
