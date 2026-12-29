@@ -231,6 +231,12 @@ jobs:
       - run: |
           python -B pilots/schema-format/sdk_alias_mutation_replay.py > actual-alias.json
           python -c "import json; assert json.load(open('actual-alias.json')) == json.load(open('pilots/schema-format/observed-sdk-alias-${{ matrix.observed }}.json'))"
+      - name: Require native nullable schema semantic receipt
+        run: |
+          python -B pilots/schema-format/schema_semantic_probe_checks.py
+          python -B -O pilots/schema-format/schema_semantic_probe_checks.py
+          python -B pilots/schema-format/sdk_nullable_semantic_replay.py > actual-nullable.json
+          python -c "import json; assert json.load(open('actual-nullable.json')) == json.load(open('pilots/schema-format/observed-sdk-nullable-${{ matrix.observed }}.json'))"
       - name: Existing Pydantic v2 generated-schema controls
         if: matrix.observed == 'v2'
         run: python -B pilots/schema-format/tool_argument_checks.py

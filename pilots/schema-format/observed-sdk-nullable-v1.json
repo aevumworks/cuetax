@@ -1,0 +1,251 @@
+{
+  "cases": [
+    {
+      "expected": true,
+      "matches": true,
+      "model_valid": true,
+      "name": "all_present",
+      "wire_valid": true
+    },
+    {
+      "expected": true,
+      "matches": false,
+      "model_valid": true,
+      "name": "note_null",
+      "wire_valid": false
+    },
+    {
+      "expected": true,
+      "matches": false,
+      "model_valid": true,
+      "name": "limit_null",
+      "wire_valid": false
+    },
+    {
+      "expected": true,
+      "matches": false,
+      "model_valid": true,
+      "name": "array_null",
+      "wire_valid": false
+    },
+    {
+      "expected": true,
+      "matches": false,
+      "model_valid": true,
+      "name": "array_item_null",
+      "wire_valid": false
+    },
+    {
+      "expected": true,
+      "matches": false,
+      "model_valid": true,
+      "name": "child_null",
+      "wire_valid": false
+    },
+    {
+      "expected": true,
+      "matches": false,
+      "model_valid": true,
+      "name": "nested_label_null",
+      "wire_valid": false
+    },
+    {
+      "expected": true,
+      "matches": false,
+      "model_valid": true,
+      "name": "all_null",
+      "wire_valid": false
+    },
+    {
+      "expected": false,
+      "matches": true,
+      "model_valid": false,
+      "name": "missing_note",
+      "wire_valid": false
+    },
+    {
+      "expected": false,
+      "matches": true,
+      "model_valid": false,
+      "name": "wrong_note_type",
+      "wire_valid": false
+    },
+    {
+      "expected": false,
+      "matches": true,
+      "model_valid": false,
+      "name": "wrong_limit_type",
+      "wire_valid": false
+    },
+    {
+      "expected": false,
+      "matches": true,
+      "model_valid": false,
+      "name": "wrong_array_item_type",
+      "wire_valid": false
+    },
+    {
+      "expected": false,
+      "matches": true,
+      "model_valid": false,
+      "name": "wrong_nested_type",
+      "wire_valid": false
+    },
+    {
+      "expected": false,
+      "matches": true,
+      "model_valid": true,
+      "name": "wrong_extra",
+      "wire_valid": false
+    }
+  ],
+  "matches": 7,
+  "receipt": {
+    "approved_probe_sha256": "e450813cb9981a86b4ef7332d7fae2624268c15da74902c42e7d39a7c555c17d",
+    "captured_schema_sha256": "18cd153b2e516b458221a95003f10e7899b77f03f4b2fb4c838dcfead104802c",
+    "matched": false,
+    "matched_count": 7,
+    "probe_count": 14,
+    "probes": [
+      {
+        "case": 1,
+        "expected_valid": true,
+        "matched": true,
+        "observed_valid": true
+      },
+      {
+        "case": 2,
+        "expected_valid": true,
+        "matched": false,
+        "observed_valid": false
+      },
+      {
+        "case": 3,
+        "expected_valid": true,
+        "matched": false,
+        "observed_valid": false
+      },
+      {
+        "case": 4,
+        "expected_valid": true,
+        "matched": false,
+        "observed_valid": false
+      },
+      {
+        "case": 5,
+        "expected_valid": true,
+        "matched": false,
+        "observed_valid": false
+      },
+      {
+        "case": 6,
+        "expected_valid": true,
+        "matched": false,
+        "observed_valid": false
+      },
+      {
+        "case": 7,
+        "expected_valid": true,
+        "matched": false,
+        "observed_valid": false
+      },
+      {
+        "case": 8,
+        "expected_valid": true,
+        "matched": false,
+        "observed_valid": false
+      },
+      {
+        "case": 9,
+        "expected_valid": false,
+        "matched": true,
+        "observed_valid": false
+      },
+      {
+        "case": 10,
+        "expected_valid": false,
+        "matched": true,
+        "observed_valid": false
+      },
+      {
+        "case": 11,
+        "expected_valid": false,
+        "matched": true,
+        "observed_valid": false
+      },
+      {
+        "case": 12,
+        "expected_valid": false,
+        "matched": true,
+        "observed_valid": false
+      },
+      {
+        "case": 13,
+        "expected_valid": false,
+        "matched": true,
+        "observed_valid": false
+      },
+      {
+        "case": 14,
+        "expected_valid": false,
+        "matched": true,
+        "observed_valid": false
+      }
+    ],
+    "schema_projection": "legacy_definitions_alias_local_subset",
+    "scope": "finite local schema probe verdicts only; not schema equivalence or provider enforcement"
+  },
+  "schema": {
+    "additionalProperties": false,
+    "definitions": {
+      "Child": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "title": "Child",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "child": {
+        "$ref": "#/definitions/Child"
+      },
+      "labels": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Labels",
+        "type": "array"
+      },
+      "limit": {
+        "title": "Limit",
+        "type": "integer"
+      },
+      "note": {
+        "title": "Note",
+        "type": "string"
+      }
+    },
+    "required": [
+      "note",
+      "limit",
+      "labels",
+      "child"
+    ],
+    "title": "Fixture",
+    "type": "object"
+  },
+  "versions": {
+    "httpx2": "2.18.2",
+    "jsonschema": "4.26.0",
+    "openai": "3.76.1",
+    "pydantic": "1.10.26"
+  }
+}

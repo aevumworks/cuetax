@@ -690,3 +690,66 @@ python -B pilots/schema-format/sdk_alias_mutation_replay.py
 [Observed v1](observed-sdk-alias-v1.json) ·
 [Observed v2](observed-sdk-alias-v2.json).
 Only fictional model IDs, configuration and mock HTTP are used.
+
+## A valid strict-schema request can reject explicitly approved nulls
+
+The existing [OpenAI Python issue #4576](https://github.com/openai/openai-python/issues/4576)
+reports nullable fields losing their null branch with Pydantic v1. This
+is an independent consumer-side semantic probe, not a new upstream fix.
+An actual OpenAI 3.76.1 `responses.parse` request with the same authored
+model is captured on a fictional local MockTransport. The request stops
+there, before any provider response. The typed model accepts explicit
+null in each declared nullable field; the emitted schema can differ.
+
+| Native Pydantic version | Local captured-schema verdicts matching 14 independent cases |
+| --- | ---: |
+| 1.10.26 | 7/14 |
+| 2.14.4 | 14/14 |
+
+The independent cases specify eight valid object instances (ordinary
+values, explicit nulls at nullable scalar, array, array item, child
+and nested-label positions, or all null) and six distinct invalid
+instances (missing required field, wrong value types, extra field).
+In v1 all seven valid null-containing controls were rejected locally
+by the captured schema; both versions reject all six invalid controls.
+This compares the explicitly approved strict response contract, not
+every permissive default of model validation. No provider enforcement
+or general version compatibility claim.
+
+### Independently qualify an approved finite roster
+
+Save the actual captured root JSON schema, not a declaration copied
+from the intended model. Separately write a positive/negative probe
+roster, with explicit expected booleans and object instances, and
+retain its SHA-256 before comparing the wire schema.
+
+```sh
+python -m pip install jsonschema==4.26.0
+python -B pilots/schema-format/schema_semantic_probe_receipt.py captured-schema.json pilots/schema-format/nullable-probes.json --require-probe-sha256 e450813cb9981a86b4ef7332d7fae2624268c15da74902c42e7d39a7c555c17d
+```
+
+The included probe file is for the fictional model in this study only.
+The receipt requires at least one positive and one negative case, up to
+64 unique object probes, strict bounded JSON, an exact approved roster
+pin, and the existing offline exact validator's restricted local schema
+subset. It recognizes the observed legacy root `definitions` spelling,
+projecting only simple bare local references into `$defs`. Mixed dialects,
+reference siblings, chained/recursive, remote or missing references and
+unknown schema keywords are refused rather than fetched or inferred.
+That is not a general Draft-07-to-2020 translation. The receipt reports
+case indices and verdicts, source digests and match counts without probe
+values. Finite matching probes are not proof of full schema equivalence,
+provider acceptance or dispatch authorization. Exit 0 matches the roster,
+1 differs, 2 invalid/unavailable.
+
+Reproduce the actual wire experiment in separate environments:
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2 jsonschema==4.26.0 pydantic==1.10.26
+python -B pilots/schema-format/sdk_nullable_semantic_replay.py
+python -B pilots/schema-format/schema_semantic_probe_checks.py
+# Repeat with pydantic==2.14.4 in a separate environment.
+```
+
+[Native v1 receipt](observed-sdk-nullable-v1.json) ·
+[Native v2 receipt](observed-sdk-nullable-v2.json).
