@@ -348,6 +348,8 @@ and different final fence states for byte-identical text delivered in
 different chunks. Eight synthetic partitions, independent expected
 decisions, no model calls or duplicate upstream PR.
 
+[Session compaction revision cut](pilots/session-compaction/README.md#a-current-revision-is-stronger-evidence-than-unchanged-history-text): native SQLite/Agents SDK controls show that identical history contents can conceal renewed row identities. A separate transactional revision gate preserves the current generation.
+
 [Session compaction cadence and request-item budget](pilots/session-compaction/README.md):
 eight native Agents SDK offline traces show that six compactions may still
 end with 70 request items; an independent cadence plus peak-count contract

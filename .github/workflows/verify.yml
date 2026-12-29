@@ -34,6 +34,9 @@ jobs:
           node pilots/session-compaction/callback-replay.mjs 0.18.0 > observed-callback-018.json
           cmp observed-callback-025.json pilots/session-compaction/callback-observed-025.json
           cmp observed-callback-018.json pilots/session-compaction/callback-observed-018.json
+          node pilots/session-compaction/revision-cut-replay.mjs > observed-revision-cut.json
+          cmp observed-revision-cut.json pilots/session-compaction/revision-cut-observed.json
+          node --test pilots/session-compaction/revision-cut.test.mjs
       - name: Require independently observed byte-read progress replay
         run: |
           python -S -B pilots/read-progress/replay.py > observed-read-progress.json

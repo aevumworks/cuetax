@@ -1,0 +1,780 @@
+[
+  {
+    "mode": "unchanged",
+    "path": "native",
+    "calls": 1,
+    "saved": true,
+    "sameContent": true,
+    "unchangedRevision": true,
+    "before": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "atResponse": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "after": {
+      "revision": 3,
+      "ids": [
+        5,
+        6,
+        7
+      ],
+      "contentSha256": "ebffd80d99974306a6bc5939acbbf8eb23de0dfd0c6c50111cd5cc36d83e9430",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        null,
+        null,
+        "compaction"
+      ]
+    },
+    "candidateSha256": "ebffd80d99974306a6bc5939acbbf8eb23de0dfd0c6c50111cd5cc36d83e9430",
+    "reportedUsage": {
+      "input": 7,
+      "output": 2,
+      "total": 9
+    },
+    "verdict": {
+      "policy": "accept_exact_candidate",
+      "matched": true,
+      "reason": "candidate_committed"
+    }
+  },
+  {
+    "mode": "unchanged",
+    "path": "revision-cas",
+    "calls": 1,
+    "saved": true,
+    "sameContent": true,
+    "unchangedRevision": true,
+    "before": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "atResponse": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "after": {
+      "revision": 2,
+      "ids": [
+        5,
+        6,
+        7
+      ],
+      "contentSha256": "e9546f6cc2cfe9ca0fe5568074cce72306dad4ac710ad9409d9f3ee9f9f27966",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "compaction"
+      ]
+    },
+    "candidateSha256": "e9546f6cc2cfe9ca0fe5568074cce72306dad4ac710ad9409d9f3ee9f9f27966",
+    "reportedUsage": {
+      "input": 7,
+      "output": 2,
+      "total": 9
+    },
+    "verdict": {
+      "policy": "accept_exact_candidate",
+      "matched": true,
+      "reason": "candidate_committed"
+    }
+  },
+  {
+    "mode": "expire",
+    "path": "native",
+    "calls": 1,
+    "saved": true,
+    "sameContent": false,
+    "unchangedRevision": false,
+    "before": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "atResponse": {
+      "revision": 2,
+      "ids": [
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "7dd3f8e31ce7ef8cd371e1ef658c6fd94df6d83caec4f52c7964886cd8dfa2e1",
+      "users": [
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "after": {
+      "revision": 4,
+      "ids": [
+        5,
+        6,
+        7
+      ],
+      "contentSha256": "ebffd80d99974306a6bc5939acbbf8eb23de0dfd0c6c50111cd5cc36d83e9430",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        null,
+        null,
+        "compaction"
+      ]
+    },
+    "candidateSha256": "ebffd80d99974306a6bc5939acbbf8eb23de0dfd0c6c50111cd5cc36d83e9430",
+    "reportedUsage": {
+      "input": 7,
+      "output": 2,
+      "total": 9
+    },
+    "verdict": {
+      "policy": "preserve_current_generation",
+      "matched": false,
+      "reason": "current_generation_changed"
+    }
+  },
+  {
+    "mode": "expire",
+    "path": "revision-cas",
+    "calls": 1,
+    "saved": false,
+    "sameContent": false,
+    "unchangedRevision": false,
+    "before": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "atResponse": {
+      "revision": 2,
+      "ids": [
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "7dd3f8e31ce7ef8cd371e1ef658c6fd94df6d83caec4f52c7964886cd8dfa2e1",
+      "users": [
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "after": {
+      "revision": 2,
+      "ids": [
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "7dd3f8e31ce7ef8cd371e1ef658c6fd94df6d83caec4f52c7964886cd8dfa2e1",
+      "users": [
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "candidateSha256": "e9546f6cc2cfe9ca0fe5568074cce72306dad4ac710ad9409d9f3ee9f9f27966",
+    "reportedUsage": {
+      "input": 7,
+      "output": 2,
+      "total": 9
+    },
+    "verdict": {
+      "policy": "preserve_current_generation",
+      "matched": true,
+      "reason": "stale_candidate_not_applied"
+    }
+  },
+  {
+    "mode": "append",
+    "path": "native",
+    "calls": 1,
+    "saved": true,
+    "sameContent": false,
+    "unchangedRevision": false,
+    "before": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "atResponse": {
+      "revision": 2,
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "contentSha256": "bcb0fc7f1ad889821903623c72c22e6f1a8161e47cf047b1150104514104642c",
+      "users": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "after": {
+      "revision": 4,
+      "ids": [
+        6,
+        7,
+        8
+      ],
+      "contentSha256": "ebffd80d99974306a6bc5939acbbf8eb23de0dfd0c6c50111cd5cc36d83e9430",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        null,
+        null,
+        "compaction"
+      ]
+    },
+    "candidateSha256": "ebffd80d99974306a6bc5939acbbf8eb23de0dfd0c6c50111cd5cc36d83e9430",
+    "reportedUsage": {
+      "input": 7,
+      "output": 2,
+      "total": 9
+    },
+    "verdict": {
+      "policy": "preserve_current_generation",
+      "matched": false,
+      "reason": "current_generation_changed"
+    }
+  },
+  {
+    "mode": "append",
+    "path": "revision-cas",
+    "calls": 1,
+    "saved": false,
+    "sameContent": false,
+    "unchangedRevision": false,
+    "before": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "atResponse": {
+      "revision": 2,
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "contentSha256": "bcb0fc7f1ad889821903623c72c22e6f1a8161e47cf047b1150104514104642c",
+      "users": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "after": {
+      "revision": 2,
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "contentSha256": "bcb0fc7f1ad889821903623c72c22e6f1a8161e47cf047b1150104514104642c",
+      "users": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "candidateSha256": "e9546f6cc2cfe9ca0fe5568074cce72306dad4ac710ad9409d9f3ee9f9f27966",
+    "reportedUsage": {
+      "input": 7,
+      "output": 2,
+      "total": 9
+    },
+    "verdict": {
+      "policy": "preserve_current_generation",
+      "matched": true,
+      "reason": "stale_candidate_not_applied"
+    }
+  },
+  {
+    "mode": "edit",
+    "path": "native",
+    "calls": 1,
+    "saved": true,
+    "sameContent": false,
+    "unchangedRevision": false,
+    "before": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "atResponse": {
+      "revision": 2,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "cdcd0f922d49b0a8f21a455007a106aa6f69500b0c5383d8c0cfc08f3d8fb816",
+      "users": [
+        "q1-edited",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "after": {
+      "revision": 4,
+      "ids": [
+        5,
+        6,
+        7
+      ],
+      "contentSha256": "ebffd80d99974306a6bc5939acbbf8eb23de0dfd0c6c50111cd5cc36d83e9430",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        null,
+        null,
+        "compaction"
+      ]
+    },
+    "candidateSha256": "ebffd80d99974306a6bc5939acbbf8eb23de0dfd0c6c50111cd5cc36d83e9430",
+    "reportedUsage": {
+      "input": 7,
+      "output": 2,
+      "total": 9
+    },
+    "verdict": {
+      "policy": "preserve_current_generation",
+      "matched": false,
+      "reason": "current_generation_changed"
+    }
+  },
+  {
+    "mode": "edit",
+    "path": "revision-cas",
+    "calls": 1,
+    "saved": false,
+    "sameContent": false,
+    "unchangedRevision": false,
+    "before": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "atResponse": {
+      "revision": 2,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "cdcd0f922d49b0a8f21a455007a106aa6f69500b0c5383d8c0cfc08f3d8fb816",
+      "users": [
+        "q1-edited",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "after": {
+      "revision": 2,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "cdcd0f922d49b0a8f21a455007a106aa6f69500b0c5383d8c0cfc08f3d8fb816",
+      "users": [
+        "q1-edited",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "candidateSha256": "e9546f6cc2cfe9ca0fe5568074cce72306dad4ac710ad9409d9f3ee9f9f27966",
+    "reportedUsage": {
+      "input": 7,
+      "output": 2,
+      "total": 9
+    },
+    "verdict": {
+      "policy": "preserve_current_generation",
+      "matched": true,
+      "reason": "stale_candidate_not_applied"
+    }
+  },
+  {
+    "mode": "equal-renewal",
+    "path": "native",
+    "calls": 1,
+    "saved": true,
+    "sameContent": true,
+    "unchangedRevision": false,
+    "before": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "atResponse": {
+      "revision": 2,
+      "ids": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "after": {
+      "revision": 4,
+      "ids": [
+        9,
+        10,
+        11
+      ],
+      "contentSha256": "ebffd80d99974306a6bc5939acbbf8eb23de0dfd0c6c50111cd5cc36d83e9430",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        null,
+        null,
+        "compaction"
+      ]
+    },
+    "candidateSha256": "ebffd80d99974306a6bc5939acbbf8eb23de0dfd0c6c50111cd5cc36d83e9430",
+    "reportedUsage": {
+      "input": 7,
+      "output": 2,
+      "total": 9
+    },
+    "verdict": {
+      "policy": "preserve_current_generation",
+      "matched": false,
+      "reason": "current_generation_changed"
+    }
+  },
+  {
+    "mode": "equal-renewal",
+    "path": "revision-cas",
+    "calls": 1,
+    "saved": false,
+    "sameContent": true,
+    "unchangedRevision": false,
+    "before": {
+      "revision": 1,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "atResponse": {
+      "revision": 2,
+      "ids": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "after": {
+      "revision": 2,
+      "ids": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "contentSha256": "4c65f7056cc052dbc3aa56009063a4047afac14534491918a59a6f6939f44da5",
+      "users": [
+        "q1",
+        "q2"
+      ],
+      "types": [
+        "message",
+        "message",
+        "message",
+        "message"
+      ]
+    },
+    "candidateSha256": "e9546f6cc2cfe9ca0fe5568074cce72306dad4ac710ad9409d9f3ee9f9f27966",
+    "reportedUsage": {
+      "input": 7,
+      "output": 2,
+      "total": 9
+    },
+    "verdict": {
+      "policy": "preserve_current_generation",
+      "matched": true,
+      "reason": "stale_candidate_not_applied"
+    }
+  }
+]

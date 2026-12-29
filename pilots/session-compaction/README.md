@@ -85,3 +85,53 @@ not a permanent inability to compact after any callback. The fixed
 24-item example policy still fails, even when cadence resumes.
 No callback that intentionally filters context should be bypassed
 merely to force a scheduled compaction.
+
+
+## A current revision is stronger evidence than unchanged history text
+
+[OpenAI Agents JS #3178](https://github.com/openai/openai-agents-js/issues/3178)
+reports an expired user item being restored by the first input
+compaction. This independent experiment extends that observation with a
+concurrent append, edit, and **equal-content row renewal**. Actual
+Agents SDK 0.25.0, a fictional compact transport, a real SQLite store
+with monotonic revision and physical row IDs. The compact callback
+injects an explicit storage mutation while the response is pending.
+No live API, model, real user content, or upstream code change.
+
+| Authored mutation during compact | Input text/item hash still equal? | Actual SDK replacement satisfies revision policy | Separate storage CAS control |
+| --- | --- | --- | --- |
+| None | yes | yes | yes |
+| Expire oldest question | no | no (revives it) | yes, preserve current |
+| Append a new question | no | no (loses it) | yes, preserve current |
+| Edit a question | no | no (old wording restored) | yes, preserve current |
+| Renew rows with identical contents | **yes** | no (replaces fresh row identities) | yes, preserve current |
+
+The real SDK received one mocked compaction response per native case;
+all ten native/control runs report the same fictional usage (7 input,
+2 output, 9 total). A final content hash alone would not distinguish
+equal-content renewal, which may carry different expiry and ownership.
+The separate compare-and-swap transaction checks the captured
+generation under `BEGIN IMMEDIATE` and refuses to replace newer rows.
+This is a local storage prototype, not an SDK patch: production writes
+and expiry processing would all have to participate in the same
+revision/transaction policy. The injected mutation is serialized on
+one SQLite connection; cross-process locking, distributed storage,
+retention semantics and opaque compacted meaning are not established.
+
+```sh
+npm ci --ignore-scripts --include=optional
+node revision-cut-replay.mjs > actual-revision-cut.json
+node --test revision-cut.test.mjs
+node revision-cut-receipt.mjs actual-revision-cut.json
+```
+
+The read-only receipt uses an independently supplied candidate digest
+and admitted ordered row-identity, revision and content-digest snapshots.
+For a stale candidate it requires an unchanged current snapshot; for a
+stable candidate it requires the intended bytes at a new revision.
+It refuses malformed or contradictory snapshots. It cannot prove
+snapshot provenance, complete observation coverage, semantic retention,
+remote usage or permission to rewrite history. Exit 0 all match,
+1 mixed/differing (expected for the ten bundled traces: 6/10 match),
+2 malformed. The receipt does not require the SDK.
+[Saved native and control observations](revision-cut-observed.json).
