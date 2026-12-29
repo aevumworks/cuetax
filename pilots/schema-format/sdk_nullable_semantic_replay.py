@@ -1,7 +1,7 @@
 """Fictional strict-schema nullable contract comparison at actual SDK wire boundary."""
-import json,hashlib
+import json,hashlib,sys
 from pathlib import Path
-from schema_semantic_probe_receipt import review
+from schema_semantic_probe_receipt import review,review_wire,select_wire_schema
 from referencing import Registry
 from typing import Optional,List
 import openai,httpx2,pydantic,jsonschema
@@ -32,17 +32,36 @@ cases=[
  ("wrong_nested_type",{**baseline,"child":{"label":3}},False),
  ("wrong_extra",{**baseline,"extra":True},False),
 ]
-captures=[]
-def handler(req):
-    if req.url.host!="fixture.invalid" or req.url.path!="/v1/responses":raise RuntimeError("unexpected request")
-    captures.append(json.loads(req.content))
-    return httpx2.Response(400,json={"error":{"message":"fictional capture only"}})
-with openai.OpenAI(api_key="fixture",base_url="https://fixture.invalid/v1",max_retries=0,http_client=httpx2.Client(transport=httpx2.MockTransport(handler),trust_env=False)) as client:
-    try:client.responses.parse(model="fictional",input="test",text_format=Fixture)
-    except openai.BadRequestError:pass
-    else:raise RuntimeError("mock should stop after capturing schema")
-if len(captures)!=1:raise RuntimeError("one request expected")
-schema=captures[0]["text"]["format"]["schema"]
+def capture(kind):
+    captures=[]
+    path="/v1/responses" if kind=="responses" else "/v1/chat/completions"
+    def handler(req):
+        if req.url.host!="fixture.invalid" or req.url.path!=path:raise RuntimeError("unexpected request")
+        captures.append(bytes(req.content))
+        return httpx2.Response(400,json={"error":{"message":"fictional capture only"}})
+    with openai.OpenAI(api_key="fixture",base_url="https://fixture.invalid/v1",max_retries=0,http_client=httpx2.Client(transport=httpx2.MockTransport(handler),trust_env=False)) as client:
+        try:
+            if kind=="responses":client.responses.parse(model="fictional",input="test",text_format=Fixture)
+            else:client.chat.completions.parse(model="fictional",messages=[{"role":"user","content":"test"}],response_format=Fixture)
+        except openai.BadRequestError:pass
+        else:raise RuntimeError("mock should stop after capturing schema")
+    if len(captures)!=1:raise RuntimeError("one request expected")
+    return captures[0]
+
+if sys.argv[1:]==["--wire"]:
+    probe_raw=Path(__file__).with_name("nullable-probes.json").read_bytes()
+    pin=hashlib.sha256(probe_raw).hexdigest()
+    output={}
+    for kind in ("responses","chat"):
+        request=capture(kind)
+        receipt=review_wire(request,probe_raw,pin,kind)
+        expected_matches=7 if pydantic.VERSION.startswith("1.") else 14
+        if receipt["matched_count"]!=expected_matches:raise RuntimeError("native wire matrix changed")
+        output[kind]=receipt
+    print(json.dumps({"versions":{"openai":openai.__version__,"httpx2":httpx2.__version__,"pydantic":pydantic.VERSION},"receipts":output},indent=2,sort_keys=True))
+    raise SystemExit(0)
+if sys.argv[1:]:raise SystemExit("unexpected arguments")
+schema=select_wire_schema(json.loads(capture("responses")),"responses")
 jsonschema.Draft202012Validator.check_schema(schema)
 validator=jsonschema.Draft202012Validator(schema,registry=Registry())
 raw=lambda v:json.dumps(v,ensure_ascii=True,sort_keys=True,separators=(",",":")).encode()

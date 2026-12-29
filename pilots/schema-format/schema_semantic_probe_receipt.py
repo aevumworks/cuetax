@@ -55,7 +55,7 @@ def project(schema):
     return result,"legacy_definitions_alias_local_subset"
 
 
-def review(schema_raw, probes_raw, pin):
+def _review(schema_object, probes_raw, pin):
     if not isinstance(pin,str) or not re.fullmatch(r"[a-f0-9]{64}",pin) or sha(probes_raw)!=pin:
         raise ValueError("probe roster pin")
     roster=decode(probes_raw)
@@ -71,7 +71,7 @@ def review(schema_raw, probes_raw, pin):
         seen.append(c["instance"])
     if {c["expected_valid"] for c in cases}!={False,True}:
         raise ValueError("positive and negative controls required")
-    schema,mode=project(decode(schema_raw))
+    schema,mode=project(schema_object)
     ExactValidator.check_schema(schema)
     validator=ExactValidator(schema,registry=Registry())
     rows=[]
@@ -79,17 +79,55 @@ def review(schema_raw, probes_raw, pin):
         actual=validator.is_valid(c["instance"])
         rows.append({"case":i,"expected_valid":c["expected_valid"],"observed_valid":actual,"matched":actual==c["expected_valid"]})
     return {"matched":all(r["matched"] for r in rows),"approved_probe_sha256":pin,
-            "captured_schema_sha256":sha(schema_raw),"schema_projection":mode,
+            "schema_projection":mode,
             "probe_count":len(rows),"matched_count":sum(r["matched"] for r in rows),
             "probes":rows,"scope":"finite local schema probe verdicts only; not schema equivalence or provider enforcement"}
 
+
+
+def review(schema_raw, probes_raw, pin):
+    return dict(_review(decode(schema_raw),probes_raw,pin),captured_schema_sha256=sha(schema_raw))
+
+
+def select_wire_schema(request, kind):
+    if not isinstance(request,dict) or kind not in ("responses","chat"):
+        raise ValueError("explicit request kind required")
+    # Refuse ambiguity rather than choosing whichever valid format we find.
+    text=request.get("text")
+    has_text=isinstance(text,dict) and "format" in text
+    has_chat="response_format" in request
+    if kind=="responses":
+        if not has_text or has_chat:raise ValueError("one selected response format required")
+        fmt=text["format"]
+        if not isinstance(fmt,dict) or fmt.get("type")!="json_schema":
+            raise ValueError("response JSON schema format required")
+        selected=fmt
+    else:
+        if not has_chat or has_text:raise ValueError("one selected chat format required")
+        fmt=request["response_format"]
+        if not isinstance(fmt,dict) or fmt.get("type")!="json_schema":
+            raise ValueError("chat JSON schema format required")
+        selected=fmt.get("json_schema")
+    if not isinstance(selected,dict) or selected.get("strict") is not True or not isinstance(selected.get("schema"),dict):
+        raise ValueError("explicit strict JSON schema required")
+    return selected["schema"]
+
+
+def review_wire(request_raw, probes_raw, pin, kind):
+    # Decode exactly once using duplicate-aware bounded parsing. Keep
+    # parsed Decimal values rather than lossily re-serializing a subtree.
+    schema=select_wire_schema(decode(request_raw),kind)
+    return dict(_review(schema,probes_raw,pin),captured_request_sha256=sha(request_raw),request_kind=kind)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("schema",type=Path);p.add_argument("probes",type=Path)
     p.add_argument("--require-probe-sha256",required=True)
+    p.add_argument("--request-kind",choices=("responses","chat"),help="read the selected strict JSON schema from a captured request body instead of a schema file")
     a=p.parse_args()
-    try:r=review(read(a.schema),read(a.probes),a.require_probe_sha256)
+    try:
+        source=read(a.schema);probes=read(a.probes)
+        r=review_wire(source,probes,a.require_probe_sha256,a.request_kind) if a.request_kind else review(source,probes,a.require_probe_sha256)
     except (OSError,ValueError,TypeError,UnicodeError,RecursionError,InvalidOperation,SchemaError):
         p.exit(2,"schema semantic probe evidence unavailable\n")
     print(json.dumps(r,sort_keys=True));return int(not r["matched"])

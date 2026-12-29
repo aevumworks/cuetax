@@ -1,0 +1,201 @@
+{
+  "receipts": {
+    "chat": {
+      "approved_probe_sha256": "e450813cb9981a86b4ef7332d7fae2624268c15da74902c42e7d39a7c555c17d",
+      "captured_request_sha256": "261b6f60394ca7137f2c2163f9d512aaf3aed67ebf0c37351d6dc80da4952a66",
+      "matched": true,
+      "matched_count": 14,
+      "probe_count": 14,
+      "probes": [
+        {
+          "case": 1,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 2,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 3,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 4,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 5,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 6,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 7,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 8,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 9,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        },
+        {
+          "case": 10,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        },
+        {
+          "case": 11,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        },
+        {
+          "case": 12,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        },
+        {
+          "case": 13,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        },
+        {
+          "case": 14,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        }
+      ],
+      "request_kind": "chat",
+      "schema_projection": "draft202012_local_subset",
+      "scope": "finite local schema probe verdicts only; not schema equivalence or provider enforcement"
+    },
+    "responses": {
+      "approved_probe_sha256": "e450813cb9981a86b4ef7332d7fae2624268c15da74902c42e7d39a7c555c17d",
+      "captured_request_sha256": "cf46f098616c102d0dd86b3db0345ad48c65b3662efe52cfb6a3167d71394540",
+      "matched": true,
+      "matched_count": 14,
+      "probe_count": 14,
+      "probes": [
+        {
+          "case": 1,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 2,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 3,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 4,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 5,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 6,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 7,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 8,
+          "expected_valid": true,
+          "matched": true,
+          "observed_valid": true
+        },
+        {
+          "case": 9,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        },
+        {
+          "case": 10,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        },
+        {
+          "case": 11,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        },
+        {
+          "case": 12,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        },
+        {
+          "case": 13,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        },
+        {
+          "case": 14,
+          "expected_valid": false,
+          "matched": true,
+          "observed_valid": false
+        }
+      ],
+      "request_kind": "responses",
+      "schema_projection": "draft202012_local_subset",
+      "scope": "finite local schema probe verdicts only; not schema equivalence or provider enforcement"
+    }
+  },
+  "versions": {
+    "httpx2": "2.18.2",
+    "openai": "3.76.1",
+    "pydantic": "2.14.4"
+  }
+}

@@ -753,3 +753,32 @@ python -B pilots/schema-format/schema_semantic_probe_checks.py
 
 [Native v1 receipt](observed-sdk-nullable-v1.json) ·
 [Native v2 receipt](observed-sdk-nullable-v2.json).
+
+### Check the actual request without manually extracting its schema
+
+Use a locally retained, authorized request **body** (not headers or
+credentials). Supply the observed API envelope explicitly. The gate
+selects `text.format.schema` for Responses or
+`response_format.json_schema.schema` for Chat Completions, and requires
+an explicit JSON schema format with `strict: true`. It rejects the other
+envelope, both simultaneously, duplicate JSON members, absent or
+nonboolean strict declarations and unsupported schema references.
+
+```sh
+python -B pilots/schema-format/schema_semantic_probe_receipt.py captured-body.json pilots/schema-format/nullable-probes.json --require-probe-sha256 e450813cb9981a86b4ef7332d7fae2624268c15da74902c42e7d39a7c555c17d --request-kind responses
+# Or use --request-kind chat for a Chat Completions request body.
+```
+
+No request is sent. The receipt includes the full captured body digest
+and selected request kind, not raw body values or a reserialized schema
+hash; parsed numbers are retained by the existing exact validator.
+The original schema-file mode remains unchanged. This does not validate
+the endpoint URL, routing, message content, full request, or provider
+execution. The caller chooses its independently observed API kind.
+
+The native `sdk_nullable_semantic_replay.py --wire` mode captures actual
+`responses.parse` and `chat.completions.parse` HTTP request bodies. In
+both API envelopes the fictional v1 schema matches 7/14 independent
+probes and v2 matches 14/14. Both calls stop at local mock HTTP 400.
+[Native wire receipts v1](observed-sdk-nullable-wire-v1.json) and
+[v2](observed-sdk-nullable-wire-v2.json).

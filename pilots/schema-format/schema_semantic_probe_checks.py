@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
-from schema_semantic_probe_receipt import review
+from schema_semantic_probe_receipt import review,review_wire
 
 def raw(v):return json.dumps(v,sort_keys=True).encode()
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -43,6 +43,24 @@ class SemanticProbeTests(unittest.TestCase):
         dup=raw({"cases":[{"instance":{"x":None},"expected_valid":True},{"instance":{"x":None},"expected_valid":False}]})
         with self.assertRaises(ValueError):review(raw(schema()),dup,sha(dup))
 
+    def test_exact_wire_selection_and_ambiguity(self):
+        p=roster();s=schema(True,True)
+        for kind,wire in (
+            ("responses",{"text":{"format":{"type":"json_schema","strict":True,"schema":s}},"input":"private-marker"}),
+            ("chat",{"response_format":{"type":"json_schema","json_schema":{"strict":True,"schema":s}},"messages":[{"role":"user","content":"private-marker"}]}),
+        ):
+            r=review_wire(raw(wire),p,sha(p),kind)
+            self.assertTrue(r["matched"]);self.assertEqual(r["captured_request_sha256"],sha(raw(wire)))
+            self.assertNotIn("captured_schema_sha256",r);self.assertNotIn("private-marker",json.dumps(r))
+            with self.assertRaises(ValueError):review_wire(raw(wire),p,sha(p),"chat" if kind=="responses" else "responses")
+        ambiguous={"text":{"format":{"type":"json_schema","strict":True,"schema":s}},"response_format":{"type":"json_schema","json_schema":{"strict":True,"schema":s}}}
+        for kind in ("responses","chat"):
+            with self.assertRaises(ValueError):review_wire(raw(ambiguous),p,sha(p),kind)
+        for bad in (False,1,"true",None):
+            wire={"text":{"format":{"type":"json_schema","strict":bad,"schema":s}}}
+            with self.assertRaises(ValueError):review_wire(raw(wire),p,sha(p),"responses")
+        with self.assertRaises(ValueError):review_wire(b'{"text":{},"text":{}}',p,sha(p),"responses")
+
     def test_no_instance_disclosure_and_cli_exit(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);s=root/"schema.json";p=root/"probes.json";p.write_bytes(roster())
@@ -52,5 +70,12 @@ class SemanticProbeTests(unittest.TestCase):
                 self.assertEqual(r.returncode,n,r.stderr)
                 self.assertNotIn(b'"instance"',r.stdout);self.assertEqual(json.loads(r.stdout)["matched"],good)
             r=subprocess.run(cmd+["--require-probe-sha256","0"*64],capture_output=True,timeout=10)
+            self.assertEqual(r.returncode,2);self.assertFalse(r.stdout)
+            wire={"text":{"format":{"type":"json_schema","strict":True,"schema":schema(True)}},"input":"private-marker"}
+            s.write_bytes(raw(wire))
+            r=subprocess.run(cmd+["--request-kind","responses"],capture_output=True,timeout=10)
+            self.assertEqual(r.returncode,0,r.stderr);self.assertTrue(json.loads(r.stdout)["matched"])
+            self.assertNotIn(b"private-marker",r.stdout)
+            r=subprocess.run(cmd+["--request-kind","chat"],capture_output=True,timeout=10)
             self.assertEqual(r.returncode,2);self.assertFalse(r.stdout)
 if __name__=="__main__":unittest.main()
