@@ -59,6 +59,9 @@ jobs:
           node pilots/genai-context-order/flat_import_native.mjs flat-memory-source > observed-flat-import.json
           python -S -B -c "import json; assert json.load(open('observed-flat-import.json', encoding='utf-8')) == json.load(open('pilots/genai-context-order/flat-import-observed.json',encoding='utf-8'))"
           python -O -S -B -m unittest discover -s pilots/genai-context-order -p test_flat_import_receipt.py
+          node pilots/genai-context-order/flat_import_read_native.mjs flat-memory-source > observed-flat-import-read.json
+          python -S -B -c "import json; assert json.load(open('observed-flat-import-read.json',encoding='utf-8')) == json.load(open('pilots/genai-context-order/flat-import-read-observed.json',encoding='utf-8'))"
+          python -O -S -B -m unittest discover -s pilots/genai-context-order -p test_flat_import_read_receipt.py
       - name: Require native Gemini tool continuation context-order replay
         shell: bash
         run: |

@@ -235,3 +235,53 @@ approved graph from the observed output. Exit 0 match, 1 mismatch,
 2 unavailable. It does not attest file bytes, access permissions or
 model semantics, and does not authorize dispatch. [Recorded native
 evidence](flat-import-observed.json). No new upstream issue or PR.
+
+### Correct emitted context does not prove a bounded read workload
+
+A second native replay instruments actual `fs/promises.readFile` calls
+within the same synthetic fixture root, using Node's synchronized
+built-in module exports. The supplied root is read before the scoped
+measurement. The wrapper is restored afterwards. This counts observed
+import read calls only, not every filesystem operation or elapsed time.
+
+The prior shallower-revisit control can reread a shared document. It
+can also read a child just before the recursion guard refuses emission.
+Two separate experimental controls guard at the emitted boundary before
+expanding children, then reuse the first observed text of each path
+within this one fixed-content fixture.
+
+| Actual native path | Correct membership (20 cases) | Scoped reads | Unique reads (sum per case) | Read IDs not emitted |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 17 | 75 | 75 | 0 |
+| Source order | 17 | 75 | 75 | 0 |
+| Naive depth guard | 18 | 77 | 75 | 8 |
+| Shallower revisit | 20 | 89 | 75 | 6 |
+| Pre-expansion depth guard | 20 | 79 | 69 | 0 |
+| Per-run first snapshot | 20 | 69 | 69 | 0 |
+
+Both new controls preserve the exact 20 document-order sequences of the
+shallower-revisit control. The native replay has 120 actual function
+invocations; results are from the same four synthetic graphs and five
+depths, not a production latency measurement. The cache is a first
+snapshot within one immutable fixture, not a general solution for
+mutating files or a guarantee of freshness. It does not bypass admission
+checks or establish filesystem permissions.
+
+The separate read receipt requires a pinned contract containing the
+previous `graph` declaration, `max_reads` and `once_per_document` boolean.
+The observation contains `order`, `reads` (ordered document IDs of observed
+reads excluding the supplied root) and explicit `trace_complete:true`.
+It checks bounded membership and the optional approved order, reports
+missing, outside-reachability, non-emitted and redundant reads, and checks
+the declared budget. Exit 0 match, 1 mismatch, 2 unavailable. The receipt
+does not attest actual file content, source freshness, complete system
+I/O, filesystem permissions or the provenance of an input observation.
+
+```sh
+node pilots/genai-context-order/flat_import_read_native.mjs /path/to/pinned/source/utils
+python -S -B pilots/genai-context-order/flat_import_read_receipt.py approved.json observed.json --require-policy-sha256 PIN
+python -S -B -m unittest discover -s pilots/genai-context-order -p test_flat_import_read_receipt.py
+```
+
+[Recorded native read observations](flat-import-read-observed.json).
+No Gemini model or paid API is called; no change to upstream.
