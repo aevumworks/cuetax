@@ -1,0 +1,28 @@
+{
+  "cases": 49152,
+  "first_underfill_example": {
+    "best_utilization": 4,
+    "cap": 4,
+    "chosen": [
+      0,
+      1,
+      2
+    ],
+    "chosen_count": 3,
+    "mandatory": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "sizes": [
+      1,
+      1,
+      1,
+      2
+    ]
+  },
+  "lexicographic_priority_exact": 32533,
+  "mandatory_overflow_refused": 16619,
+  "underfilled_compared_to_maximum_utilization": 3354
+}

@@ -61,3 +61,30 @@ built-ins are unavailable. It does not validate callable schemas,
 properties, costs, or tool execution. No names or tool content are
 printed in the comparison receipt; the explicit plan prints selected
 names for caller use. [Observed cases](observed.json).
+
+## What the priority rule optimizes
+
+The declared rule prioritizes earlier groups, not maximum utilization.
+An independent exhaustive subset oracle enumerates every possible
+admission set for four groups of sizes 1–4, every mandatory flag
+combination and caps 1–12. Across 49,152 contracts:
+
+- 16,619 infeasible mandatory sets are refused.
+- All 32,533 feasible cases exactly match the lexicographically
+  highest feasible inclusion vector in caller priority order.
+- In 3,354 feasible cases, this priority rule uses fewer declaration
+  slots than the maximum-utilization subset. For sizes 1,1,1,2
+  with cap 4, it takes the first three groups (3 slots); replacing
+  an earlier group with the last one would fill 4 slots but would
+  violate the declared priority preference.
+
+This is a bounded exhaustive regression, not a semantic retrieval
+quality claim or a universal runtime-performance result. The oracle
+does not use the planner's greedy recurrence.
+
+```sh
+python -S -B pilots/tool-roster-budget/priority_exhaustive.py
+python -O -S -B pilots/tool-roster-budget/priority_exhaustive.py
+```
+
+[Observed exact counts](priority-observed.json).
