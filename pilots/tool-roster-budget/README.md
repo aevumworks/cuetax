@@ -131,3 +131,42 @@ python -B pilots/tool-roster-budget/declaration_replay.py
 
 [Native observations](declaration-observed.json). A matching receipt
 does not authorize dispatch or verify callable behavior.
+
+## A matching declaration and turn still do not prove matching system instructions
+
+The direct, mock-only Gemini AFC replay uses the same fictional callable,
+typed initial history, and completion fixture for five system instruction
+variants in sync and async modes (10 native conditions, 20 captured
+requests). All 20 selected declarations match the independent approval;
+all captured contents match the typed baseline. Two additional synthetic
+controls change or omit only the second captured instruction. The
+independent text-only system instruction receipt accepts 2 of 12 cases,
+reports 7 differences and 3 unavailable cases. The latter include
+omissions; absence is not silently treated as an empty instruction.
+
+Use an independently retained contract of the following shape, with the
+expected number of requests and the exact observed wire representation
+you intend to require. The approved policy is not reconstructed from the
+trace.
+
+```json
+{"request_count":2,"systemInstruction":{"role":"user","parts":[{"text":"Fictional scope: echo only."}]}}
+```
+
+```sh
+python -S -B pilots/tool-roster-budget/system_instruction_receipt.py approved.json capture.json --require-contract-sha256 CONTRACT_PIN
+python -B pilots/tool-roster-budget/system_instruction_replay.py
+```
+
+The capture is an object containing `requests`, an ordered list of request
+objects. Exit 0 means every designated request contains the exact
+approved instruction; 1 means a supported complete trace differs;
+2 means incomplete, unsupported, invalid, or unpinned evidence.
+The result contains counts and positions, not instruction text.
+Only explicit text parts and the observed `user` role are supported.
+This is an identity check, not semantic equivalence or proof of policy
+enforcement, and does not authorize dispatch. No real provider calls,
+model usage, or real tool effects occur. Direct AFC is used solely to
+reproduce the fixture; the SDK recommends its chat interface for AFC.
+
+[Native observations](system-instruction-observed.json).

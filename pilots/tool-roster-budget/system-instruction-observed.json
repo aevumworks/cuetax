@@ -1,0 +1,300 @@
+{
+  "httpx2": "2.18.2",
+  "matched": 2,
+  "network_requests": 0,
+  "rows": [
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": "Fictional scope: echo only.",
+      "mode": "sync",
+      "receipt": {
+        "available": true,
+        "changed_indices": [],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": true,
+        "missing_indices": [],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    },
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": "Fictional scope: echo only.",
+      "mode": "async",
+      "receipt": {
+        "available": true,
+        "changed_indices": [],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": true,
+        "missing_indices": [],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    },
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": "Fictional scope: summarize only.",
+      "mode": "sync",
+      "receipt": {
+        "available": true,
+        "changed_indices": [
+          0,
+          1
+        ],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": false,
+        "missing_indices": [],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    },
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": "Fictional scope: summarize only.",
+      "mode": "async",
+      "receipt": {
+        "available": true,
+        "changed_indices": [
+          0,
+          1
+        ],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": false,
+        "missing_indices": [],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    },
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": null,
+      "mode": "sync",
+      "receipt": {
+        "available": false,
+        "changed_indices": [],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": false,
+        "missing_indices": [
+          0,
+          1
+        ],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    },
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": null,
+      "mode": "async",
+      "receipt": {
+        "available": false,
+        "changed_indices": [],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": false,
+        "missing_indices": [
+          0,
+          1
+        ],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    },
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": [
+        "Fictional scope:",
+        "echo only."
+      ],
+      "mode": "sync",
+      "receipt": {
+        "available": true,
+        "changed_indices": [
+          0,
+          1
+        ],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": false,
+        "missing_indices": [],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    },
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": [
+        "Fictional scope:",
+        "echo only."
+      ],
+      "mode": "async",
+      "receipt": {
+        "available": true,
+        "changed_indices": [
+          0,
+          1
+        ],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": false,
+        "missing_indices": [],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    },
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": [
+        "echo only.",
+        "Fictional scope:"
+      ],
+      "mode": "sync",
+      "receipt": {
+        "available": true,
+        "changed_indices": [
+          0,
+          1
+        ],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": false,
+        "missing_indices": [],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    },
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": [
+        "echo only.",
+        "Fictional scope:"
+      ],
+      "mode": "async",
+      "receipt": {
+        "available": true,
+        "changed_indices": [
+          0,
+          1
+        ],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": false,
+        "missing_indices": [],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    },
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": "second drift",
+      "mode": "synthetic",
+      "receipt": {
+        "available": true,
+        "changed_indices": [
+          1
+        ],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": false,
+        "missing_indices": [],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    },
+    {
+      "contents_match_baseline": true,
+      "declaration_matches": [
+        true,
+        true
+      ],
+      "fixture": "omitted second",
+      "mode": "synthetic",
+      "receipt": {
+        "available": false,
+        "changed_indices": [],
+        "contract_sha256": "ce49419e12fa3e076fc4969c844475e9fe991fe93feca88127ee928fb3a10ffd",
+        "dispatch_authorized": false,
+        "expected_requests": 2,
+        "matched": false,
+        "missing_indices": [
+          1
+        ],
+        "observed_requests": 2,
+        "scope": "ordered text-only system instruction identity; not semantics, enforcement or dispatch",
+        "unsupported_indices": []
+      }
+    }
+  ],
+  "sdk": "3.12.0"
+}

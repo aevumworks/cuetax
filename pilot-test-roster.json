@@ -166,7 +166,10 @@
     "test_declaration.DeclarationTests.test_name_roster_not_declaration_identity",
     "test_declaration.DeclarationTests.test_pin_duplicate_exact_number_and_cli",
     "test_receipt.ToolRosterTests.test_invalid_contract_and_unsupported_wire",
-    "test_receipt.ToolRosterTests.test_mandatory_atomic_and_order"
+    "test_receipt.ToolRosterTests.test_mandatory_atomic_and_order",
+    "test_system_instruction.SystemInstructionTests.test_cli_pinned_non_disclosure",
+    "test_system_instruction.SystemInstructionTests.test_exact_order_and_all_requests",
+    "test_system_instruction.SystemInstructionTests.test_unavailable_and_invalid_inputs"
   ],
   "pilots/typescript-origin": [
     "test_compare_source_receipt.Receipt.test_bad_receipts",
