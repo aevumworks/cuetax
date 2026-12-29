@@ -186,3 +186,27 @@ jobs:
           python -B receipt.py domain-raw.json > domain-actual.json
           cmp domain-actual.json observed-wire-domain.json
           python -B wire-domain-checks.py
+
+  sdk-alias-native:
+    name: Native SDK alias mutation / ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: "1.10.26"
+            observed: v1
+          - version: "2.14.4"
+            observed: v2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openai==3.76.1 httpx2==2.18.2 jsonschema==4.26.0 pydantic==${{ matrix.version }}
+      - run: |
+          python -B pilots/schema-format/sdk_alias_mutation_replay.py > actual-alias.json
+          python -c "import json; assert json.load(open('actual-alias.json')) == json.load(open('pilots/schema-format/observed-sdk-alias-${{ matrix.observed }}.json'))"
+      - name: Existing Pydantic v2 generated-schema controls
+        if: matrix.observed == 'v2'
+        run: python -B pilots/schema-format/tool_argument_checks.py

@@ -205,6 +205,8 @@ or provider API runs.
 
 [Actual OpenAI Python SDK mock-tool qualification](pilots/schema-format/README.md#actual-openai-python-sdk-strict-declaration-versus-local-mock-parsing): 18 intercepted calls to the public SDK parser with identical strict tool schema on the wire; compare duplicate-aware input/declared schema against typed and raw local parsing, never dispatch or call a provider.
 
+[Native SDK schema alias mutation receipt](pilots/schema-format/README.md#a-valid-request-can-serialize-the-previous-schema-after-an-alias-mutation): twelve actual offline SDK requests across Pydantic v1/v2 show six valid-shaped wire objects contain stale schema fields after an explicit mutation. Independent approved intent catches both unique stale JSON and duplicate-member serialization, even after a deep copy.
+
 [Exact receiver tool argument gate](pilots/schema-format/README.md#use-a-receiver-side-tool-argument-receipt-without-an-sdk): use approved local schema and original/parsed JSON to check nested fields, duplicate names and exact numeric preservation before dispatch; no SDK or model invocation needed.
 
 ### Exact test bytes and IDs are not enough if assertions are disabled

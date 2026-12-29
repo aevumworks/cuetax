@@ -642,3 +642,51 @@ source pins are refused. Exit 0 means the selected use annotations
 match, 1 means a mismatch, 2 means unavailable evidence. It deliberately
 does not verify assertions, other annotations, output validation,
 remote resolution, or provider enforcement. No live API call.
+
+## A valid request can serialize the previous schema after an alias mutation
+
+The [existing OpenAI Python issue #4310](https://github.com/openai/openai-python/issues/4310)
+describes alias leakage during direct construction; a community
+contributor already proposed a fix and another reproduced direct versus
+union construction. Here the independent evidence is the actual next
+HTTP request boundary across two Pydantic versions, not a new upstream
+issue, patch, or provider behavior claim.
+
+Use the actual OpenAI 3.76.1 ResponseFormatTextJSONSchemaConfig. A
+fictional schema's `count` property starts as integer; the model field
+is then explicitly updated to string. Both old and new configurations
+are valid JSON objects. The existing duplicate-aware tool argument
+gate compares the independently intended full configuration to the
+raw local JSON and the captured next `responses.create` request format
+built from the documented `to_dict()` representation. All requests
+terminate on a local mock transport before reaching a provider.
+
+| Construction / explicit mutation path | Pydantic 1.10.26 | Pydantic 2.14.4 |
+| --- | --- | --- |
+| direct construct_type | unique JSON, old integer on wire | duplicate JSON, old integer on wire |
+| direct construct | unique JSON, old integer on wire | duplicate JSON, old integer on wire |
+| direct construct + deep copy/update | unique JSON, old integer on wire | duplicate JSON, old integer on wire |
+| Optional[Format] construct_type | updated string on wire | updated string on wire |
+| validation of original wire object | updated string on wire | updated string on wire |
+| validation + deep copy/update | updated string on wire | updated string on wire |
+
+In all twelve cases the in-memory model field contains the intended
+new schema, and all actual emitted HTTP format objects pass the
+independent shape schema. Six nevertheless transmit the old field
+type. In the Pydantic v1 direct cases, even duplicate-key rejection
+alone would miss the stale value. The gate rejects all six and accepts
+all six exact controls. A deep copy cannot repair an already retained
+alias extra. Use normal validation of a newly constructed explicit
+wire input when it is appropriate, retain the independently intended
+wire fields, and compare the actual output before dispatch.
+This does not imply every SDK response path is affected.
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2 jsonschema==4.26.0 pydantic==1.10.26
+python -B pilots/schema-format/sdk_alias_mutation_replay.py
+# Repeat in a separate environment with pydantic==2.14.4.
+```
+
+[Observed v1](observed-sdk-alias-v1.json) ·
+[Observed v2](observed-sdk-alias-v2.json).
+Only fictional model IDs, configuration and mock HTTP are used.

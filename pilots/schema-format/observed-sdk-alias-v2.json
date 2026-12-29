@@ -1,0 +1,97 @@
+{
+  "httpx2": "2.18.2",
+  "pydantic": "2.14.4",
+  "rows": [
+    {
+      "mock_requests": 1,
+      "mode": "direct_type",
+      "model_mutation_matches": true,
+      "serialized_intent_matches": false,
+      "unique_serialized_json": false,
+      "wire_differences": {
+        "added": 0,
+        "changed": 1,
+        "missing": 0
+      },
+      "wire_intent_matches": false,
+      "wire_schema_type": "integer",
+      "wire_shape_valid": true
+    },
+    {
+      "mock_requests": 1,
+      "mode": "direct_construct",
+      "model_mutation_matches": true,
+      "serialized_intent_matches": false,
+      "unique_serialized_json": false,
+      "wire_differences": {
+        "added": 0,
+        "changed": 1,
+        "missing": 0
+      },
+      "wire_intent_matches": false,
+      "wire_schema_type": "integer",
+      "wire_shape_valid": true
+    },
+    {
+      "mock_requests": 1,
+      "mode": "direct_copy",
+      "model_mutation_matches": true,
+      "serialized_intent_matches": false,
+      "unique_serialized_json": false,
+      "wire_differences": {
+        "added": 0,
+        "changed": 1,
+        "missing": 0
+      },
+      "wire_intent_matches": false,
+      "wire_schema_type": "integer",
+      "wire_shape_valid": true
+    },
+    {
+      "mock_requests": 1,
+      "mode": "optional_type",
+      "model_mutation_matches": true,
+      "serialized_intent_matches": true,
+      "unique_serialized_json": true,
+      "wire_differences": {
+        "added": 0,
+        "changed": 0,
+        "missing": 0
+      },
+      "wire_intent_matches": true,
+      "wire_schema_type": "string",
+      "wire_shape_valid": true
+    },
+    {
+      "mock_requests": 1,
+      "mode": "validated",
+      "model_mutation_matches": true,
+      "serialized_intent_matches": true,
+      "unique_serialized_json": true,
+      "wire_differences": {
+        "added": 0,
+        "changed": 0,
+        "missing": 0
+      },
+      "wire_intent_matches": true,
+      "wire_schema_type": "string",
+      "wire_shape_valid": true
+    },
+    {
+      "mock_requests": 1,
+      "mode": "validated_copy",
+      "model_mutation_matches": true,
+      "serialized_intent_matches": true,
+      "unique_serialized_json": true,
+      "wire_differences": {
+        "added": 0,
+        "changed": 0,
+        "missing": 0
+      },
+      "wire_intent_matches": true,
+      "wire_schema_type": "string",
+      "wire_shape_valid": true
+    }
+  ],
+  "sdk": "3.76.1"
+}
