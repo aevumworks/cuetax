@@ -50,9 +50,9 @@ python -B verify_pilots.py
 
 The runner discovers each directory containing Python pilot tests and
 runs it in a separate process, avoiding import-name collisions.
-The [reviewed exact roster](pilot-test-roster.json) includes 123
-explicitly reviewed test identities, including the five new memory
-visibility controls. It requires each approved identity to actually start
+The [reviewed exact roster](pilot-test-roster.json) includes 131
+explicitly reviewed test identities, including the two new tool-roster
+controls. It requires each approved identity to actually start
 once and finish with a successful outcome. Missing, repeated or expected
 failure events cannot be replaced by unrelated passing tests with the
 same count. A new test or pilot requires reviewed additions to the exact
@@ -334,6 +334,8 @@ roster, file hashes and root boundary can be checked independently of
 compiler success; no outside file contents are read by the receipt.
 
 ### Representation-sensitive tool text budgets
+
+[Native function-declaration roster budget](pilots/tool-roster-budget/README.md): actual Google GenAI SDK merges 129 input wrappers into one wire wrapper containing all 129 declarations. Count exact declarations, reserve caller-required atomic groups, and review the selected wire names before dispatch; 16 real offline mock calls.
 
 [Weighted text/tool-payload budget](pilots/tool-part-budget/README.md):
 the actual pinned Gemini CLI estimator counts the same Chinese text

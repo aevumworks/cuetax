@@ -1,0 +1,170 @@
+{
+  "actual_mock_requests": 16,
+  "httpx2": "2.18.2",
+  "network_requests": 0,
+  "rows": [
+    {
+      "case": "127",
+      "input_wrappers": 1,
+      "receipt": {
+        "contract_sha256": "f90169bd0916e51b0bac9e6b11ba849851d277987fdc543bcf3fae0dcf272fa9",
+        "declaration_count": 127,
+        "dispatch_authorized": false,
+        "distinct_count": 127,
+        "extra_names": 0,
+        "matched": false,
+        "max_declarations": 128,
+        "missing_names": 1,
+        "planned_count": 128,
+        "required_missing": 0,
+        "violations": [
+          "selected_roster_changed"
+        ],
+        "wrapper_count": 1
+      }
+    },
+    {
+      "case": "128",
+      "input_wrappers": 1,
+      "receipt": {
+        "contract_sha256": "f90169bd0916e51b0bac9e6b11ba849851d277987fdc543bcf3fae0dcf272fa9",
+        "declaration_count": 128,
+        "dispatch_authorized": false,
+        "distinct_count": 128,
+        "extra_names": 0,
+        "matched": true,
+        "max_declarations": 128,
+        "missing_names": 0,
+        "planned_count": 128,
+        "required_missing": 0,
+        "violations": [],
+        "wrapper_count": 1
+      }
+    },
+    {
+      "case": "129_packed",
+      "input_wrappers": 1,
+      "receipt": {
+        "contract_sha256": "f90169bd0916e51b0bac9e6b11ba849851d277987fdc543bcf3fae0dcf272fa9",
+        "declaration_count": 129,
+        "dispatch_authorized": false,
+        "distinct_count": 129,
+        "extra_names": 1,
+        "matched": false,
+        "max_declarations": 128,
+        "missing_names": 0,
+        "planned_count": 128,
+        "required_missing": 0,
+        "violations": [
+          "declaration_budget_exceeded",
+          "selected_roster_changed"
+        ],
+        "wrapper_count": 1
+      }
+    },
+    {
+      "case": "129_split",
+      "input_wrappers": 129,
+      "receipt": {
+        "contract_sha256": "f90169bd0916e51b0bac9e6b11ba849851d277987fdc543bcf3fae0dcf272fa9",
+        "declaration_count": 129,
+        "dispatch_authorized": false,
+        "distinct_count": 129,
+        "extra_names": 1,
+        "matched": false,
+        "max_declarations": 128,
+        "missing_names": 0,
+        "planned_count": 128,
+        "required_missing": 0,
+        "violations": [
+          "declaration_budget_exceeded",
+          "selected_roster_changed"
+        ],
+        "wrapper_count": 1
+      }
+    },
+    {
+      "case": "400_packed",
+      "input_wrappers": 1,
+      "receipt": {
+        "contract_sha256": "f90169bd0916e51b0bac9e6b11ba849851d277987fdc543bcf3fae0dcf272fa9",
+        "declaration_count": 400,
+        "dispatch_authorized": false,
+        "distinct_count": 400,
+        "extra_names": 272,
+        "matched": false,
+        "max_declarations": 128,
+        "missing_names": 0,
+        "planned_count": 128,
+        "required_missing": 0,
+        "violations": [
+          "declaration_budget_exceeded",
+          "selected_roster_changed"
+        ],
+        "wrapper_count": 1
+      }
+    },
+    {
+      "case": "128_distinct_129_declarations",
+      "input_wrappers": 1,
+      "receipt": {
+        "contract_sha256": "f90169bd0916e51b0bac9e6b11ba849851d277987fdc543bcf3fae0dcf272fa9",
+        "declaration_count": 129,
+        "dispatch_authorized": false,
+        "distinct_count": 128,
+        "extra_names": 0,
+        "matched": false,
+        "max_declarations": 128,
+        "missing_names": 0,
+        "planned_count": 128,
+        "required_missing": 0,
+        "violations": [
+          "declaration_budget_exceeded",
+          "duplicate_declaration_names",
+          "selected_roster_changed"
+        ],
+        "wrapper_count": 1
+      }
+    },
+    {
+      "case": "naive_128",
+      "input_wrappers": 1,
+      "receipt": {
+        "contract_sha256": "ff8d504720e512ebbbfa23bc93a11fdd97e8c1666a724ba104203715e98af8a8",
+        "declaration_count": 128,
+        "dispatch_authorized": false,
+        "distinct_count": 128,
+        "extra_names": 4,
+        "matched": false,
+        "max_declarations": 128,
+        "missing_names": 4,
+        "planned_count": 128,
+        "required_missing": 3,
+        "violations": [
+          "required_names_missing",
+          "selected_roster_changed"
+        ],
+        "wrapper_count": 1
+      }
+    },
+    {
+      "case": "required_group_plan",
+      "input_wrappers": 1,
+      "receipt": {
+        "contract_sha256": "ff8d504720e512ebbbfa23bc93a11fdd97e8c1666a724ba104203715e98af8a8",
+        "declaration_count": 128,
+        "dispatch_authorized": false,
+        "distinct_count": 128,
+        "extra_names": 0,
+        "matched": true,
+        "max_declarations": 128,
+        "missing_names": 0,
+        "planned_count": 128,
+        "required_missing": 0,
+        "violations": [],
+        "wrapper_count": 1
+      }
+    }
+  ],
+  "sdk": "3.12.0"
+}

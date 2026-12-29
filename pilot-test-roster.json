@@ -162,6 +162,10 @@
   "pilots/tool-output-retention": [
     "test_review.Tests.test_owner_content_and_invalid_paths"
   ],
+  "pilots/tool-roster-budget": [
+    "test_receipt.ToolRosterTests.test_invalid_contract_and_unsupported_wire",
+    "test_receipt.ToolRosterTests.test_mandatory_atomic_and_order"
+  ],
   "pilots/typescript-origin": [
     "test_compare_source_receipt.Receipt.test_bad_receipts",
     "test_compare_source_receipt.Receipt.test_independent_10000"

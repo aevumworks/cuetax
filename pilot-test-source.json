@@ -216,6 +216,11 @@
       "size": 2829
     },
     {
+      "path": "pilots/tool-roster-budget/test_receipt.py",
+      "sha256": "9798a5e9d49f56ab199140bc12e82e94667a27abab19ff680797d4506a3df06a",
+      "size": 3304
+    },
+    {
       "path": "pilots/typescript-origin/test_compare_source_receipt.py",
       "sha256": "a3995e156a2beecd5b27c29f0bf9edc2401b1319882d8b7131975c336141a0cc",
       "size": 1869
