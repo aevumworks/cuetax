@@ -6,6 +6,11 @@
       "size": 3444
     },
     {
+      "path": "pilots/ablation-threshold/test_coupled_scorecards.py",
+      "sha256": "120b90172a32798007ffebfaf005e65158ba7ab1da57e157af8510f855cde8da",
+      "size": 2037
+    },
+    {
       "path": "pilots/ablation-threshold/test_missing_panel_bounds.py",
       "sha256": "2532be476dedc97b9786427a041da214331db737389f9fd3fcad1466f00460fa",
       "size": 2873

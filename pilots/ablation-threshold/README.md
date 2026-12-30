@@ -189,3 +189,16 @@ Prespecify a justified uncertainty policy, preserve original blinded
 scorecards, and do not choose interval widths after seeing the treatment
 ranking. The helper computes no significance test and cannot demonstrate
 equivalence or justify deleting instructions by itself.
+
+## Scorecards can couple plausible grades across slots
+
+Independent per-slot intervals are deliberately conservative. If the agreed rubric uncertainty means only complete judge scorecards are admissible, the feasible alternatives are coupled. The helper below enumerates three explicit policies on the same fixed panel: one complete judge card for the whole experiment; one complete A/B/C judge triplet per block; and independently selectable per-slot inclusive intervals. It does **not** decide which policy is appropriate or permit choosing a judge after seeing treatment results.
+
+```sh
+python pilots/ablation-threshold/coupled_scorecards.py '[[[7,6,5],[7,6,5],[7,6,5]],[[5,4,3],[5,4,3],[5,4,3]]]'
+python pilots/ablation-threshold/coupled_scorecards.py '[[[6,4,4],[6,4,4]],[[4,6,4],[4,6,4]]]'
+```
+
+For the first invented pair of cards, common score offset changes all grades but the either-arm median contrast is exactly 2 under either coupled policy. The independent-slot interval is 0–4. For the second pair, each entire card crosses the threshold of 2, although the favored arm differs. Selecting one judge separately per block creates four eligible combinations, only two of which cross, giving a contrast range of 1–2. The independent-slot range is 0–2. The result can be determinate under one preregistered scoring policy and undetermined under another.
+
+The tool accepts one to six complete cards on the same one to five aligned blocks, with bounded integer scores. It reports exact conditional ranges and counts of admissible choices, not their probabilities, confidence intervals, significance or power. Equal-valued cards retain multiplicity as distinct choices. The rectangular policy uses the existing independent interval checker. An independent `statistics.median` enumeration checks every 4,096 binary-score panel of two judges and two blocks, compares both coupled policies and confirms rectangular containment. No real judges or model sessions are represented by these synthetic calibrations. Keep original blind scorecards intact; obtain a rubric and admissible coupled policy before unblinding, and do not treat missing grades as zero or drop them. A full scorecard must correspond to the same preregistered ordered block and arm roster; the helper cannot verify that provenance.
