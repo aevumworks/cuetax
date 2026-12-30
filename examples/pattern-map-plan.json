@@ -1,0 +1,131 @@
+{
+  "cases": [
+    {
+      "id": "map-00",
+      "max_length": null,
+      "min_length": null,
+      "pattern": "^[A-Z][0-9]{2}$",
+      "value_type": "boolean"
+    },
+    {
+      "id": "map-01",
+      "max_length": 4,
+      "min_length": 2,
+      "pattern": "^[A-Z][0-9]{2}$",
+      "value_type": "boolean"
+    },
+    {
+      "id": "map-02",
+      "max_length": null,
+      "min_length": null,
+      "pattern": "^[A-Z][0-9]{2}$",
+      "value_type": "integer"
+    },
+    {
+      "id": "map-03",
+      "max_length": 4,
+      "min_length": 2,
+      "pattern": "^[A-Z][0-9]{2}$",
+      "value_type": "integer"
+    },
+    {
+      "id": "map-04",
+      "max_length": null,
+      "min_length": null,
+      "pattern": "^[A-Z][0-9]{2}$",
+      "value_type": "string"
+    },
+    {
+      "id": "map-05",
+      "max_length": 4,
+      "min_length": 2,
+      "pattern": "^[A-Z][0-9]{2}$",
+      "value_type": "string"
+    },
+    {
+      "id": "map-06",
+      "max_length": null,
+      "min_length": null,
+      "pattern": "^[a-z]+$",
+      "value_type": "boolean"
+    },
+    {
+      "id": "map-07",
+      "max_length": 4,
+      "min_length": 2,
+      "pattern": "^[a-z]+$",
+      "value_type": "boolean"
+    },
+    {
+      "id": "map-08",
+      "max_length": null,
+      "min_length": null,
+      "pattern": "^[a-z]+$",
+      "value_type": "integer"
+    },
+    {
+      "id": "map-09",
+      "max_length": 4,
+      "min_length": 2,
+      "pattern": "^[a-z]+$",
+      "value_type": "integer"
+    },
+    {
+      "id": "map-10",
+      "max_length": null,
+      "min_length": null,
+      "pattern": "^[a-z]+$",
+      "value_type": "string"
+    },
+    {
+      "id": "map-11",
+      "max_length": 4,
+      "min_length": 2,
+      "pattern": "^[a-z]+$",
+      "value_type": "string"
+    },
+    {
+      "id": "map-12",
+      "max_length": null,
+      "min_length": null,
+      "pattern": "^tag_[0-9]+$",
+      "value_type": "boolean"
+    },
+    {
+      "id": "map-13",
+      "max_length": 4,
+      "min_length": 2,
+      "pattern": "^tag_[0-9]+$",
+      "value_type": "boolean"
+    },
+    {
+      "id": "map-14",
+      "max_length": null,
+      "min_length": null,
+      "pattern": "^tag_[0-9]+$",
+      "value_type": "integer"
+    },
+    {
+      "id": "map-15",
+      "max_length": 4,
+      "min_length": 2,
+      "pattern": "^tag_[0-9]+$",
+      "value_type": "integer"
+    },
+    {
+      "id": "map-16",
+      "max_length": null,
+      "min_length": null,
+      "pattern": "^tag_[0-9]+$",
+      "value_type": "string"
+    },
+    {
+      "id": "map-17",
+      "max_length": 4,
+      "min_length": 2,
+      "pattern": "^tag_[0-9]+$",
+      "value_type": "string"
+    }
+  ],
+  "schema": "pattern-map-plan-v1"
+}

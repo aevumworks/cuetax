@@ -5,6 +5,9 @@ on:
     paths:
       - 'pattern_map_*.py'
       - 'test_pattern_map_schema.py'
+      - 'test_pattern_map_review.py'
+      - 'capture_pattern_map_review.py'
+      - 'examples/pattern-map-*.json'
       - 'pattern-map-*-observed.json'
       - '.github/workflows/pattern-map.yml'
   pull_request:
@@ -28,8 +31,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_pattern_map_schema
+      - run: python -S -B -m unittest test_pattern_map_schema test_pattern_map_review
       - run: |
           python -m pip install "pydantic==${{ matrix.pydantic }}" jsonschema==4.26.0
           python -B pattern_map_replay.py > /tmp/observed.json
           cmp /tmp/observed.json "pattern-map-${{ matrix.report }}-observed.json"
+          for route in generated closed; do
+            python -B capture_pattern_map_review.py examples/pattern-map-plan.json "$route" > /tmp/map-capture.json
+            cmp /tmp/map-capture.json "examples/pattern-map-$route.json"
+          done
