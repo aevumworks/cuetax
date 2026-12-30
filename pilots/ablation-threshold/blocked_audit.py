@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import itertools
 import json
+from math import gcd
 from fractions import Fraction
 
 
@@ -15,6 +16,40 @@ def twice_median(values):
 def statistic(blocks):
     return max(sum(a - c for a, _, c in blocks),
                sum(b - c for _, b, c in blocks))
+
+
+def _packed_counts(steps, observed, total):
+    """Exact bounded 2-D coefficient array via integer shift/add."""
+    bounds = [(min(a for a,b in step), max(a for a,b in step),
+               min(b for a,b in step), max(b for a,b in step)) for step in steps]
+    min_a = sum(box[0] for box in bounds)
+    min_b = sum(box[2] for box in bounds)
+    # All possible shifted coordinates lie on an exact integer lattice.
+    # Divide by the common step to avoid scanning empty rows on tied or
+    # uniformly spaced score panels. A constant axis has scale one.
+    xscale = gcd(*(a-box[0] for step,box in zip(steps,bounds) for a,b in step)) or 1
+    yscale = gcd(*(b-box[2] for step,box in zip(steps,bounds) for a,b in step)) or 1
+    width = 1 + sum((box[1]-box[0])//xscale for box in bounds)
+    height = 1 + sum((box[3]-box[2])//yscale for box in bounds)
+    # Each assignment coefficient is at most total, and the stride is
+    # wider than every partial x range. Neither rank nor coefficient
+    # carry can alias a neighboring state.
+    byte_width = (total.bit_length()+7)//8
+    bit_width = 8*byte_width
+    packed = 1
+    for step,box in zip(steps,bounds):
+        packed = sum((packed << (((a-box[0])//xscale+width*((b-box[2])//yscale))*bit_width))*m
+                     for (a,b),m in step.items())
+    raw = packed.to_bytes(width*height*byte_width,"little")
+    counted = exceed = 0
+    for y in range(height):
+        for x in range(width):
+            i = (y*width+x)*byte_width
+            count = int.from_bytes(raw[i:i+byte_width],"little")
+            counted += count
+            if max(min_a+x*xscale,min_b+y*yscale) >= observed:
+                exceed += count
+    return counted, exceed
 
 
 def audit(blocks, threshold=2):
@@ -39,17 +74,21 @@ def audit(blocks, threshold=2):
     total = 6 ** len(blocks)
     # Convolve integer contrast pairs, retaining all six labeled
     # permutations per block even when their scores coincide.
-    states = {(0, 0): 1}
-    for row in blocks:
-        steps = Counter((a-c, b-c) for a,b,c in itertools.permutations(row))
-        nxt = Counter()
-        for (a,b), count in states.items():
-            for (x,y), multiplicity in steps.items():
-                nxt[a+x,b+y] += count*multiplicity
-        states = nxt
-    if sum(states.values()) != total:
+    steps = [Counter((a-c,b-c) for a,b,c in itertools.permutations(row)) for row in blocks]
+    if len(blocks) >= 7:
+        counted, exceedances = _packed_counts(steps,observed,total)
+    else:
+        states = {(0,0):1}
+        for step in steps:
+            nxt = Counter()
+            for (a,b), count in states.items():
+                for (x,y), multiplicity in step.items():
+                    nxt[a+x,b+y] += count*multiplicity
+            states = nxt
+        counted = sum(states.values())
+        exceedances = sum(count for (a,b),count in states.items() if max(a,b)>=observed)
+    if counted != total:
         raise RuntimeError("assignment accounting mismatch")
-    exceedances = sum(count for (a,b),count in states.items() if max(a,b)>=observed)
     twice = [twice_median([row[i] for row in blocks]) for i in range(3)]
     practical = [arm for arm, m in zip(("A", "B"), twice[:2])
                  if m - twice[2] >= 2 * threshold]

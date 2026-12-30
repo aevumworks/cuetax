@@ -95,3 +95,28 @@ class BlockedAuditTests(unittest.TestCase):
                 audit(blocks)
         with self.assertRaises(ValueError):
             audit([[1, 2, 3]], threshold=0)
+
+
+    def test_packed_heterogeneous_and_tied_assignment_counts(self):
+        from collections import Counter
+        from blocked_audit import _packed_counts,statistic
+        import random
+        rng=random.Random(428)
+        for n in (1,3,7,12,24):
+            for case in range(2):
+                blocks=[tuple(rng.randrange(9) for _ in range(3)) for _ in range(n)]
+                if case:
+                    blocks[0]=(8,8,0)
+                # Independent per-label totals (rather than contrast coordinates).
+                states={(0,0,0):1}
+                for row in blocks:
+                    nxt=Counter()
+                    for a,count in states.items():
+                        for b in itertools.permutations(row):
+                            nxt[tuple(x+y for x,y in zip(a,b))]+=count
+                    states=nxt
+                observed=statistic(blocks)
+                hits=sum(v for (a,b,c),v in states.items() if max(a,b)-c>=observed)
+                steps=[Counter((a-c,b-c) for a,b,c in itertools.permutations(row)) for row in blocks]
+                self.assertEqual(_packed_counts(steps,observed,6**n),(6**n,hits))
+                self.assertEqual(audit(blocks)["at_least_observed"],hits)

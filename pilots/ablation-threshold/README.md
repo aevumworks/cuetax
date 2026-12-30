@@ -319,3 +319,34 @@ prospective power. The command emits count fields as decimal strings
 when total assignments exceed the binary64 safe integer range, with
 `count_encoding: "decimal_string"`. Smaller existing reports keep
 their numeric count fields. Exact rational probabilities stay strings.
+
+### Exact packed contrast convolution
+
+The fixed-panel global randomization test retains all six labeled
+permutations per block. For seven or more blocks, the two contrast
+coordinates are represented on a bounded integer grid, translated by
+each block's minimum and divided by exact common lattice steps.
+Coefficients are stored in an integer with enough bits for the total
+assignment count. A shift/add convolution cannot carry into a neighboring
+coefficient, nor can the x-coordinate overflow the row stride. Decoding
+counts checks that the total is exactly 6^n; the original exceedance
+rule and median cutoff are unchanged.
+
+Compared with `c69df1d` on local Python 3.12, all full reports matched
+for 24 independently assigned triplets. Three alternating runs:
+
+| Panel | Prior median | New median |
+| --- | ---: | ---: |
+| Seeded 0–8 heterogeneous scores (Random(389)) | 284.1 ms | 82.7 ms |
+| Uniform (8,4,0) | 61.7 ms | 16.1 ms |
+| Tied (8,8,0) | 4.55 ms | 5.09 ms |
+| Flat (4,4,4) | 0.078 ms | 0.101 ms |
+
+All carry exactly 4,738,381,338,321,616,896 labeled assignments.
+The tied/flat controls make the sparse-workload cost explicit.
+A separate per-label-total distribution, not the packed contrast
+algorithm, checks heterogeneous and tied panels across 1, 3, 7, 12,
+and 24 blocks. The existing exhaustive small-panel and decimal-wire
+checks are unchanged. This is a computational optimization of the
+predeclared statistic, not additional experimental evidence that
+instructions improve an agent.

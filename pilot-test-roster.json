@@ -6,6 +6,7 @@
     "test_blocked_audit.BlockedAuditTests.test_invalid_input",
     "test_blocked_audit.BlockedAuditTests.test_larger_exact_assignment_counts_and_json_wire",
     "test_blocked_audit.BlockedAuditTests.test_median_cutoff_not_global_evidence",
+    "test_blocked_audit.BlockedAuditTests.test_packed_heterogeneous_and_tied_assignment_counts",
     "test_blocked_audit.BlockedAuditTests.test_predeclared_controls",
     "test_blocked_audit.BlockedAuditTests.test_six_block_heterogeneous_full_enumeration",
     "test_coupled_scorecards.CoupledScorecards.test_common_offset_and_policy_difference",
