@@ -109,3 +109,19 @@ const start=performance.now();
 const report=summarizeTrace(trace);
 console.log(performance.now()-start,report);
 ```
+
+### Large artifact-roster replay
+
+For rosters of at least 128 artifacts, cache the canonical JSON encoding
+of each sorted path/fingerprint entry and update only the changed entry.
+Hash 128-entry chunks with the original outer array punctuation. This
+preserves the previous SHA-256 byte-for-byte and reuses the existing
+unchanged-snapshot cache; small rosters keep their original simple encoder.
+
+Local Node 24 diagnostic, 1,000 edits/check results (all reports identical):
+on 2,048 artifacts the three-run median was 3,024→1,286 ms; on 4,096
+artifacts 5,558→1,292 ms, relative to a99de59. These are local replay
+measurements, not AI inference latency. There is a tradeoff: serialized
+entry strings stay resident while the trace is evaluated. The exact
+digest oracle covers empty arrays, chunk edges, Unicode, escaped control
+characters and lone surrogates.

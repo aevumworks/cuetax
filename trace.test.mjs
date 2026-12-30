@@ -176,3 +176,54 @@ test("long repeated checks retain first phase and designated result independentl
   assert.equal(r.intervention.checkedDesignatedSnapshot,true);
   assert.equal(r.intervention.designatedStatus,"pass");assert.deepEqual(r.intervention.deviations,[]);
 });
+
+test("large Unicode artifact rosters preserve checkpoint equality across chunk boundaries",()=>{
+  const paths=Array.from({length:260},(_,i)=>String(i).padStart(3,"0")+
+    ["中文",'"quote"',"\n","😀","e\u0301","é","\ud800","\\"][i%8]);
+  const initial=Object.fromEntries(paths.map((p,i)=>[p,h(i%16)]));
+  for (let bits=0;bits<64;bits++) {
+    const state={...initial},events=[];
+    const add=e=>events.push({ms:events.length,...e});
+    const apply=(path,hash)=>{state[path]=hash;add({type:"edit",path,hash});};
+    const changed=(a,b)=>paths.some(path=>a[path]!==b[path]);
+    apply(paths[127],h(15));
+    add({type:"checkpoint",id:"designated"});
+    const checkpoint={...state};
+    if(bits&1)apply(paths[128],h(14));
+    if(bits&2)apply(paths[128],initial[paths[128]]);
+    add(start("check"));
+    const checked={...state};
+    if(bits&4)apply(paths[255],h(13));
+    if(bits&8)apply(paths[255],initial[paths[255]]);
+    add(done("check","pass"));
+    add(grade("first","fail"));
+    const first={...state};
+    if(bits&16)apply(paths[259],h(12));
+    if(bits&32)apply(paths[259],initial[paths[259]]);
+    add(grade("finish","pass"));
+    const r=summarizeTrace({initial,required:paths,events,intervention:{
+      checkpoint:"designated",checkId:"check",deliveryPhase:"before_first_submission"}});
+    assert.equal(r.intervention.checkedDesignatedSnapshot,!changed(checkpoint,checked));
+    assert.equal(r.visiblePassOnFirstSnapshot,!changed(checked,first));
+    assert.equal(r.firstAndFinalSameSnapshot,!changed(first,state));
+  }
+});
+
+test("chunked snapshot digest preserves exact preexisting JSON bytes",async()=>{
+  const {createHash}=await import('node:crypto');
+  const {digestEncodedSnapshot}=await import('./trace.mjs');
+  const sha=text=>createHash('sha256').update(text).digest('hex');
+  for (const size of [0,1,127,128,129,255,256,257,4096]) {
+    const paths=Array.from({length:size},(_,i)=>i.toString(16)+
+      ['中文','"','\\','\n','😀','e\u0301','é','\ud800'][i%8]).sort();
+    let rows=paths.map((path,i)=>[path,h(i%16)]);
+    const entries=rows.map(r=>JSON.stringify(r));
+    assert.equal(digestEncodedSnapshot(entries),sha(JSON.stringify(rows)));
+    if(size) {
+      let i=size-1;
+      rows[i]=[paths[i],h(15)];
+      entries[i]=JSON.stringify(rows[i]);
+      assert.equal(digestEncodedSnapshot(entries),sha(JSON.stringify(rows)));
+    }
+  }
+});

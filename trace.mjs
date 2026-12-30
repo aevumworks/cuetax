@@ -6,6 +6,18 @@ import {pathToFileURL} from "node:url";
 const grades = new Set(["pass", "fail", "error"]);
 const sources = new Set(["upfront", "lookup", "feedback"]);
 
+// Entries are already canonical JSON arrays of [path, fingerprint].
+// Chunking preserves the exact outer-array bytes without allocating a
+// second full JSON document.
+export function digestEncodedSnapshot(entries) {
+  const hash = createHash("sha256").update("[");
+  for (let start = 0; start < entries.length; start += 128) {
+    if (start) hash.update(",");
+    hash.update(entries.slice(start, start + 128).join(","));
+  }
+  return hash.update("]").digest("hex");
+}
+
 export function summarizeTrace({initial, required, events, intervention}) {
   const label = value => typeof value === "string" && value.length > 0;
   if (intervention !== undefined && (!intervention || !label(intervention.checkpoint)
@@ -24,10 +36,16 @@ export function summarizeTrace({initial, required, events, intervention}) {
   // still use the original sorted JSON encoding, but repeated checks on
   // unchanged bytes need not sort or hash the same roster again.
   const sortedPaths = [...baseline.keys()].sort();
+  const pathIndex = sortedPaths.length >= 128 ? new Map(sortedPaths.map((path, index) => [path, index])) : null;
+  // Canonical array entries may be serialized independently: JSON.stringify
+  // of the full outer array is exactly these entries joined by commas.
+  // Updating one artifact need not re-encode all unchanged path/hash pairs.
+  const encodedEntries = pathIndex === null ? null : sortedPaths.map(path => JSON.stringify([path, final.get(path)]));
   let cachedSnapshot = null;
   const snapshot = () => {
-    if (cachedSnapshot === null) cachedSnapshot = createHash("sha256")
+    if (cachedSnapshot === null && encodedEntries === null) cachedSnapshot = createHash("sha256")
       .update(JSON.stringify(sortedPaths.map(path => [path, final.get(path)]))).digest("hex");
+    if (cachedSnapshot === null) cachedSnapshot = digestEncodedSnapshot(encodedEntries);
     return cachedSnapshot;
   };
   const starts = new Map(), checkpoints = new Map();
@@ -55,6 +73,7 @@ export function summarizeTrace({initial, required, events, intervention}) {
           early.get(event.path).add(event.hash);
         }
         final.set(event.path, event.hash);
+        if (encodedEntries !== null) encodedEntries[pathIndex.get(event.path)] = JSON.stringify([event.path, event.hash]);
         cachedSnapshot = null;
         break;
       case "checkpoint":
