@@ -1,0 +1,36 @@
+name: Captured Go configuration schema acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/go-config-schema.yml'
+      - 'pilots/schema-format/go_config_schema_review.py'
+      - 'pilots/schema-format/tool_argument_gate.py'
+      - 'test_go_config_schema_review.py'
+      - 'examples/go-config-schema-*.json'
+      - 'GO-CONFIG-SCHEMA-RECEIPT.md'
+  pull_request:
+    paths:
+      - '.github/workflows/go-config-schema.yml'
+      - 'pilots/schema-format/go_config_schema_review.py'
+      - 'pilots/schema-format/tool_argument_gate.py'
+      - 'test_go_config_schema_review.py'
+      - 'examples/go-config-schema-*.json'
+      - 'GO-CONFIG-SCHEMA-RECEIPT.md'
+permissions:
+  contents: read
+jobs:
+  receipt:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install jsonschema==4.26.0
+      - run: python -B -m unittest test_go_config_schema_review

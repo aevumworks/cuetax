@@ -3,3 +3,5 @@ pilots/**/test_*.py text eol=lf
 pilots/memory-candidate-budget/visibility-*.json text eol=lf
 
 /examples/pattern-map-*.json -text
+
+/examples/go-config-schema-*.json -text

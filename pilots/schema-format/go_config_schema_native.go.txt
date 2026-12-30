@@ -1,0 +1,104 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"github.com/openai/openai-go/v4"
+	"github.com/openai/openai-go/v4/responses"
+	"math/big"
+	"os"
+)
+
+type oldRow struct {
+	Input string `json:"input"`
+}
+type route struct {
+	Wire  string `json:"wire,omitempty"`
+	Error string `json:"error,omitempty"`
+	Valid bool   `json:"valid"`
+}
+type row struct {
+	Input           string `json:"input"`
+	Stable          route  `json:"stable"`
+	Beta            route  `json:"beta"`
+	Raw             route  `json:"raw"`
+	StableRestored  route  `json:"stable_restored"`
+	BetaRestored    route  `json:"beta_restored"`
+	StableRawSchema route  `json:"stable_raw_schema"`
+	BetaRawSchema   route  `json:"beta_raw_schema"`
+}
+
+func marshal(v any) route {
+	b, e := json.Marshal(v)
+	if e != nil {
+		return route{Error: e.Error()}
+	}
+	return route{Wire: string(b), Valid: json.Valid(b)}
+}
+func main() {
+	vals := []string{"0", "1", "-1", "0.1", "0.10000000000000001", "1.0000000000000001", "1.234567890123456789", "1e-300", "1e300", "1e-324", "1e309", "9007199254740991", "9007199254740992", "9007199254740993", "18446744073709551615", "-9223372036854775809"}
+	for _, exp := range []uint{53, 63, 64, 80} {
+		q := new(big.Int).Lsh(big.NewInt(1), exp)
+		for i := -16; i <= 16; i++ {
+			v := new(big.Int).Add(q, big.NewInt(int64(i)))
+			vals = append(vals, v.String(), new(big.Int).Neg(v).String())
+		}
+	}
+	inputs := []oldRow{}
+	for _, s := range vals {
+		inputs = append(inputs, oldRow{Input: s})
+	}
+	result := []row{}
+	for _, x := range inputs {
+		raw := []byte(fmt.Sprintf(`[{"id":"cnfu_example","type":"configuration_update","tools":{"add":[{"definition":{"type":"function","name":"fixture","parameters":{"type":"object","properties":{"id":{"enum":[%s]}}}}}]}}]`, x.Input))
+		r := row{Input: x.Input}
+		var stable responses.ResponseInputParam
+		if e := json.Unmarshal(raw, &stable); e != nil {
+			r.Stable.Error = e.Error()
+		} else {
+			r.Stable = marshal(stable)
+		}
+		var beta openai.BetaResponseInputParam
+		if e := json.Unmarshal(raw, &beta); e != nil {
+			r.Beta.Error = e.Error()
+		} else {
+			r.Beta = marshal(beta)
+		}
+		// Independent exact-decimal reference path, no API requests.
+		var arbitrary any
+		d := json.NewDecoder(bytes.NewReader(raw))
+		d.UseNumber()
+		if e := d.Decode(&arbitrary); e != nil {
+			panic(e)
+		}
+		r.Raw = marshal(arbitrary)
+		schema := arbitrary.([]any)[0].(map[string]any)["tools"].(map[string]any)["add"].([]any)[0].(map[string]any)["definition"].(map[string]any)["parameters"]
+		if len(stable) == 1 && stable[0].OfConfigurationUpdate != nil {
+			stable[0].OfConfigurationUpdate.Tools.OfIncrementalToolUpdate.Add[0].OfToolDefinitionEntry.Definition.OfFunction.Parameters = schema
+			r.StableRestored = marshal(stable)
+			schemaBytes, err := json.Marshal(schema)
+			if err != nil {
+				panic(err)
+			}
+			stable[0].OfConfigurationUpdate.Tools.OfIncrementalToolUpdate.Add[0].OfToolDefinitionEntry.Definition.OfFunction.Parameters = json.RawMessage(schemaBytes)
+			r.StableRawSchema = marshal(stable)
+		}
+		if len(beta) == 1 && beta[0].OfConfigurationUpdate != nil {
+			beta[0].OfConfigurationUpdate.Tools.OfBetaIncrementalToolUpdate.Add[0].OfBetaToolDefinitionEntry.Definition.OfFunction.Parameters = schema
+			r.BetaRestored = marshal(beta)
+			schemaBytes, err := json.Marshal(schema)
+			if err != nil {
+				panic(err)
+			}
+			beta[0].OfConfigurationUpdate.Tools.OfBetaIncrementalToolUpdate.Add[0].OfBetaToolDefinitionEntry.Definition.OfFunction.Parameters = json.RawMessage(schemaBytes)
+			r.BetaRawSchema = marshal(beta)
+		}
+		result = append(result, r)
+	}
+	enc := json.NewEncoder(os.Stdout)
+	enc.SetIndent("", "  ")
+	if e := enc.Encode(result); e != nil {
+		panic(e)
+	}
+}

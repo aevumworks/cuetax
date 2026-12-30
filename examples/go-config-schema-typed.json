@@ -1,0 +1,1 @@
+[{"id":"cnfu_example","tools":{"add":[{"definition":{"name":"fixture","parameters":{"properties":{"id":{"enum":[9007199254740992]}},"type":"object"},"type":"function"}}]},"type":"configuration_update"}]

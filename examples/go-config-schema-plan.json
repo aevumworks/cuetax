@@ -1,0 +1,16 @@
+{
+  "function_name": "fixture",
+  "item_id": "cnfu_example",
+  "operation": "add",
+  "parameters": {
+    "properties": {
+      "id": {
+        "enum": [
+          9007199254740993
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "schema": "go-config-schema-plan-v1"
+}

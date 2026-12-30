@@ -32,6 +32,8 @@ later known drift. [Expected output](pilots/genai-context-order/trial-observed.j
 中文：一条命令体验多轮上下文验收，缺失的中间步骤不会掩盖后续错乱。
 A hash witness is not reversible compression or encryption.
 
+**Exact Go configuration-update declaration:** [Review typed schema replay and RawMessage controls](GO-CONFIG-SCHEMA-RECEIPT.md) against independently pinned function parameters.
+
 ## Reproduce the qualification
 
 ```sh
