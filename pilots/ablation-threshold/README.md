@@ -281,3 +281,33 @@ optimal; the command does not choose a schedule or threshold. It assumes
 complete independently randomized triplets and prespecified evaluation.
 An independent full prefix enumeration verifies all 27 three-block
 pools built from three small score patterns.
+
+### Exact counting without enumerating every full path
+
+The implementation now supports up to 24 complete triplets. At each
+prefix it accumulates exact integer multiplicities by the two cumulative
+contrasts (A−C, B−C). Two additional state maps retain only paths that
+have not crossed their respective earlier thresholds. At a look, the
+unconditional distribution sets the global tail boundary; crossing
+states are absorbed in the corresponding survivor map. Multiplying
+first-crossing prefix counts by the number of remaining assignments
+recovers the full-path counts, without assuming independent looks.
+
+The prior exhaustive six-block algorithm and the revised method give
+identical reports on both examples above. In single local CPython
+3.12 runs, 0.803 s became 0.0044 s for the first pool and 0.808 s became
+0.0107 s for the second (illustrative, not guaranteed timing). A 24-block
+uniform synthetic pool, looks 6/12/18/24, now counts
+4,738,381,338,321,616,896 assignment paths in about 0.10 s locally.
+
+```sh
+python -S -B pilots/ablation-threshold/sequential_audit.py "$(python -c 'import json;print(json.dumps([[0,4,8]]*24))')" --looks '[6,12,18,24]'
+```
+
+Its fixed-final crossing count is 219,305,811,690,404,842; naive-any
+482,257,182,629,546,154; equal-split 128,159,669,841,519,418. These are
+again conditional synthetic path counts, not measured AI behavior or
+prospective power. The command emits count fields as decimal strings
+when total assignments exceed the binary64 safe integer range, with
+`count_encoding: "decimal_string"`. Smaller existing reports keep
+their numeric count fields. Exact rational probabilities stay strings.

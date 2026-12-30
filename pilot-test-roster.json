@@ -15,6 +15,7 @@
     "test_score_interval_bounds.IntervalBoundsTests.test_exact_and_missing_compatibility_and_graded_interval",
     "test_score_interval_bounds.IntervalBoundsTests.test_exhaustive_independent_intervals_against_enumeration",
     "test_sequential_audit.SequentialAuditTests.test_independent_full_prefix_enumeration",
+    "test_sequential_audit.SequentialAuditTests.test_large_state_accounting_and_decimal_wire",
     "test_sequential_audit.SequentialAuditTests.test_single_look_ties_and_invalid",
     "test_sequential_audit.SequentialAuditTests.test_six_block_calibration",
     "test_slot_ledger_receipt.SlotLedgerTests.test_duplicate_attempt_and_pinned_cli",
