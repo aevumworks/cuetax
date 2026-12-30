@@ -70,8 +70,16 @@ observed T; divide by the exact assignment count. This is a one-sided
 global test for the maximum of the two contrasts, **not** two
 arm-specific significance tests. It cannot identify the better arm.
 
-The tool accepts 1–6 blocks, integer scores 0–8, and a separate
-integer practical median cutoff (default 2).
+The fixed-final tool accepts 1–24 blocks, integer scores 0–8, and a
+separate integer practical median cutoff (default 2). It convolves the
+two cumulative integer contrasts and counts all labeled assignments
+exactly, including ties, instead of materializing the assignment product.
+For 24 synthetic (8,4,0) triplets there are exactly two assignments as
+extreme as observed out of 6^24; for (8,8,0) the count is 2^24.
+The CLI retains numeric counts when safely representable in binary64 JSON
+and emits decimal strings plus `count_encoding` for larger counts.
+The design assumptions and distinction between statistical and practical
+cutoffs are unchanged.
 
 ```sh
 python pilots/ablation-threshold/blocked_audit.py '[[8,6,4],[7,5,3],[6,4,2]]'

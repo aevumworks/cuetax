@@ -1,5 +1,6 @@
 """Exact global randomization test for independently randomized A/B/C blocks."""
 import argparse
+from collections import Counter
 import itertools
 import json
 from fractions import Fraction
@@ -24,8 +25,8 @@ def audit(blocks, threshold=2):
     The global max-of-sum contrasts is one predeclared statistic. It is not
     an arm-specific test, an equivalence test, or a prospective power estimate.
     """
-    if not isinstance(blocks, (list, tuple)) or not 1 <= len(blocks) <= 6:
-        raise ValueError("provide one to six randomized triplets")
+    if not isinstance(blocks, (list, tuple)) or not 1 <= len(blocks) <= 24:
+        raise ValueError("provide one to 24 randomized triplets")
     for row in blocks:
         if not isinstance(row, (list, tuple)) or len(row) != 3:
             raise ValueError("every block needs exactly three A/B/C scores")
@@ -36,10 +37,19 @@ def audit(blocks, threshold=2):
 
     observed = statistic(blocks)
     total = 6 ** len(blocks)
-    # Permute session positions, not distinct score values: ties retain weight.
-    permutations = [list(itertools.permutations(row)) for row in blocks]
-    exceedances = sum(statistic(candidate) >= observed
-                      for candidate in itertools.product(*permutations))
+    # Convolve integer contrast pairs, retaining all six labeled
+    # permutations per block even when their scores coincide.
+    states = {(0, 0): 1}
+    for row in blocks:
+        steps = Counter((a-c, b-c) for a,b,c in itertools.permutations(row))
+        nxt = Counter()
+        for (a,b), count in states.items():
+            for (x,y), multiplicity in steps.items():
+                nxt[a+x,b+y] += count*multiplicity
+        states = nxt
+    if sum(states.values()) != total:
+        raise RuntimeError("assignment accounting mismatch")
+    exceedances = sum(count for (a,b),count in states.items() if max(a,b)>=observed)
     twice = [twice_median([row[i] for row in blocks]) for i in range(3)]
     practical = [arm for arm, m in zip(("A", "B"), twice[:2])
                  if m - twice[2] >= 2 * threshold]
@@ -57,6 +67,15 @@ def audit(blocks, threshold=2):
     }
 
 
+def wire_report(report):
+    """Exact JSON counts even for binary64 consumers."""
+    if report["assignments"] <= 2**53-1:
+        return report
+    return {**report, "assignments": str(report["assignments"]),
+            "at_least_observed": str(report["at_least_observed"]),
+            "count_encoding": "decimal_string"}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("blocks", help="JSON array of observed A/B/C score triplets")
@@ -66,7 +85,7 @@ def main():
         report = audit(json.loads(args.blocks), args.threshold)
     except (ValueError, TypeError) as exc:
         p.error(str(exc))
-    print(json.dumps(report, indent=2))
+    print(json.dumps(wire_report(report), indent=2))
 
 
 if __name__ == "__main__":

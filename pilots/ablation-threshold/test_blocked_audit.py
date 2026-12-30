@@ -2,7 +2,7 @@ import itertools
 import unittest
 from fractions import Fraction
 
-from blocked_audit import audit
+from blocked_audit import audit, wire_report
 
 
 # Independent reference assigns labels to position indices, sums scores per
@@ -68,9 +68,29 @@ class BlockedAuditTests(unittest.TestCase):
         self.assertEqual(audit(blocks)["exact_global_p"], audit(shifts)["exact_global_p"])
         self.assertEqual(audit(blocks)["exact_global_p"], audit(swapped)["exact_global_p"])
 
+    def test_larger_exact_assignment_counts_and_json_wire(self):
+        for n in (7, 12, 24):
+            distinct = audit([(8,4,0)]*n)
+            self.assertEqual(distinct["assignments"], 6**n)
+            self.assertEqual(distinct["at_least_observed"], 2)
+            tied = audit([(8,8,0)]*n)
+            self.assertEqual(tied["at_least_observed"], 2**n)
+            flat = audit([(4,4,4)]*n)
+            self.assertEqual(flat["at_least_observed"], 6**n)
+            self.assertEqual(flat["exact_global_p"], "1")
+        wire = wire_report(distinct)
+        self.assertEqual(wire["assignments"], str(6**24))
+        self.assertEqual(wire["at_least_observed"], "2")
+        self.assertEqual(wire["count_encoding"], "decimal_string")
+        self.assertEqual(wire_report(audit([(8,4,0)]*6))["assignments"], 6**6)
+
+    def test_six_block_heterogeneous_full_enumeration(self):
+        blocks = [(8,7,0), (6,2,1), (4,4,3), (7,0,2), (2,5,7), (5,8,6)]
+        self.assertEqual(audit(blocks)["at_least_observed"], reference(blocks))
+
     def test_invalid_input(self):
         for blocks in [[], [[1, 2]], [[True, 2, 3]], [[0, 2, 9]],
-                       [[1, 2, 3.0]], [[1, 2, 3]] * 7, "bad"]:
+                       [[1, 2, 3.0]], [[1, 2, 3]] * 25, "bad"]:
             with self.subTest(blocks=blocks), self.assertRaises(ValueError):
                 audit(blocks)
         with self.assertRaises(ValueError):
