@@ -1,0 +1,188 @@
+{
+  "constraints": {
+    "10:10": {
+      "converted": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "converted_maximum": 10.0,
+      "direct": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "direct_receipt": {
+        "matched": true,
+        "route": "raw",
+        "selected_properties": 1,
+        "strengthened": [],
+        "weakened": []
+      },
+      "naive_override": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "native_receipt": {
+        "matched": true,
+        "route": "legacy",
+        "selected_properties": 1,
+        "strengthened": [],
+        "weakened": []
+      },
+      "source": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "10:20": {
+      "converted": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "converted_maximum": 10.0,
+      "direct": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "direct_receipt": {
+        "matched": true,
+        "route": "raw",
+        "selected_properties": 1,
+        "strengthened": [],
+        "weakened": []
+      },
+      "naive_override": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "native_receipt": {
+        "matched": true,
+        "route": "legacy",
+        "selected_properties": 1,
+        "strengthened": [],
+        "weakened": []
+      },
+      "source": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "20:10": {
+      "converted": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "converted_maximum": 20.0,
+      "direct": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "direct_receipt": {
+        "matched": true,
+        "route": "raw",
+        "selected_properties": 1,
+        "strengthened": [],
+        "weakened": []
+      },
+      "naive_override": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "native_receipt": {
+        "matched": false,
+        "route": "legacy",
+        "selected_properties": 1,
+        "strengthened": [],
+        "weakened": [
+          "measure"
+        ]
+      },
+      "source": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "20:20": {
+      "converted": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "converted_maximum": 20.0,
+      "direct": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "direct_receipt": {
+        "matched": true,
+        "route": "raw",
+        "selected_properties": 1,
+        "strengthened": [],
+        "weakened": []
+      },
+      "naive_override": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "native_receipt": {
+        "matched": true,
+        "route": "legacy",
+        "selected_properties": 1,
+        "strengthened": [],
+        "weakened": []
+      },
+      "source": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    }
+  },
+  "requests": 8,
+  "sdk": "3.12.0"
+}

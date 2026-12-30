@@ -643,6 +643,39 @@ match, 1 means a mismatch, 2 means unavailable evidence. It deliberately
 does not verify assertions, other annotations, output validation,
 remote resolution, or provider enforcement. No live API call.
 
+### Reference siblings can also change the allowed values
+
+Annotation retention alone is insufficient. The direct-local-reference
+fixture declares an integer maximum in the shared definition and
+another maximum at its use site. Under Draft 2020-12, both constraints
+apply: the effective upper bound is the smaller of the two.
+
+Actual Google GenAI 3.12.0 and exact public source
+`bbd1aae3a03a89c1aa1e3aaf3db0f2d30a68cf1e` each make eight intercepted
+requests covering four pairs of limits (10/10, 10/20, 20/10, 20/20).
+The actual direct JSON wire route preserves all 20 independent schema
+probe verdicts. Legacy conversion discards the use-site maximum:
+with shared 20 and local 10 it admits 11 and 20, which the source refuses.
+A hypothetical overwrite strategy has the opposite problem when shared
+10 and local 20. This is why retaining annotations by replacing every
+reference sibling does not generally preserve assertion semantics.
+
+```sh
+python -B pilots/schema-format/genai_ref_maximum_replay.py
+python -S -B pilots/schema-format/genai_ref_maximum_review.py approved.json selected-config.json --require-approved-sha256 HEX
+```
+
+The dependency-free receipt is limited to an explicit object schema with
+required integer properties referencing direct local integer definitions,
+each with a bounded integer maximum at definition and use. It compares
+the independently approved effective maxima with the actual selected
+raw or legacy schema-only config. It reports weakened/strengthened
+property names, not content or request data. Other schema shapes,
+assertions, remote or chained references and ambiguous configs are refused.
+This is a narrow static assertion projection check, not whole-schema
+equivalence, model validation, or a general reference normalizer.
+No provider request is made.
+
 ## A valid request can serialize the previous schema after an alias mutation
 
 The [existing OpenAI Python issue #4310](https://github.com/openai/openai-python/issues/4310)

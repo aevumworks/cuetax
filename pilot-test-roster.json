@@ -156,6 +156,11 @@
     "test_replay.ReleaseContextTests.test_exact_artifact_gate_before_any_execution",
     "test_replay.ReleaseContextTests.test_preserved_native_observation_contract"
   ],
+  "pilots/schema-format": [
+    "test_genai_ref_maximum_review.RefMax.test_both_constraints",
+    "test_genai_ref_maximum_review.RefMax.test_cli",
+    "test_genai_ref_maximum_review.RefMax.test_scope"
+  ],
   "pilots/shell-fences": [
     "test_check.ShellFenceTests.test_markdown_literal_nested_not_shell",
     "test_check.ShellFenceTests.test_parse_does_not_execute_commands_or_guarantee_runtime",

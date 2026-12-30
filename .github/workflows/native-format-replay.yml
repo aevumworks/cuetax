@@ -93,6 +93,9 @@ jobs:
           "$py" -c "import json; assert json.load(open('observed-tool-declarations.json')) == json.load(open('pilots/tool-roster-budget/declaration-observed.json'))"
           "$py" -c "import json; assert json.load(open('observed-tool-roster-budget.json')) == json.load(open('pilots/tool-roster-budget/observed.json'))"
           "$py" -B pilots/schema-format/genai_ref_object_replay.py > observed-genai-ref-object.json
+          "$py" -S -B -m unittest discover -s pilots/schema-format -p test_genai_ref_maximum_review.py
+          "$py" -B pilots/schema-format/genai_ref_maximum_replay.py > observed-genai-ref-maximum.json
+          "$py" -c "import json; assert json.load(open('observed-genai-ref-maximum.json')) == json.load(open('pilots/schema-format/observed-genai-ref-maximum.json'))"
           "$py" -c "import json; assert json.load(open('observed-genai-ref-object.json')) == json.load(open('pilots/schema-format/observed-genai-ref-object.json'))"
       - name: Fetch pinned TypeScript and SDK declarations
         id: ts_setup
