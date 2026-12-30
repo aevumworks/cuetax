@@ -245,3 +245,39 @@ failure was genuine, that referenced digest evidence is authentic or
 that a retry took place at the permitted time. Retain and independently
 review those records before unblinding. The checker validates a declared
 ledger; no model runs were performed.
+
+## Repeated looks are another source of selection bias
+
+The same sharp no-effect null and the same predeclared maximum summed
+contrast T can be inspected at several prefixes of a six-triplet
+experiment. The probability of crossing a nominal threshold at *any*
+look is not the final-look probability. For a fixed synthetic pool, the
+exact prefix distributions retain ties with their assignment multiplicity,
+then enumerate all 46,656 full assignment paths. This preserves the
+dependence between repeated looks instead of pretending they are
+independent tests.
+
+```sh
+python -S -B pilots/ablation-threshold/sequential_audit.py '[[0,4,8],[0,4,8],[0,4,8],[0,4,8],[0,4,8],[0,4,8]]' --looks '[3,4,5,6]'
+```
+
+At nominal alpha 1/20, this synthetic pool gives:
+
+| Rule | Crossing paths / 46,656 | Probability |
+|---|---:|---:|
+| Final look only | 1,172 | 2.51% |
+| Any of looks 3, 4, 5, 6 at nominal alpha | 3,050 | 6.54% |
+| Same four looks, equal predeclared alpha split | 872 | 1.87% |
+
+A second heterogeneous example
+`[[0,2,8],[1,5,7],[0,3,6],[2,4,8],[1,2,5],[0,3,8]]` gives
+2,096/46,656 final, 4,368/46,656 any nominal look and
+1,296/46,656 equal alpha split. These calibrations show why a
+preregistered stopping rule matters. They are conditional synthetic
+sharp-null calculations, not estimates of an agent's effect,
+prospective statistical power, or a license to alter a study after
+looking at results. Equal splitting is conservative and not necessarily
+optimal; the command does not choose a schedule or threshold. It assumes
+complete independently randomized triplets and prespecified evaluation.
+An independent full prefix enumeration verifies all 27 three-block
+pools built from three small score patterns.
