@@ -161,7 +161,10 @@
     "test_alias_handoff_receipt.AliasHandoff.test_independent_mapping_controls",
     "test_genai_ref_maximum_review.RefMax.test_both_constraints",
     "test_genai_ref_maximum_review.RefMax.test_cli",
-    "test_genai_ref_maximum_review.RefMax.test_scope"
+    "test_genai_ref_maximum_review.RefMax.test_scope",
+    "test_node_schema_relay.NodeSchemaRelayTests.test_archived_native_go_wire",
+    "test_node_schema_relay.NodeSchemaRelayTests.test_native_relay_routes",
+    "test_node_schema_relay.NodeSchemaRelayTests.test_semantic_vs_lexical_boundaries"
   ],
   "pilots/shell-fences": [
     "test_check.ShellFenceTests.test_markdown_literal_nested_not_shell",

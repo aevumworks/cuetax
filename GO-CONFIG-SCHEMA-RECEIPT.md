@@ -77,3 +77,9 @@ python -B pilots/schema-format/go_config_schema_native_review.py /tmp/go-schema-
 The [recorded summary](pilots/schema-format/observed-go-config-schema.json)
 is a local serialization experiment. It deliberately reports unavailable
 evidence separately from changed evidence.
+
+## Downstream relay boundary
+
+[Actual Node relay replay](pilots/schema-format/NODE-SCHEMA-RELAY.md):
+the earlier exact Go capture can still be rounded by an ordinary
+JavaScript intermediary; verify the final captured schema independently.

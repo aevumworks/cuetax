@@ -1,0 +1,963 @@
+{
+  "actual_go": {
+    "archived": {
+      "matched": true,
+      "state": "object"
+    },
+    "aware": {
+      "matched": true,
+      "state": "object"
+    },
+    "aware_then_ordinary": {
+      "matched": false,
+      "state": "object"
+    },
+    "ordinary": {
+      "matched": false,
+      "state": "object"
+    },
+    "two_aware": {
+      "matched": true,
+      "state": "object"
+    }
+  },
+  "cases": [
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "0"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": true,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": true,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "-0"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "1"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": true,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": true,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "1.0"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": true,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": true,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "1E+000"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "-1"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "0.1"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "0.10000000000000001"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "1.0000000000000001"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "1.234567890123456789"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "1e-300"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "1e-1000"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "1e309"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "9007199254740991"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "9007199254740992"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "9007199254740993"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "9223372036854775807"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "-9223372036854775809"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "18446744073709551615"
+    },
+    {
+      "routes": {
+        "archived": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        },
+        "aware_then_ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "null": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "null"
+        },
+        "omitted": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "omitted"
+        },
+        "ordinary": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "spread": {
+          "matched": false,
+          "spelling_matches": false,
+          "state": "object"
+        },
+        "two_aware": {
+          "matched": true,
+          "spelling_matches": true,
+          "state": "object"
+        }
+      },
+      "token": "18446744073709551616"
+    }
+  ],
+  "counts": {
+    "archived": {
+      "semantic": 20,
+      "spelling": 20
+    },
+    "aware": {
+      "semantic": 20,
+      "spelling": 20
+    },
+    "aware_then_ordinary": {
+      "semantic": 10,
+      "spelling": 7
+    },
+    "null": {
+      "semantic": 0,
+      "spelling": 0
+    },
+    "omitted": {
+      "semantic": 0,
+      "spelling": 0
+    },
+    "ordinary": {
+      "semantic": 10,
+      "spelling": 7
+    },
+    "spread": {
+      "semantic": 0,
+      "spelling": 0
+    },
+    "two_aware": {
+      "semantic": 20,
+      "spelling": 20
+    }
+  },
+  "default_number_equality": true,
+  "node": "v24.24.0",
+  "source_aware": true
+}

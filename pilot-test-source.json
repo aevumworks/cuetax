@@ -216,6 +216,11 @@
       "size": 2165
     },
     {
+      "path": "pilots/schema-format/test_node_schema_relay.py",
+      "sha256": "bc2373fa16756eebc6f0b1d14ce1b44e506c58a935b27b4b904c171761360423",
+      "size": 1707
+    },
+    {
       "path": "pilots/shell-fences/test_check.py",
       "sha256": "3f9c8cf411dc0c5e40715c6672ba8e6a3bada0692d548086c14ab8fa56ca30d9",
       "size": 1239
