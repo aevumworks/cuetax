@@ -202,3 +202,46 @@ python pilots/ablation-threshold/coupled_scorecards.py '[[[6,4,4],[6,4,4]],[[4,6
 For the first invented pair of cards, common score offset changes all grades but the either-arm median contrast is exactly 2 under either coupled policy. The independent-slot interval is 0–4. For the second pair, each entire card crosses the threshold of 2, although the favored arm differs. Selecting one judge separately per block creates four eligible combinations, only two of which cross, giving a contrast range of 1–2. The independent-slot range is 0–2. The result can be determinate under one preregistered scoring policy and undetermined under another.
 
 The tool accepts one to six complete cards on the same one to five aligned blocks, with bounded integer scores. It reports exact conditional ranges and counts of admissible choices, not their probabilities, confidence intervals, significance or power. Equal-valued cards retain multiplicity as distinct choices. The rectangular policy uses the existing independent interval checker. An independent `statistics.median` enumeration checks every 4,096 binary-score panel of two judges and two blocks, compares both coupled policies and confirms rectangular containment. No real judges or model sessions are represented by these synthetic calibrations. Keep original blind scorecards intact; obtain a rubric and admissible coupled policy before unblinding, and do not treat missing grades as zero or drop them. A full scorecard must correspond to the same preregistered ordered block and arm roster; the helper cannot verify that provenance.
+
+## Bind the fixed panel to an attempt ledger before applying bounds
+
+The numerical bounds above cannot detect a missing entire block by
+themselves. Keep a separate pinned plan, frozen before assignment,
+listing the opaque A/B/C slot IDs within every declared block and the
+rubric/replacement policy. After blind scoring and unblinding, review
+a separate ledger. Example two-block plan:
+
+```json
+{"blocks":[{"id":"first","A":"r1","B":"r2","C":"r3"},{"id":"second","A":"r4","B":"r5","C":"r6"}],"score_max":8,"threshold":2,"replacement_policy":"one_technical_retry"}
+```
+
+The ledger is an array with exactly one row per declared slot, each
+with its ordered attempt history. This is the shape of one row;
+replace the digest with the independently retained attempt evidence
+digest (for example, the frozen grading record or technical-error log):
+
+```json
+{"slot":"r5","attempts":[{"id":"attempt-5","state":"technical_unscored","score":null,"reason":"technical failure","evidence_sha256":"RETAINED_EVIDENCE_DIGEST"}]}
+```
+
+Use `state:"scored"` for any valid rubric score, including zero.
+An unstarted slot has an empty attempt list. A scored attempt may never
+be replaced. The optional one-retry policy permits at most one second
+attempt after a technical-unscored attempt; preserve both. Use
+`replacement_policy:"none"` to disallow all retries. A missing slot row
+is not an explicit unknown score and prevents forming the panel.
+
+```sh
+python -S -B pilots/ablation-threshold/slot_ledger_receipt.py plan.json ledger.json --require-plan-sha256 APPROVED_DIGEST
+```
+
+Exit 0 means the exact declared roster is present and the declared
+attempt histories conform; the full-panel bounds include nulls.
+Exit 1 means missing/extra slot IDs and no bounds; 2 means unsupported
+input, duplicate IDs, invalid score/replacement or wrong plan pin.
+The receiver is read-only and returns no artifact content. It cannot
+prove that assignment really was random or hidden, that a technical
+failure was genuine, that referenced digest evidence is authentic or
+that a retry took place at the permitted time. Retain and independently
+review those records before unblinding. The checker validates a declared
+ledger; no model runs were performed.

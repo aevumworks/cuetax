@@ -57,7 +57,7 @@ over-edits, not a counterfactual for the trigger task.
   technical replacement lineage. Do not drop an incomplete randomized
   block after unblinding. The [fixed-panel bound control](pilots/ablation-threshold/README.md#before-the-trial-preserve-missing-score-semantics)
   illustrates a separate 0–8 practical cutoff, not this pilot's binary
-  primary endpoint.
+  primary endpoint. The [slot-ledger receipt](pilots/ablation-threshold/README.md#bind-the-fixed-panel-to-an-attempt-ledger-before-applying-bounds) separately checks the declared complete roster and predeclared retry rule.
 - A useful follow-on hypothesis is that up-front guidance increases trigger
   correctness while on-demand guidance reduces unnecessary effort in
   non-trigger tasks. This small pilot can validate measurement and reveal

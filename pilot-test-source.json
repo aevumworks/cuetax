@@ -21,6 +21,11 @@
       "size": 2264
     },
     {
+      "path": "pilots/ablation-threshold/test_slot_ledger_receipt.py",
+      "sha256": "efe1678d92185ef2efa34ca8339112df7315854e6dae947760c98b2ede299ffd",
+      "size": 3162
+    },
+    {
       "path": "pilots/ablation-threshold/test_threshold_audit.py",
       "sha256": "4d201a466bdcf1b05a8919509dde2a94a5a660356c793be2f99bc9c4bec89d28",
       "size": 1954
