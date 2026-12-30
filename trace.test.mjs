@@ -151,3 +151,28 @@ test("cache reuse, actual edits, no-op edits and reverts preserve exact checkpoi
     assert.equal(r.firstAndFinalSameSnapshot,same(submitted,state));
   }
 });
+
+test("long repeated checks retain first phase and designated result independently",()=>{
+  const initial={src:h(0)},events=[];
+  const add=e=>events.push({ms:events.length,...e});
+  add({type:"cue",source:"upfront"});
+  for(let i=0;i<10000;i++){
+    add(start("pre-"+i));add(done("pre-"+i,"pass"));
+  }
+  add(edit("src",1));add({type:"checkpoint",id:"designated"});
+  add(start("selected"));add(grade("first","fail"));
+  add(done("selected","pass"));
+  for(let i=0;i<10000;i++){
+    add(start("post-"+i));add(done("post-"+i,"pass"));
+  }
+  add(start("pending"));add(grade("finish","pass"));
+  const r=summarizeTrace({initial,required:["src"],events,
+    intervention:{checkpoint:"designated",checkId:"selected",deliveryPhase:"after_first_submission"}});
+  assert.equal(r.checkResults,20001);
+  assert.equal(r.unreturnedChecks,1);
+  assert.equal(r.firstCheckStatus,"pass");assert.equal(r.firstCheckPhase,"before_first_submission");
+  assert.equal(r.visiblePassOnFirstSnapshot,false);assert.equal(r.visiblePassOnlyOnOtherSnapshot,true);
+  assert.equal(r.visiblePassOnFirstSnapshotButHiddenReject,false);
+  assert.equal(r.intervention.checkedDesignatedSnapshot,true);
+  assert.equal(r.intervention.designatedStatus,"pass");assert.deepEqual(r.intervention.deviations,[]);
+});

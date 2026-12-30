@@ -30,7 +30,10 @@ export function summarizeTrace({initial, required, events, intervention}) {
       .update(JSON.stringify(sortedPaths.map(path => [path, final.get(path)]))).digest("hex");
     return cachedSnapshot;
   };
-  const starts = new Map(), checkpoints = new Map(), checkResults = [];
+  const starts = new Map(), checkpoints = new Map();
+  const passSnapshots = new Set();
+  let checkCount = 0, check = null, designatedResult = null;
+  let hadPriorPass = false, priorPassOnFirst = false;
   let cue = null, first = null, finalStatus = null, lastMs = -1;
 
   for (const [index, event] of events.entries()) {
@@ -40,7 +43,7 @@ export function summarizeTrace({initial, required, events, intervention}) {
     switch (event.type) {
       case "cue":
         if (!sources.has(event.source) || cue !== null || (event.source === "upfront" && index !== 0)
-            || (event.source === "feedback" && !checkResults.length)) throw Error("invalid cue");
+            || (event.source === "feedback" && !checkCount)) throw Error("invalid cue");
         cue = {index, source:event.source, resultId:event.resultId};
         break;
       case "edit":
@@ -66,12 +69,21 @@ export function summarizeTrace({initial, required, events, intervention}) {
         const started = starts.get(event.id);
         if (!started || started.returned || !grades.has(event.status)) throw Error("invalid visible check result");
         started.returned = true;
-        checkResults.push({id:event.id, index, status:event.status, snapshot:started.snapshot});
+        checkCount++;
+        if (check === null || event.id === intervention?.checkId) {
+          const row = {id:event.id, index, status:event.status, snapshot:started.snapshot};
+          if (check === null) check = row;
+          if (event.id === intervention?.checkId) designatedResult = row;
+        }
+        if (first === null && event.status === "pass") passSnapshots.add(started.snapshot);
         break;
       }
       case "first":
         if (first !== null || !grades.has(event.status)) throw Error("invalid first submission");
         first = {index, status:event.status, snapshot:snapshot()};
+        hadPriorPass = passSnapshots.size > 0;
+        priorPassOnFirst = passSnapshots.has(first.snapshot);
+        passSnapshots.clear();
         break;
       case "finish":
         if (first === null || !grades.has(event.status)) throw Error("invalid final submission");
@@ -86,28 +98,26 @@ export function summarizeTrace({initial, required, events, intervention}) {
     (sum, [path, revisions]) => sum + [...revisions].filter(x => x !== final.get(path)).length, 0);
   const firstRequiredAfterCue = cue === null ? null : required.filter(path =>
     touched.has(path) && touched.get(path) > cue.index && final.get(path) !== baseline.get(path)).length;
-  const check = checkResults[0];
-  const beforeFirst = checkResults.filter(row => row.index < first.index && row.status === "pass");
   const summary = {
     firstStatus:first.status,
     finalStatus,
     cueSource:cue?.source ?? null,
     firstCheckStatus:check?.status ?? null,
     firstCheckPhase:check ? check.index < first.index ? "before_first_submission" : "after_first_submission" : null,
-    checkResults:checkResults.length,
-    unreturnedChecks:starts.size - checkResults.length,
+    checkResults:checkCount,
+    unreturnedChecks:starts.size - checkCount,
     firstAndFinalSameSnapshot:first.snapshot === snapshot(),
-    visiblePassOnFirstSnapshot:beforeFirst.some(row => row.snapshot === first.snapshot),
-    visiblePassOnlyOnOtherSnapshot:beforeFirst.length > 0 && beforeFirst.every(row => row.snapshot !== first.snapshot),
+    visiblePassOnFirstSnapshot:priorPassOnFirst,
+    visiblePassOnlyOnOtherSnapshot:hadPriorPass && !priorPassOnFirst,
     firstFailThenPass:first.status === "fail" && finalStatus === "pass",
-    visiblePassOnFirstSnapshotButHiddenReject:first.status === "fail" && beforeFirst.some(row => row.snapshot === first.snapshot),
+    visiblePassOnFirstSnapshotButHiddenReject:first.status === "fail" && priorPassOnFirst,
     preCueDistinctRevisionsNotInFinal:notRetained,
     requiredPathsFirstChangedAfterCueAndRetained:firstRequiredAfterCue,
   };
   if (intervention !== undefined) {
     const designated = checkpoints.get(intervention.checkpoint);
     const started = starts.get(intervention.checkId);
-    const result = checkResults.find(row => row.id === intervention.checkId);
+    const result = designatedResult;
     const deviations = [];
     if (!designated) deviations.push("CHECKPOINT_MISSING");
     if (!started) deviations.push("DESIGNATED_CHECK_NOT_STARTED");
