@@ -113,3 +113,41 @@ test("a same-snapshot result at the wrong phase remains a protocol deviation",()
   assert.deepEqual(out.intervention.deviations,["RESULT_DELIVERED_IN_WRONG_PHASE"]);
 });
 
+test("cache reuse, actual edits, no-op edits and reverts preserve exact checkpoint identity",()=>{
+  const paths=["20","3","日本語","a b","é","e\u0301","😀"];
+  const initial=Object.fromEntries(paths.map((p,i)=>[p,h(i)]));
+  const required=[...paths];
+  for(let bits=0;bits<256;bits++){
+    const state={...initial}, events=[];
+    const add=e=>events.push({ms:events.length,...e});
+    const apply=(path,value)=>{
+      state[path]=value;
+      add({type:"edit",path,hash:value});
+    };
+    const same=(a,b)=>paths.every(p=>a[p]===b[p]);
+    if(bits&1)apply(paths[0],h(15));
+    add({type:"checkpoint",id:"x0"});
+    const checkpoint={...state};
+    if(bits&2)apply(paths[1],h(14));
+    if(bits&4)apply(paths[1],state[paths[1]]); // no-op
+    add(start("x"));
+    const checked={...state};
+    if(bits&8)apply(paths[2],h(13));
+    if(bits&16)apply(paths[1],initial[paths[1]]);
+    add(done("x","pass"));
+    if(bits&32)apply(paths[0],initial[paths[0]]);
+    add(grade("first","fail"));
+    const submitted={...state};
+    if(bits&64)apply(paths[2],initial[paths[2]]);
+    if(bits&128)apply(paths[0],h(12));
+    add(grade("finish","pass"));
+    const r=summarizeTrace({initial,required,events,
+      intervention:{checkpoint:"x0",checkId:"x",deliveryPhase:"before_first_submission"}});
+    assert.equal(r.intervention.checkedDesignatedSnapshot,same(checkpoint,checked));
+    assert.deepEqual(r.intervention.deviations,same(checkpoint,checked)?[]:["DESIGNATED_SNAPSHOT_MISMATCH"]);
+    assert.equal(r.visiblePassOnFirstSnapshot,same(checked,submitted));
+    assert.equal(r.visiblePassOnlyOnOtherSnapshot,!same(checked,submitted));
+    assert.equal(r.visiblePassOnFirstSnapshotButHiddenReject,same(checked,submitted));
+    assert.equal(r.firstAndFinalSameSnapshot,same(submitted,state));
+  }
+});

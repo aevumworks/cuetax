@@ -20,8 +20,16 @@ export function summarizeTrace({initial, required, events, intervention}) {
       || new Set(required).size !== required.length) throw Error("invalid artifact baseline");
   const baseline = new Map(Object.entries(initial));
   const final = new Map(baseline), early = new Map(), touched = new Map();
-  const snapshot = () => createHash("sha256").update(JSON.stringify([...final].sort(
-    ([a],[b]) => a < b ? -1 : a > b ? 1 : 0))).digest("hex");
+  // Artifact keys are fixed by the validated baseline. Snapshot IDs must
+  // still use the original sorted JSON encoding, but repeated checks on
+  // unchanged bytes need not sort or hash the same roster again.
+  const sortedPaths = [...baseline.keys()].sort();
+  let cachedSnapshot = null;
+  const snapshot = () => {
+    if (cachedSnapshot === null) cachedSnapshot = createHash("sha256")
+      .update(JSON.stringify(sortedPaths.map(path => [path, final.get(path)]))).digest("hex");
+    return cachedSnapshot;
+  };
   const starts = new Map(), checkpoints = new Map(), checkResults = [];
   let cue = null, first = null, finalStatus = null, lastMs = -1;
 
@@ -44,6 +52,7 @@ export function summarizeTrace({initial, required, events, intervention}) {
           early.get(event.path).add(event.hash);
         }
         final.set(event.path, event.hash);
+        cachedSnapshot = null;
         break;
       case "checkpoint":
         if (!label(event.id) || checkpoints.has(event.id)) throw Error("invalid checkpoint");

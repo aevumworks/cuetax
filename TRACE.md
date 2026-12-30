@@ -66,3 +66,46 @@ both traces. One late result pertains to the intended first edited candidate,
 the other to a later edit. Previously the two summaries were identical.
 With designated checkpoints, the latter is now marked as a mismatch without
 relabeling either failed check as successful.
+
+## Repeated checks on one captured snapshot
+
+The snapshot function caches the original sorted-JSON SHA-256 fingerprint
+until an actual artifact edit changes its value. The path roster is fixed
+by the validated baseline. No-op edits do not invalidate the cache; reverts
+do, and the subsequent fingerprint still matches the original bytes.
+This changes neither the digest encoding nor the report's interpretation.
+
+A synthetic 10,000-path trace with 500 checkpoints and 500 passing checks,
+five actual edits, and completed first/final submissions produced identical
+complete reports before and after this change. On Node 24.24.0, three
+alternating warmed runs had median **6,809.6 ms → 55.24 ms** (123x).
+This is a repeated-check development workload, not a claimed model or
+agent speedup. If every snapshot follows an edit, each still requires a
+full canonical digest. The test suite exercises 256 combinations of
+unchanged values, real edits, no-op edits, reverts, and check/submission
+identity; equality is independently checked against the artifact values.
+
+Reproduce the workload in each checked-out version of the repository:
+
+```js
+import {summarizeTrace} from './trace.mjs';
+import {performance} from 'node:perf_hooks';
+const h = n => n.toString(16).padStart(64, '0');
+const initial = Object.fromEntries(Array.from({length:10000},
+  (_,i) => ['p'+(10000-i),h(i)]));
+const events = [];
+const append = e => events.push({ms:events.length,...e});
+for (let i=0;i<500;i++) {
+  if (i%100===0) append({type:'edit',path:'p1',hash:h(10001+i)});
+  append({type:'checkpoint',id:'c'+i});
+  append({type:'check_start',id:'x'+i});
+  append({type:'check_result',id:'x'+i,status:'pass'});
+}
+append({type:'first',status:'pass'});
+append({type:'finish',status:'pass'});
+const trace={initial,required:['p1'],events};
+summarizeTrace(trace);
+const start=performance.now();
+const report=summarizeTrace(trace);
+console.log(performance.now()-start,report);
+```
