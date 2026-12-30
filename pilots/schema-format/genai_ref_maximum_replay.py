@@ -10,7 +10,7 @@ TLS=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 def offline(event,args):
  if event in {"socket.connect","socket.getaddrinfo"}:raise AssertionError("network forbidden")
 
-def wire(schema,raw):
+def wire(schema,raw,runner):
     requests=[]
     def recv(req):
         assert req.url.host=="127.0.0.1" and req.url.port==1 and req.method=="POST"
@@ -23,17 +23,17 @@ def wire(schema,raw):
       try:
         args={"response_json_schema":schema} if raw else {"response_schema":schema}
         c.models.generate_content(model="fixture",contents="fictional",config={"response_mime_type":"application/json",**args})
-      finally:asyncio.run(c.aio.aclose());c.close()
+      finally:runner.run(c.aio.aclose());c.close()
     assert len(requests)==1
     return requests[0]
-def validity_cases():
+def validity_cases(runner):
  rows={}
  for shared in (10,20):
   for local in (10,20):
    source={"type":"object","$defs":{"Value":{"type":"integer","maximum":shared}},"properties":{"measure":{"$ref":"#/$defs/Value","maximum":local}},"required":["measure"]}
    vals=[{"measure":x} for x in (0,10,11,20,21)]
    converted=types.Schema.from_json_schema(json_schema=types.JSONSchema.model_validate(source))
-   native_config=wire(converted,False);direct_config=wire(source,True)
+   native_config=wire(converted,False,runner);direct_config=wire(source,True,runner)
    native=native_config["responseSchema"];direct=direct_config["responseJsonSchema"]
    approved=Draft202012Validator(source)
    got=Draft202012Validator(direct)
@@ -50,6 +50,11 @@ def validity_cases():
    rows[f"{shared}:{local}"]={"native_receipt":native_receipt,"direct_receipt":direct_receipt,"source":expected,"direct":direct_results,"converted_maximum":ceiling,"converted":projected,"naive_override":overwrite}
  return rows
 if __name__=="__main__":
- sys.addaudithook(offline)
- v=validity_cases()
+ # Windows creates an internal socket pair when initializing its event loop.
+ # Initialize that loop once, before the experiment, and keep network denial
+ # active for every mock request and client cleanup.
+ with asyncio.Runner() as runner:
+  runner.get_loop()
+  sys.addaudithook(offline)
+  v=validity_cases(runner)
  print(json.dumps({"sdk":genai.__version__,"requests":2*len(v),"constraints":v},sort_keys=True,indent=2))
