@@ -206,6 +206,11 @@
       "size": 1134
     },
     {
+      "path": "pilots/schema-format/test_alias_handoff_receipt.py",
+      "sha256": "c6b424c540af5aefa270feff6a386cdd73dfdb9ce758eae96bc1946eac843c56",
+      "size": 2534
+    },
+    {
       "path": "pilots/schema-format/test_genai_ref_maximum_review.py",
       "sha256": "14deb3ed763089a94ea14bd6375e7419bf908517fb6b701e3884e1812d9c4400",
       "size": 2165

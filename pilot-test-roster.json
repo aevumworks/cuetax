@@ -157,6 +157,8 @@
     "test_replay.ReleaseContextTests.test_preserved_native_observation_contract"
   ],
   "pilots/schema-format": [
+    "test_alias_handoff_receipt.AliasHandoff.test_cli_and_captured_matrix",
+    "test_alias_handoff_receipt.AliasHandoff.test_independent_mapping_controls",
     "test_genai_ref_maximum_review.RefMax.test_both_constraints",
     "test_genai_ref_maximum_review.RefMax.test_cli",
     "test_genai_ref_maximum_review.RefMax.test_scope"
