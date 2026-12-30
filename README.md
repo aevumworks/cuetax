@@ -203,6 +203,8 @@ value preservation. A strict successful float parse can still alter a
 large integer. Use an explicit agreement and preservation gate; no model
 or provider API runs.
 
+[Alias and serialization mode receipt](pilots/schema-format/ALIAS-MODE-HANDOFF.md): 12 actual Pydantic exports; four valid serialization-schema outputs still carry wrong independent values.
+
 [Native object handoff qualification](pilots/schema-format/README.md#a-valid-object-can-become-invalid-or-incomplete-during-handoff): actual Pydantic validation and four dump policies show why schema-valid inputs/outputs can still lose required nulls or explicit fields. Bounded declarative flat model and redacted per-case acceptance counts.
 
 [Actual OpenAI Python SDK mock-tool qualification](pilots/schema-format/README.md#actual-openai-python-sdk-strict-declaration-versus-local-mock-parsing): 18 intercepted calls to the public SDK parser with identical strict tool schema on the wire; compare duplicate-aware input/declared schema against typed and raw local parsing, never dispatch or call a provider.

@@ -1,0 +1,24 @@
+name: Native alias and serialization handoff
+on:
+  push:
+    paths: ['pilots/schema-format/alias_*','pilots/schema-format/observed-alias-mode.json','pilots/schema-format/test_alias_handoff_receipt.py','pilots/schema-format/ALIAS-MODE-HANDOFF.md','.github/workflows/alias-mode-native.yml']
+  pull_request:
+    paths: ['pilots/schema-format/alias_*','pilots/schema-format/observed-alias-mode.json','pilots/schema-format/test_alias_handoff_receipt.py','pilots/schema-format/ALIAS-MODE-HANDOFF.md','.github/workflows/alias-mode-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest discover -s pilots/schema-format -p test_alias_handoff_receipt.py
+      - run: python -O -S -B -m unittest discover -s pilots/schema-format -p test_alias_handoff_receipt.py
+      - run: python -m pip install pydantic==2.13.4 jsonschema==4.26.0
+      - run: |
+          python -B pilots/schema-format/alias_mode_replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('pilots/schema-format/observed-alias-mode.json'))"

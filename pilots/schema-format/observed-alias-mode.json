@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "case": 0,
+      "changed_values": 0,
+      "input_validation_schema_valid": true,
+      "matched": false,
+      "missing_fields": 3,
+      "mode": "default",
+      "output_serialization_schema_valid": false,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 3
+    },
+    {
+      "case": 0,
+      "changed_values": 0,
+      "input_validation_schema_valid": true,
+      "matched": true,
+      "missing_fields": 0,
+      "mode": "alias",
+      "output_serialization_schema_valid": true,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 0
+    },
+    {
+      "case": 0,
+      "changed_values": 0,
+      "input_validation_schema_valid": true,
+      "matched": false,
+      "missing_fields": 1,
+      "mode": "alias_round_trip",
+      "output_serialization_schema_valid": false,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 0
+    },
+    {
+      "case": 0,
+      "changed_values": 0,
+      "input_validation_schema_valid": true,
+      "matched": false,
+      "missing_fields": 1,
+      "mode": "alias_exclude_computed",
+      "output_serialization_schema_valid": false,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 0
+    },
+    {
+      "case": 0,
+      "changed_values": 1,
+      "input_validation_schema_valid": true,
+      "matched": false,
+      "missing_fields": 0,
+      "mode": "wrong_computed",
+      "output_serialization_schema_valid": true,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 0
+    },
+    {
+      "case": 0,
+      "changed_values": 2,
+      "input_validation_schema_valid": true,
+      "matched": false,
+      "missing_fields": 0,
+      "mode": "swapped_alias_values",
+      "output_serialization_schema_valid": true,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 0
+    },
+    {
+      "case": 1,
+      "changed_values": 0,
+      "input_validation_schema_valid": true,
+      "matched": false,
+      "missing_fields": 3,
+      "mode": "default",
+      "output_serialization_schema_valid": false,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 3
+    },
+    {
+      "case": 1,
+      "changed_values": 0,
+      "input_validation_schema_valid": true,
+      "matched": true,
+      "missing_fields": 0,
+      "mode": "alias",
+      "output_serialization_schema_valid": true,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 0
+    },
+    {
+      "case": 1,
+      "changed_values": 0,
+      "input_validation_schema_valid": true,
+      "matched": false,
+      "missing_fields": 1,
+      "mode": "alias_round_trip",
+      "output_serialization_schema_valid": false,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 0
+    },
+    {
+      "case": 1,
+      "changed_values": 0,
+      "input_validation_schema_valid": true,
+      "matched": false,
+      "missing_fields": 1,
+      "mode": "alias_exclude_computed",
+      "output_serialization_schema_valid": false,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 0
+    },
+    {
+      "case": 1,
+      "changed_values": 1,
+      "input_validation_schema_valid": true,
+      "matched": false,
+      "missing_fields": 0,
+      "mode": "wrong_computed",
+      "output_serialization_schema_valid": true,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 0
+    },
+    {
+      "case": 1,
+      "changed_values": 2,
+      "input_validation_schema_valid": true,
+      "matched": false,
+      "missing_fields": 0,
+      "mode": "swapped_alias_values",
+      "output_serialization_schema_valid": true,
+      "output_validation_schema_valid": false,
+      "unexpected_fields": 0
+    }
+  ],
+  "pydantic": "2.13.4"
+}
