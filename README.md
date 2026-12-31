@@ -3,6 +3,8 @@
 
 This offline **qualification evaluator**, not a completed agent study, uses a tiny, practical change on an MIT-licensed HandoffCut snapshot. It gives the same objective feedback to any condition. No model API, network, dependency installation or candidate-code execution.
 
+[Per-use schema annotation receipt](SCHEMA-ANNOTATION-RECEIPT.md) checks converted property descriptions, titles and defaults against an independently selected contract.
+
 ## Verify compiler query-order observations
 
 [TypeScript query-order receipt](pilots/typescript-query-order/README.md): 30 native snapshots and a dependency-free receiver identify when the same source produces different displayed types.
