@@ -1,0 +1,84 @@
+{
+  "source_sha256": "a250815519e2a89054a6b45efa82eff1df0c6f591ad1f3f2f391014651eadad0",
+  "cases": 128,
+  "summary": {
+    "native": {
+      "calls": 128,
+      "missing": 216,
+      "matched": 16
+    },
+    "explicit": {
+      "calls": 128,
+      "missing": 0,
+      "matched": 128
+    }
+  },
+  "examples": [
+    {
+      "rows": [
+        {
+          "a,b,c,d": "MARK_0000"
+        },
+        {
+          "a": "MARK_0001",
+          "b,c,d": "MARK_0002"
+        }
+      ],
+      "native": "| A,b,c,d |\n| --- |\n| MARK_0000 |\n| undefined |",
+      "missing": [
+        "MARK_0001",
+        "MARK_0002"
+      ]
+    },
+    {
+      "rows": [
+        {
+          "a,b,c,d": "MARK_0000"
+        },
+        {
+          "a,b": "MARK_0001",
+          "c,d": "MARK_0002"
+        }
+      ],
+      "native": "| A,b,c,d |\n| --- |\n| MARK_0000 |\n| undefined |",
+      "missing": [
+        "MARK_0001",
+        "MARK_0002"
+      ]
+    },
+    {
+      "rows": [
+        {
+          "a,b,c,d": "MARK_0000"
+        },
+        {
+          "a": "MARK_0001",
+          "b": "MARK_0002",
+          "c,d": "MARK_0003"
+        }
+      ],
+      "native": "| A,b,c,d |\n| --- |\n| MARK_0000 |\n| undefined |",
+      "missing": [
+        "MARK_0001",
+        "MARK_0002",
+        "MARK_0003"
+      ]
+    },
+    {
+      "rows": [
+        {
+          "a,b,c,d": "MARK_0000"
+        },
+        {
+          "a,b,c": "MARK_0001",
+          "d": "MARK_0002"
+        }
+      ],
+      "native": "| A,b,c,d |\n| --- |\n| MARK_0000 |\n| undefined |",
+      "missing": [
+        "MARK_0001",
+        "MARK_0002"
+      ]
+    }
+  ]
+}

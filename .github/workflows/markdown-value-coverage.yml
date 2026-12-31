@@ -1,0 +1,24 @@
+name: Native Markdown value coverage
+on:
+  push:
+    paths: ['.github/workflows/markdown-value-coverage.yml','pilots/markdown-value-coverage/**']
+  pull_request:
+    paths: ['.github/workflows/markdown-value-coverage.yml','pilots/markdown-value-coverage/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test pilots/markdown-value-coverage/reference.test.mjs
+      - run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/4b0312ccb8e66991d2d927894b1baf2eaf4c3268/packages/core/src/utils/markdownUtils.ts -o reviewed-markdown-utils.ts
+          node pilots/markdown-value-coverage/replay.mjs reviewed-markdown-utils.ts > actual.json
+          cmp actual.json pilots/markdown-value-coverage/observed.json

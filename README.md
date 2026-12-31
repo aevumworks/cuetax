@@ -431,3 +431,8 @@ successful capture receipt. No provider calls or real user sessions.
 
 See the [actual replay](pilots/tool-output-identity/replay.mjs) and
 [recorded results](pilots/tool-output-identity/observed.json).
+
+**Preview completeness:** [JSON-to-Markdown value coverage](pilots/markdown-value-coverage/README.md)
+tests 128 native key-partition arrays with independent scalar markers. A
+correct-looking table may omit values; exact key-set routing preserves
+the markers in all tested controls.
