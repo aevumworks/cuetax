@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "name": "native",
+      "exit": 1,
+      "different": [
+        "one-literal",
+        "two-literals",
+        "boolean-exhaustive"
+      ]
+    },
+    {
+      "name": "consistent",
+      "exit": 0,
+      "different": []
+    },
+    {
+      "name": "missing",
+      "exit": 1,
+      "different": [
+        "one-literal"
+      ]
+    },
+    {
+      "name": "duplicate",
+      "exit": 2,
+      "different": null
+    },
+    {
+      "name": "bad-pin",
+      "exit": 2,
+      "different": null
+    },
+    {
+      "name": "wrong-version",
+      "exit": 2,
+      "different": null
+    }
+  ],
+  "inputs_unchanged": true
+}

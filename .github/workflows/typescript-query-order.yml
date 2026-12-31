@@ -1,0 +1,26 @@
+name: Native TypeScript query-order observation
+on:
+  push:
+    paths: ['.github/workflows/typescript-query-order.yml','pilots/typescript-query-order/**']
+  pull_request:
+    paths: ['.github/workflows/typescript-query-order.yml','pilots/typescript-query-order/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test pilots/typescript-query-order/receipt.test.mjs
+      - run: npm ci --ignore-scripts --include=optional --prefix pilots/typescript-query-order
+      - run: |
+          node pilots/typescript-query-order/replay.mjs > actual.json
+          cmp actual.json pilots/typescript-query-order/observed.json
+          node pilots/typescript-query-order/cli-replay.mjs > cli.json
+          cmp cli.json pilots/typescript-query-order/cli-observed.json

@@ -1,0 +1,376 @@
+{
+  "plan": {
+    "version": "7.2.0-dev.20261217.1",
+    "cases": [
+      {
+        "id": "one-literal",
+        "source_sha256": "cfbcd2fc84ac53e1aaa98ea6005580495dd8ace1a3a206ba0b4fe141ba8afb4d"
+      },
+      {
+        "id": "two-literals",
+        "source_sha256": "ffac6cb0b10904ed12a0a4cceee76c29b84171989af1640317ce38fff84b1333"
+      },
+      {
+        "id": "partial-control",
+        "source_sha256": "aa68eba6a781e3efe484c00836366b306ba1920bcdebe026924bc1c7d4528286"
+      },
+      {
+        "id": "return-control",
+        "source_sha256": "dfca386b380546d42dbacdc5892671be23fab8a66cbb823a527dfd5348e50d33"
+      },
+      {
+        "id": "boolean-exhaustive",
+        "source_sha256": "af01ff1c1b29a2b2512a297296b431deaf79182dca172fef566621d7b0c07896"
+      }
+    ],
+    "schedules": [
+      "cold",
+      "warm",
+      "diagnostics"
+    ]
+  },
+  "rows": [
+    {
+      "repeat": 0,
+      "observed": [
+        {
+          "id": "one-literal",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "cfbcd2fc84ac53e1aaa98ea6005580495dd8ace1a3a206ba0b4fe141ba8afb4d",
+          "schedule": "cold",
+          "display": "\"done\" | undefined"
+        },
+        {
+          "id": "one-literal",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "cfbcd2fc84ac53e1aaa98ea6005580495dd8ace1a3a206ba0b4fe141ba8afb4d",
+          "schedule": "warm",
+          "display": "string"
+        },
+        {
+          "id": "one-literal",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "cfbcd2fc84ac53e1aaa98ea6005580495dd8ace1a3a206ba0b4fe141ba8afb4d",
+          "schedule": "diagnostics",
+          "display": "\"done\" | undefined"
+        },
+        {
+          "id": "two-literals",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "ffac6cb0b10904ed12a0a4cceee76c29b84171989af1640317ce38fff84b1333",
+          "schedule": "cold",
+          "display": "1 | 2 | undefined"
+        },
+        {
+          "id": "two-literals",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "ffac6cb0b10904ed12a0a4cceee76c29b84171989af1640317ce38fff84b1333",
+          "schedule": "warm",
+          "display": "1 | 2"
+        },
+        {
+          "id": "two-literals",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "ffac6cb0b10904ed12a0a4cceee76c29b84171989af1640317ce38fff84b1333",
+          "schedule": "diagnostics",
+          "display": "1 | 2 | undefined"
+        },
+        {
+          "id": "partial-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "aa68eba6a781e3efe484c00836366b306ba1920bcdebe026924bc1c7d4528286",
+          "schedule": "cold",
+          "display": "1 | undefined"
+        },
+        {
+          "id": "partial-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "aa68eba6a781e3efe484c00836366b306ba1920bcdebe026924bc1c7d4528286",
+          "schedule": "warm",
+          "display": "1 | undefined"
+        },
+        {
+          "id": "partial-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "aa68eba6a781e3efe484c00836366b306ba1920bcdebe026924bc1c7d4528286",
+          "schedule": "diagnostics",
+          "display": "1 | undefined"
+        },
+        {
+          "id": "return-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "dfca386b380546d42dbacdc5892671be23fab8a66cbb823a527dfd5348e50d33",
+          "schedule": "cold",
+          "display": "number"
+        },
+        {
+          "id": "return-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "dfca386b380546d42dbacdc5892671be23fab8a66cbb823a527dfd5348e50d33",
+          "schedule": "warm",
+          "display": "number"
+        },
+        {
+          "id": "return-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "dfca386b380546d42dbacdc5892671be23fab8a66cbb823a527dfd5348e50d33",
+          "schedule": "diagnostics",
+          "display": "number"
+        },
+        {
+          "id": "boolean-exhaustive",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "af01ff1c1b29a2b2512a297296b431deaf79182dca172fef566621d7b0c07896",
+          "schedule": "cold",
+          "display": "2 | 3 | undefined"
+        },
+        {
+          "id": "boolean-exhaustive",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "af01ff1c1b29a2b2512a297296b431deaf79182dca172fef566621d7b0c07896",
+          "schedule": "warm",
+          "display": "2 | 3"
+        },
+        {
+          "id": "boolean-exhaustive",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "af01ff1c1b29a2b2512a297296b431deaf79182dca172fef566621d7b0c07896",
+          "schedule": "diagnostics",
+          "display": "2 | 3 | undefined"
+        }
+      ],
+      "receipt": {
+        "matched": false,
+        "cases": 5,
+        "observations": 15,
+        "differences": [
+          {
+            "id": "one-literal",
+            "missing": [],
+            "displays": [
+              [
+                "cold",
+                "\"done\" | undefined"
+              ],
+              [
+                "warm",
+                "string"
+              ],
+              [
+                "diagnostics",
+                "\"done\" | undefined"
+              ]
+            ]
+          },
+          {
+            "id": "two-literals",
+            "missing": [],
+            "displays": [
+              [
+                "cold",
+                "1 | 2 | undefined"
+              ],
+              [
+                "warm",
+                "1 | 2"
+              ],
+              [
+                "diagnostics",
+                "1 | 2 | undefined"
+              ]
+            ]
+          },
+          {
+            "id": "boolean-exhaustive",
+            "missing": [],
+            "displays": [
+              [
+                "cold",
+                "2 | 3 | undefined"
+              ],
+              [
+                "warm",
+                "2 | 3"
+              ],
+              [
+                "diagnostics",
+                "2 | 3 | undefined"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "repeat": 1,
+      "observed": [
+        {
+          "id": "one-literal",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "cfbcd2fc84ac53e1aaa98ea6005580495dd8ace1a3a206ba0b4fe141ba8afb4d",
+          "schedule": "cold",
+          "display": "\"done\" | undefined"
+        },
+        {
+          "id": "one-literal",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "cfbcd2fc84ac53e1aaa98ea6005580495dd8ace1a3a206ba0b4fe141ba8afb4d",
+          "schedule": "warm",
+          "display": "string"
+        },
+        {
+          "id": "one-literal",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "cfbcd2fc84ac53e1aaa98ea6005580495dd8ace1a3a206ba0b4fe141ba8afb4d",
+          "schedule": "diagnostics",
+          "display": "\"done\" | undefined"
+        },
+        {
+          "id": "two-literals",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "ffac6cb0b10904ed12a0a4cceee76c29b84171989af1640317ce38fff84b1333",
+          "schedule": "cold",
+          "display": "1 | 2 | undefined"
+        },
+        {
+          "id": "two-literals",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "ffac6cb0b10904ed12a0a4cceee76c29b84171989af1640317ce38fff84b1333",
+          "schedule": "warm",
+          "display": "1 | 2"
+        },
+        {
+          "id": "two-literals",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "ffac6cb0b10904ed12a0a4cceee76c29b84171989af1640317ce38fff84b1333",
+          "schedule": "diagnostics",
+          "display": "1 | 2 | undefined"
+        },
+        {
+          "id": "partial-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "aa68eba6a781e3efe484c00836366b306ba1920bcdebe026924bc1c7d4528286",
+          "schedule": "cold",
+          "display": "1 | undefined"
+        },
+        {
+          "id": "partial-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "aa68eba6a781e3efe484c00836366b306ba1920bcdebe026924bc1c7d4528286",
+          "schedule": "warm",
+          "display": "1 | undefined"
+        },
+        {
+          "id": "partial-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "aa68eba6a781e3efe484c00836366b306ba1920bcdebe026924bc1c7d4528286",
+          "schedule": "diagnostics",
+          "display": "1 | undefined"
+        },
+        {
+          "id": "return-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "dfca386b380546d42dbacdc5892671be23fab8a66cbb823a527dfd5348e50d33",
+          "schedule": "cold",
+          "display": "number"
+        },
+        {
+          "id": "return-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "dfca386b380546d42dbacdc5892671be23fab8a66cbb823a527dfd5348e50d33",
+          "schedule": "warm",
+          "display": "number"
+        },
+        {
+          "id": "return-control",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "dfca386b380546d42dbacdc5892671be23fab8a66cbb823a527dfd5348e50d33",
+          "schedule": "diagnostics",
+          "display": "number"
+        },
+        {
+          "id": "boolean-exhaustive",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "af01ff1c1b29a2b2512a297296b431deaf79182dca172fef566621d7b0c07896",
+          "schedule": "cold",
+          "display": "2 | 3 | undefined"
+        },
+        {
+          "id": "boolean-exhaustive",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "af01ff1c1b29a2b2512a297296b431deaf79182dca172fef566621d7b0c07896",
+          "schedule": "warm",
+          "display": "2 | 3"
+        },
+        {
+          "id": "boolean-exhaustive",
+          "version": "7.2.0-dev.20261217.1",
+          "source_sha256": "af01ff1c1b29a2b2512a297296b431deaf79182dca172fef566621d7b0c07896",
+          "schedule": "diagnostics",
+          "display": "2 | 3 | undefined"
+        }
+      ],
+      "receipt": {
+        "matched": false,
+        "cases": 5,
+        "observations": 15,
+        "differences": [
+          {
+            "id": "one-literal",
+            "missing": [],
+            "displays": [
+              [
+                "cold",
+                "\"done\" | undefined"
+              ],
+              [
+                "warm",
+                "string"
+              ],
+              [
+                "diagnostics",
+                "\"done\" | undefined"
+              ]
+            ]
+          },
+          {
+            "id": "two-literals",
+            "missing": [],
+            "displays": [
+              [
+                "cold",
+                "1 | 2 | undefined"
+              ],
+              [
+                "warm",
+                "1 | 2"
+              ],
+              [
+                "diagnostics",
+                "1 | 2 | undefined"
+              ]
+            ]
+          },
+          {
+            "id": "boolean-exhaustive",
+            "missing": [],
+            "displays": [
+              [
+                "cold",
+                "2 | 3 | undefined"
+              ],
+              [
+                "warm",
+                "2 | 3"
+              ],
+              [
+                "diagnostics",
+                "2 | 3 | undefined"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
