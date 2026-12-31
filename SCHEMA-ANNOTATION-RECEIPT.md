@@ -38,3 +38,26 @@ general JSON Schema validation, arbitrary reference resolution or
 defaults being applied to resulting values. This is not a claim that
 annotations are validation assertions, nor a general merge rule for
 reference siblings. Exit 0 matches, 1 differs, 2 unavailable.
+
+## Explicit pre-conversion adapter
+
+For a deliberately narrow schema subset, prepare a copy with approved
+annotation-only top-level local definition uses inlined:
+
+```sh
+python -S -B schema_annotation_prepare.py source.json selected.json --require-source-sha256 APPROVED_SOURCE_SHA256 --require-plan-sha256 APPROVED_PLAN_SHA256
+```
+
+The plan contains only selected referencing property names and their
+literal sibling annotations, which must agree with the pinned source.
+The adapter refuses constraint siblings, non-simple local references,
+nested references and unsupported definition keywords; it leaves
+unselected uses and definitions untouched. It outputs the proposed
+schema to stdout without writing the input. This is an explicitly
+chosen annotation projection, not a general JSON Schema reference
+merger or semantic-equivalence guarantee.
+
+The same six real SDK conversions after preparation preserved all
+60 selected fields (36 prior differences become zero) and their
+nonannotation output structures matched exactly. Replay the native
+controls with `python -B schema_annotation_replay.py --prepared`.
