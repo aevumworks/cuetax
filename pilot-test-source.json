@@ -7,8 +7,8 @@
     },
     {
       "path": "pilots/ablation-threshold/test_coupled_scorecards.py",
-      "sha256": "120b90172a32798007ffebfaf005e65158ba7ab1da57e157af8510f855cde8da",
-      "size": 2037
+      "sha256": "0b45d53303c501652ac89efdcd62953029738a061f9bf3d97da0b0c9cafcd824",
+      "size": 2629
     },
     {
       "path": "pilots/ablation-threshold/test_missing_panel_bounds.py",

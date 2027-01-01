@@ -12,6 +12,7 @@
     "test_coupled_scorecards.CoupledScorecards.test_common_offset_and_policy_difference",
     "test_coupled_scorecards.CoupledScorecards.test_exhaustive_binary_two_judge_two_blocks",
     "test_coupled_scorecards.CoupledScorecards.test_refuses_missing_or_misaligned",
+    "test_coupled_scorecards.CoupledScorecards.test_weighted_duplicate_scorecards_oracle",
     "test_missing_panel_bounds.MissingPanelTests.test_all_two_block_score_patterns_against_native_enumeration",
     "test_missing_panel_bounds.MissingPanelTests.test_illustrative_missing_score_and_complete_consistency",
     "test_missing_panel_bounds.MissingPanelTests.test_unavailable_not_zero_and_invalid_inputs",
