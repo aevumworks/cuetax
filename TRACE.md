@@ -125,3 +125,41 @@ measurements, not AI inference latency. There is a tradeoff: serialized
 entry strings stay resident while the trace is evaluated. The exact
 digest oracle covers empty arrays, chunk edges, Unicode, escaped control
 characters and lone surrogates.
+
+## Stream long recorder exports as JSON Lines
+
+For saved recorder traces with many individual events, the CLI also
+accepts a local JSONL file. The first line is the original trace header
+(`initial`, `required`, optional `intervention`, **without** `events`);
+every following line is one original event in recorder order.
+
+```sh
+node trace.mjs --jsonl recorded.jsonl
+```
+
+The same state machine handles event order, snapshot identity,
+intervention binding and terminal conditions. UTF-8 is decoded per
+complete line; LF or CRLF and an optional final newline are accepted.
+Blank records, malformed UTF-8, malformed JSON, incomplete traces,
+trailing events and lines larger than 8 MiB fail without a summary.
+The existing JSON object API and CLI remain unchanged. Distinct check
+IDs, checkpoints and retained artifact revisions still consume memory;
+this does not promise bounded total trace state or validate recorder honesty.
+
+Local Node 24.24 Linux control: 500,002 invented events, one repeatedly
+edited Unicode path, approximately 58.9 MB of input per format.
+The existing JSON parser and JSONL stream emitted the exact same
+complete result. Fresh-process `process.resourceUsage().maxRSS`:
+347,688 → 48,644 KiB (about 86% lower); one elapsed sample
+2,595 → 1,380 ms. This is an invented repetitive recorder workload,
+not model timing or a universal memory bound. Reproduce against the
+trusted development baseline `f31fe4cea88f3a92186952598849319fe4d6c1b0`:
+
+```sh
+node examples/trace-jsonl-benchmark.mjs /path/to/baseline/trace.mjs
+```
+
+The benchmark creates only its own temporary traces and checks complete
+summary bytes. The independent regression exercises multiple chunk
+boundaries, non-ASCII input, designated intervention results, complete
+termination, bad lines, and the CLI's refusal to emit a partial verdict.

@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {summarizeTrace} from "./trace.mjs";
+import {summarizeTrace,summarizeTraceJsonl} from "./trace.mjs";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import {spawnSync} from "node:child_process";
 
 const h = n => n.toString(16).repeat(64);
 const edit = (path, n) => ({type:"edit", path, hash:h(n)});
@@ -226,4 +230,45 @@ test("chunked snapshot digest preserves exact preexisting JSON bytes",async()=>{
       assert.equal(digestEncodedSnapshot(entries),sha(JSON.stringify(rows)));
     }
   }
+});
+
+test("JSONL and materialized traces agree across UTF-8 chunk boundaries",t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"trace-jsonl-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const file=path.join(dir,"trace.jsonl");
+  const name="文".repeat(22000)+"😀";
+  const header={initial:{[name]:h(0),src:h(1)},required:[name,"src"],
+                intervention:{checkpoint:"checkpoint",checkId:"x",deliveryPhase:"after_first_submission"}};
+  const events=[edit(name,2),{type:"checkpoint",id:"checkpoint"},start("x"),
+    grade("first","fail"),done("x","fail"),{type:"cue",source:"feedback",resultId:"x"},
+    edit("src",3),grade("finish","pass")].map((e,i)=>({ms:i,...e}));
+  const expected=summarizeTrace({...header,events});
+  for(const separator of ["\n","\r\n"])for(const ending of ["",separator]){
+    fs.writeFileSync(file,[header,...events].map(x=>JSON.stringify(x)).join(separator)+ending);
+    assert.deepEqual(summarizeTraceJsonl(file),expected);
+    const r=spawnSync(process.execPath,["trace.mjs","--jsonl",file],{encoding:"utf8"});
+    assert.equal(r.status,0,r.stderr);
+    assert.deepEqual(JSON.parse(r.stdout),expected);
+  }
+});
+
+test("JSONL rejects malformed, incomplete and post-finish evidence without a verdict",t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"trace-jsonl-invalid-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const file=path.join(dir,"trace.jsonl");
+  const base=[{initial:{a:h(0)},required:["a"]},
+    {ms:0,type:"first",status:"pass"},{ms:1,type:"finish",status:"pass"}].map(x=>JSON.stringify(x)).join("\n");
+  for(const bad of ["","{}","[]","\n"+base,base+"\n\n",base+"\n{",
+    base+"\n"+JSON.stringify({ms:2,type:"edit",path:"a",hash:h(1)}),
+    base.slice(0,base.lastIndexOf("\n")),JSON.stringify({initial:{a:h(0)},required:["a"],events:[]})]){
+    fs.writeFileSync(file,bad);
+    assert.throws(()=>summarizeTraceJsonl(file));
+  }
+  fs.writeFileSync(file,Buffer.concat([Buffer.from(base+"\n"),Buffer.from([0xff,10])]));
+  assert.throws(()=>summarizeTraceJsonl(file));
+  fs.writeFileSync(file," ".repeat(8*1024*1024+1));
+  assert.throws(()=>summarizeTraceJsonl(file),/byte budget/);
+  fs.writeFileSync(file,base+"\n{");
+  const r=spawnSync(process.execPath,["trace.mjs","--jsonl",file],{encoding:"utf8"});
+  assert.equal(r.status,2);assert.equal(r.stdout,"");
 });

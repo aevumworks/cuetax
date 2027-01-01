@@ -19,13 +19,18 @@ export function digestEncodedSnapshot(entries) {
 }
 
 export function summarizeTrace({initial, required, events, intervention}) {
+  if (!Array.isArray(events)) throw Error("invalid trace");
+  return summarizeEvents({initial, required, events, intervention});
+}
+
+function summarizeEvents({initial, required, events, intervention}) {
   const label = value => typeof value === "string" && value.length > 0;
   if (intervention !== undefined && (!intervention || !label(intervention.checkpoint)
       || !label(intervention.checkId) || !["before_first_submission","after_first_submission"].includes(intervention.deliveryPhase))) {
     throw Error("invalid intervention");
   }
   if (!initial || typeof initial !== "object" || Array.isArray(initial)
-      || !Array.isArray(required) || !Array.isArray(events)) throw Error("invalid trace");
+      || !Array.isArray(required)) throw Error("invalid trace");
   const fingerprint = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
   if (Object.values(initial).some(value => !fingerprint(value))
       || required.some(path => !Object.hasOwn(initial, path))
@@ -54,7 +59,9 @@ export function summarizeTrace({initial, required, events, intervention}) {
   let hadPriorPass = false, priorPassOnFirst = false;
   let cue = null, first = null, finalStatus = null, lastMs = -1;
 
-  for (const [index, event] of events.entries()) {
+  let index = -1;
+  for (const event of events) {
+    index++;
     if (finalStatus !== null || !event || typeof event !== "object"
         || !Number.isSafeInteger(event.ms) || event.ms < 0 || event.ms < lastMs) throw Error("invalid event order");
     lastMs = event.ms;
@@ -157,10 +164,63 @@ export function summarizeTrace({initial, required, events, intervention}) {
   return summary;
 }
 
+// A local JSONL trace has one header followed by one event on each line.
+// Decode complete UTF-8 lines, not arbitrary chunk fragments. The cap
+// bounds temporary line buffering; the trace state still grows with its
+// distinct artifacts, edits, checkpoints and check identifiers.
+const MAX_TRACE_LINE = 8 * 1024 * 1024;
+function* traceLines(path) {
+  const fd = fs.openSync(path,"r");
+  const buffer = Buffer.allocUnsafe(64 * 1024);
+  const decoder = new TextDecoder("utf-8",{fatal:true,ignoreBOM:true});
+  let parts = [], length = 0;
+  function add(span) {
+    length += span.length;
+    if (length > MAX_TRACE_LINE) throw Error("trace line exceeds byte budget");
+    if (span.length) parts.push(Buffer.from(span));
+  }
+  function take() {
+    const line = decoder.decode(Buffer.concat(parts,length));
+    parts = [];length = 0;
+    return JSON.parse(line);
+  }
+  try {
+    for (;;) {
+      const n = fs.readSync(fd,buffer,0,buffer.length,null);
+      if (!n) break;
+      let start=0;
+      while (start<n) {
+        const end=buffer.indexOf(10,start);
+        if (end<0 || end>=n) {add(buffer.subarray(start,n));break;}
+        add(buffer.subarray(start,end));
+        yield take();
+        start=end+1;
+      }
+    }
+    if (length) yield take();
+  } finally {fs.closeSync(fd);}
+}
+
+export function summarizeTraceJsonl(path) {
+  const records=traceLines(path);
+  try {
+    const first=records.next();
+    const header=first.value;
+    if (first.done || !header || typeof header!=="object" || Array.isArray(header)
+        || Object.keys(header).some(k=>!["initial","required","intervention"].includes(k))) {
+      throw Error("invalid JSONL trace header");
+    }
+    return summarizeEvents({...header,events:records});
+  } finally {records.return();}
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    if (process.argv.length !== 3) throw Error("usage: node trace.mjs TRACE.json");
-    console.log(JSON.stringify(summarizeTrace(JSON.parse(fs.readFileSync(process.argv[2], "utf8"))), null, 2));
+    const args=process.argv.slice(2);
+    const result=args.length===2 && args[0]==="--jsonl" ? summarizeTraceJsonl(args[1]) :
+      args.length===1 ? summarizeTrace(JSON.parse(fs.readFileSync(args[0],"utf8"))) :
+      (()=>{throw Error("usage: node trace.mjs TRACE.json | --jsonl TRACE.jsonl");})();
+    console.log(JSON.stringify(result,null,2));
   } catch (error) {
     console.error(error.message);
     process.exitCode = 2;
