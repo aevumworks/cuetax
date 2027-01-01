@@ -1,0 +1,269 @@
+{
+  "harmony": "0.0.8",
+  "rows": [
+    {
+      "after": "value: string | null,",
+      "before": "value: any,",
+      "expected": "value: string | null,",
+      "mode": "direct",
+      "probes": 10,
+      "types": [
+        "string",
+        "null"
+      ]
+    },
+    {
+      "after": "value: string,",
+      "before": "value: any,",
+      "expected": "value: string,",
+      "mode": "ref",
+      "probes": 10,
+      "types": [
+        "string",
+        "null"
+      ]
+    },
+    {
+      "after": "value: string | null,",
+      "before": "value: any,",
+      "expected": "value: string | null,",
+      "mode": "ref-union",
+      "probes": 10,
+      "types": [
+        "string",
+        "null"
+      ]
+    },
+    {
+      "after": "value: string | null,",
+      "before": "value: string | null,",
+      "expected": "value: string | null,",
+      "mode": "already-lowered",
+      "probes": 10,
+      "types": [
+        "string",
+        "null"
+      ]
+    },
+    {
+      "after": "value: number | boolean,",
+      "before": "value: any,",
+      "expected": "value: number | boolean,",
+      "mode": "direct",
+      "probes": 10,
+      "types": [
+        "integer",
+        "boolean"
+      ]
+    },
+    {
+      "after": "value: number,",
+      "before": "value: any,",
+      "expected": "value: number,",
+      "mode": "ref",
+      "probes": 10,
+      "types": [
+        "integer",
+        "boolean"
+      ]
+    },
+    {
+      "after": "value: number | boolean,",
+      "before": "value: any,",
+      "expected": "value: number | boolean,",
+      "mode": "ref-union",
+      "probes": 10,
+      "types": [
+        "integer",
+        "boolean"
+      ]
+    },
+    {
+      "after": "value: number | boolean,",
+      "before": "value: number | boolean,",
+      "expected": "value: number | boolean,",
+      "mode": "already-lowered",
+      "probes": 10,
+      "types": [
+        "integer",
+        "boolean"
+      ]
+    },
+    {
+      "after": "value: number | string,",
+      "before": "value: any,",
+      "expected": "value: number | string,",
+      "mode": "direct",
+      "probes": 10,
+      "types": [
+        "number",
+        "string"
+      ]
+    },
+    {
+      "after": "value: number,",
+      "before": "value: any,",
+      "expected": "value: number,",
+      "mode": "ref",
+      "probes": 10,
+      "types": [
+        "number",
+        "string"
+      ]
+    },
+    {
+      "after": "value: number | string,",
+      "before": "value: any,",
+      "expected": "value: number | string,",
+      "mode": "ref-union",
+      "probes": 10,
+      "types": [
+        "number",
+        "string"
+      ]
+    },
+    {
+      "after": "value: number | string,",
+      "before": "value: number | string,",
+      "expected": "value: number | string,",
+      "mode": "already-lowered",
+      "probes": 10,
+      "types": [
+        "number",
+        "string"
+      ]
+    },
+    {
+      "after": "value: string | boolean,",
+      "before": "value: any,",
+      "expected": "value: string | boolean,",
+      "mode": "direct",
+      "probes": 10,
+      "types": [
+        "string",
+        "boolean"
+      ]
+    },
+    {
+      "after": "value: string,",
+      "before": "value: any,",
+      "expected": "value: string,",
+      "mode": "ref",
+      "probes": 10,
+      "types": [
+        "string",
+        "boolean"
+      ]
+    },
+    {
+      "after": "value: string | boolean,",
+      "before": "value: any,",
+      "expected": "value: string | boolean,",
+      "mode": "ref-union",
+      "probes": 10,
+      "types": [
+        "string",
+        "boolean"
+      ]
+    },
+    {
+      "after": "value: string | boolean,",
+      "before": "value: string | boolean,",
+      "expected": "value: string | boolean,",
+      "mode": "already-lowered",
+      "probes": 10,
+      "types": [
+        "string",
+        "boolean"
+      ]
+    },
+    {
+      "after": "value: number | null,",
+      "before": "value: any,",
+      "expected": "value: number | null,",
+      "mode": "direct",
+      "probes": 10,
+      "types": [
+        "integer",
+        "null"
+      ]
+    },
+    {
+      "after": "value: number,",
+      "before": "value: any,",
+      "expected": "value: number,",
+      "mode": "ref",
+      "probes": 10,
+      "types": [
+        "integer",
+        "null"
+      ]
+    },
+    {
+      "after": "value: number | null,",
+      "before": "value: any,",
+      "expected": "value: number | null,",
+      "mode": "ref-union",
+      "probes": 10,
+      "types": [
+        "integer",
+        "null"
+      ]
+    },
+    {
+      "after": "value: number | null,",
+      "before": "value: number | null,",
+      "expected": "value: number | null,",
+      "mode": "already-lowered",
+      "probes": 10,
+      "types": [
+        "integer",
+        "null"
+      ]
+    },
+    {
+      "after": "value: number | null,",
+      "before": "value: any,",
+      "expected": "value: number | null,",
+      "mode": "direct",
+      "probes": 10,
+      "types": [
+        "number",
+        "null"
+      ]
+    },
+    {
+      "after": "value: number,",
+      "before": "value: any,",
+      "expected": "value: number,",
+      "mode": "ref",
+      "probes": 10,
+      "types": [
+        "number",
+        "null"
+      ]
+    },
+    {
+      "after": "value: number | null,",
+      "before": "value: any,",
+      "expected": "value: number | null,",
+      "mode": "ref-union",
+      "probes": 10,
+      "types": [
+        "number",
+        "null"
+      ]
+    },
+    {
+      "after": "value: number | null,",
+      "before": "value: number | null,",
+      "expected": "value: number | null,",
+      "mode": "already-lowered",
+      "probes": 10,
+      "types": [
+        "number",
+        "null"
+      ]
+    }
+  ]
+}

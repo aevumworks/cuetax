@@ -1,0 +1,27 @@
+name: Native Harmony primitive display lowering
+on:
+  push:
+    paths: ['harmony_primitive*.py','test_harmony_primitive_prepare.py','harmony-primitive-observed.json','HARMONY-PRIMITIVE-RECEIPT.md','.github/workflows/harmony-primitive-native.yml']
+  pull_request:
+    paths: ['harmony_primitive*.py','test_harmony_primitive_prepare.py','harmony-primitive-observed.json','HARMONY-PRIMITIVE-RECEIPT.md','.github/workflows/harmony-primitive-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_harmony_primitive_prepare
+      - run: python -m pip install openai-harmony==0.0.8 jsonschema==4.26.0 pydantic==2.13.4
+      - run: |
+          mkdir -p "$RUNNER_TEMP/harmony-vocab"
+          curl -fsSL --max-time 30 https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken -o "$RUNNER_TEMP/harmony-vocab/o200k_base.tiktoken"
+          echo "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d  $RUNNER_TEMP/harmony-vocab/o200k_base.tiktoken" | sha256sum -c -
+          TIKTOKEN_ENCODINGS_BASE="$RUNNER_TEMP/harmony-vocab" python -B harmony_primitive_replay.py > actual.json
+          cmp actual.json harmony-primitive-observed.json
