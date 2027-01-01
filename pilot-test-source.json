@@ -121,6 +121,11 @@
       "size": 2099
     },
     {
+      "path": "pilots/notebook-output-provenance/test_notebook_receipt.py",
+      "sha256": "fe3b8cf0d59324d81b68dd90123d819219f77adda546eb9dffeb562269b6bcd7",
+      "size": 2525
+    },
+    {
       "path": "pilots/notebook-schema/test_audit.py",
       "sha256": "b4315eca7ab002653d9b850f696786a352c36ef1d9231c0162fc2001908bfd31",
       "size": 1556

@@ -5,6 +5,8 @@ This offline **qualification evaluator**, not a completed agent study, uses a ti
 
 [Per-use schema annotation receipt](SCHEMA-ANNOTATION-RECEIPT.md) checks converted property descriptions, titles and defaults against an independently selected contract.
 
+[Notebook output provenance receipt](pilots/notebook-output-provenance/README.md): explicit dependency and output evidence, calibrated against 20 actual IPython partial-run controls.
+
 ## Verify compiler query-order observations
 
 [TypeScript query-order receipt](pilots/typescript-query-order/README.md): 30 native snapshots and a dependency-free receiver identify when the same source produces different displayed types.

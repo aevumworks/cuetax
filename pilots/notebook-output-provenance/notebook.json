@@ -1,0 +1,1 @@
+{"nbformat": 4, "cells": [{"id": "a", "cell_type": "code", "source": "a=4", "outputs": []}, {"id": "b", "cell_type": "code", "source": "print(a*3)", "outputs": [{"output_type": "stream", "name": "stdout", "text": "6\n"}]}]}

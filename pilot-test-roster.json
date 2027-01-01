@@ -101,6 +101,15 @@
     "test_resilience_suite.ResilienceTests.test_invalid_labels_and_shape",
     "test_resilience_suite.ResilienceTests.test_robust_or_fragile_binary_examples"
   ],
+  "pilots/notebook-output-provenance": [
+    "test_notebook_receipt.NotebookTests.test_context",
+    "test_notebook_receipt.NotebookTests.test_dependency_change",
+    "test_notebook_receipt.NotebookTests.test_malformed_rosters",
+    "test_notebook_receipt.NotebookTests.test_no_vacuous_success_or_invalid_cell",
+    "test_notebook_receipt.NotebookTests.test_output_and_missing",
+    "test_notebook_receipt.NotebookTests.test_source_list_matches_string",
+    "test_notebook_receipt.NotebookTests.test_upstream_unverified"
+  ],
   "pilots/notebook-schema": [
     "test_audit.AuditTest.test_reject_dynamic_shape",
     "test_audit.AuditTest.test_schema_nesting",

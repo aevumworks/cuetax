@@ -1,0 +1,169 @@
+{
+  "ipython": "9.19.1",
+  "records": [
+    {
+      "initial": 2,
+      "case": "parameter",
+      "stale": [
+        "b",
+        "c",
+        "d"
+      ],
+      "wrong": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "initial": 2,
+      "case": "formula",
+      "stale": [
+        "c"
+      ],
+      "wrong": [
+        "c"
+      ]
+    },
+    {
+      "initial": 2,
+      "case": "rerun",
+      "stale": [],
+      "wrong": []
+    },
+    {
+      "initial": 2,
+      "case": "independent",
+      "stale": [],
+      "wrong": []
+    },
+    {
+      "initial": 2,
+      "case": "unchanged",
+      "stale": [],
+      "wrong": []
+    },
+    {
+      "initial": 3,
+      "case": "parameter",
+      "stale": [
+        "b",
+        "c",
+        "d"
+      ],
+      "wrong": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "initial": 3,
+      "case": "formula",
+      "stale": [
+        "c"
+      ],
+      "wrong": [
+        "c"
+      ]
+    },
+    {
+      "initial": 3,
+      "case": "rerun",
+      "stale": [],
+      "wrong": []
+    },
+    {
+      "initial": 3,
+      "case": "independent",
+      "stale": [],
+      "wrong": []
+    },
+    {
+      "initial": 3,
+      "case": "unchanged",
+      "stale": [],
+      "wrong": []
+    },
+    {
+      "initial": 4,
+      "case": "parameter",
+      "stale": [
+        "b",
+        "c",
+        "d"
+      ],
+      "wrong": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "initial": 4,
+      "case": "formula",
+      "stale": [
+        "c"
+      ],
+      "wrong": [
+        "c"
+      ]
+    },
+    {
+      "initial": 4,
+      "case": "rerun",
+      "stale": [],
+      "wrong": []
+    },
+    {
+      "initial": 4,
+      "case": "independent",
+      "stale": [],
+      "wrong": []
+    },
+    {
+      "initial": 4,
+      "case": "unchanged",
+      "stale": [],
+      "wrong": []
+    },
+    {
+      "initial": 5,
+      "case": "parameter",
+      "stale": [
+        "b",
+        "c",
+        "d"
+      ],
+      "wrong": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "initial": 5,
+      "case": "formula",
+      "stale": [
+        "c"
+      ],
+      "wrong": [
+        "c"
+      ]
+    },
+    {
+      "initial": 5,
+      "case": "rerun",
+      "stale": [],
+      "wrong": []
+    },
+    {
+      "initial": 5,
+      "case": "independent",
+      "stale": [],
+      "wrong": []
+    },
+    {
+      "initial": 5,
+      "case": "unchanged",
+      "stale": [],
+      "wrong": []
+    }
+  ]
+}
