@@ -26,6 +26,11 @@ class HarmonyPrimitiveTests(unittest.TestCase):
         self.assertEqual(out["properties"]["untouched"],s["properties"]["untouched"])
         self.assertEqual(out["required"],s["required"])
 
+    def test_single_null_is_rendered_as_type_array(self):
+        for prop in ({"type":"null"},{"type":["null"]},{"$ref":"#/$defs/N"},{"anyOf":[{"type":"null"}]}):
+            s={"type":"object","properties":{"v":prop},"$defs":{"N":{"type":"null"}}}
+            self.assertEqual(prepare(s,["v"])["properties"]["v"],{"type":["null"]})
+
     def test_refuse_unsupported_selected_property(self):
         for prop in (
             {"$ref":"https://example.invalid/schema"},

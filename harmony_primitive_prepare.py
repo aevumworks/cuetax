@@ -51,7 +51,9 @@ def prepare(schema, names):
                 raise ValueError("only direct local definition refs are supported")
             prop=schema["$defs"].get(ref.rsplit("/",1)[1])
         types=primitive_types(prop)
-        out["properties"][name]={"type": types[0] if len(types)==1 else types}
+        # Harmony 0.0.8 renders scalar null as any, but a singleton
+        # type array as null. The JSON Schema acceptance is identical.
+        out["properties"][name]={"type": types[0] if len(types)==1 and types[0]!="null" else types}
     return out
 
 def unique(pairs):

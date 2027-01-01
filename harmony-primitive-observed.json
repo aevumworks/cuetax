@@ -264,6 +264,156 @@
         "number",
         "null"
       ]
+    },
+    {
+      "after": "value: string,",
+      "before": "value: string,",
+      "expected": "value: string,",
+      "mode": "singleton",
+      "probes": 10,
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "after": "value: string,",
+      "before": "value: string,",
+      "expected": "value: string,",
+      "mode": "singleton-list",
+      "probes": 10,
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "after": "value: string,",
+      "before": "value: any,",
+      "expected": "value: string,",
+      "mode": "singleton-ref",
+      "probes": 10,
+      "types": [
+        "string"
+      ]
+    },
+    {
+      "after": "value: number,",
+      "before": "value: number,",
+      "expected": "value: number,",
+      "mode": "singleton",
+      "probes": 10,
+      "types": [
+        "integer"
+      ]
+    },
+    {
+      "after": "value: number,",
+      "before": "value: number,",
+      "expected": "value: number,",
+      "mode": "singleton-list",
+      "probes": 10,
+      "types": [
+        "integer"
+      ]
+    },
+    {
+      "after": "value: number,",
+      "before": "value: any,",
+      "expected": "value: number,",
+      "mode": "singleton-ref",
+      "probes": 10,
+      "types": [
+        "integer"
+      ]
+    },
+    {
+      "after": "value: number,",
+      "before": "value: number,",
+      "expected": "value: number,",
+      "mode": "singleton",
+      "probes": 10,
+      "types": [
+        "number"
+      ]
+    },
+    {
+      "after": "value: number,",
+      "before": "value: number,",
+      "expected": "value: number,",
+      "mode": "singleton-list",
+      "probes": 10,
+      "types": [
+        "number"
+      ]
+    },
+    {
+      "after": "value: number,",
+      "before": "value: any,",
+      "expected": "value: number,",
+      "mode": "singleton-ref",
+      "probes": 10,
+      "types": [
+        "number"
+      ]
+    },
+    {
+      "after": "value: boolean,",
+      "before": "value: boolean,",
+      "expected": "value: boolean,",
+      "mode": "singleton",
+      "probes": 10,
+      "types": [
+        "boolean"
+      ]
+    },
+    {
+      "after": "value: boolean,",
+      "before": "value: boolean,",
+      "expected": "value: boolean,",
+      "mode": "singleton-list",
+      "probes": 10,
+      "types": [
+        "boolean"
+      ]
+    },
+    {
+      "after": "value: boolean,",
+      "before": "value: any,",
+      "expected": "value: boolean,",
+      "mode": "singleton-ref",
+      "probes": 10,
+      "types": [
+        "boolean"
+      ]
+    },
+    {
+      "after": "value: null,",
+      "before": "value: any,",
+      "expected": "value: null,",
+      "mode": "singleton",
+      "probes": 10,
+      "types": [
+        "null"
+      ]
+    },
+    {
+      "after": "value: null,",
+      "before": "value: null,",
+      "expected": "value: null,",
+      "mode": "singleton-list",
+      "probes": 10,
+      "types": [
+        "null"
+      ]
+    },
+    {
+      "after": "value: null,",
+      "before": "value: any,",
+      "expected": "value: null,",
+      "mode": "singleton-ref",
+      "probes": 10,
+      "types": [
+        "null"
+      ]
     }
   ]
 }

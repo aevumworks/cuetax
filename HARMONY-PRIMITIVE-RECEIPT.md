@@ -14,24 +14,26 @@ runtime validation. Selected properties with constraints, ref siblings,
 nested/remote references or object/array unions are refused, not silently
 widened. Other properties are untouched and not qualified by this check.
 In particular, nested array union precedence is outside scope.
-TypeScript rendering also cannot express the integer/number distinction
+Scalar null is a separate native edge case: a direct null type is rendered as any,
+while the equivalent singleton type array renders as null. The prepared copy keeps
+that singleton array. TypeScript rendering also cannot express the integer/number distinction
 in full; do not replace the actual validator with the rendering.
 
 ## Local native observations
 
 Using OpenAI Harmony 0.0.8, jsonschema 4.26.0 and Pydantic 2.13.4,
 with the official SHA-pinned public vocabulary loaded locally,
-24 real tool declaration pairs were rendered and compared against
+39 real tool declaration pairs were rendered and compared against
 independently stated primitive display types. The original renderer
-displayed the wrong type in 18 of 24 conditions. All 24 prepared
-declarations match the expected display type. All 240 independent JSON
+displayed the wrong type in 24 of 39 conditions. All 39 prepared
+declarations match the expected display type. All 390 independent JSON
 Schema Draft 2020-12 input-value probe pairs agree before and after
 preparation; no model inference, tool dispatch or external request is
 performed by the replay. Public vocabulary retrieval is a separate
 installation prerequisite.
 
 [Native capture](harmony-primitive-observed.json), SHA-256
-`fe1a3d1925d9abd00e0a82fe64e83b042e77b20b4ea59b1a9d7885df9b9fa1bc`.
+`9e916fbeeeaf411aa75c52897eb085eebd7918396732cc6f6d3436d5afce41cf`.
 
 ## Use it locally
 

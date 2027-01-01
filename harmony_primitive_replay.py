@@ -32,4 +32,19 @@ for a,b in pairs:
             if jsonschema.Draft202012Validator(original).is_valid(x)!=jsonschema.Draft202012Validator(adapted).is_valid(x):
                 raise RuntimeError('schema acceptance changed')
         rows.append(dict(mode=mode,types=[a,b],before=before,after=after,expected=expected,probes=len(values)))
+for t in ("string","integer","number","boolean","null"):
+    for mode in ("singleton","singleton-list","singleton-ref"):
+        declaration={"type":t} if mode=="singleton" else {"type":[t]} if mode=="singleton-list" else {"$ref":"#/$defs/Value"}
+        original={"type":"object","properties":{"value":declaration},"$defs":{"Value":{"type":t}},"required":["value"]}
+        saved=deepcopy(original)
+        adapted=prepare(original,["value"])
+        expected="value: "+names[t]+","
+        before=render(original);after=render(adapted)
+        if original!=saved or after!=expected:
+            raise RuntimeError("source mutated or rendered type differs")
+        for value in values:
+            x={"value":value}
+            if jsonschema.Draft202012Validator(original).is_valid(x)!=jsonschema.Draft202012Validator(adapted).is_valid(x):
+                raise RuntimeError("schema acceptance changed")
+        rows.append(dict(mode=mode,types=[t],before=before,after=after,expected=expected,probes=len(values)))
 print(json.dumps(dict(harmony='0.0.8',rows=rows),indent=2,sort_keys=True))
