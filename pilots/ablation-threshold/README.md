@@ -350,3 +350,35 @@ and 24 blocks. The existing exhaustive small-panel and decimal-wire
 checks are unchanged. This is a computational optimization of the
 predeclared statistic, not additional experimental evidence that
 instructions improve an agent.
+
+### Exact weighted enumeration for repeated judge grades
+
+The coupled-scorecard helper now groups identical complete cards and,
+for the whole-block policy, identical A/B/C triplets within each block.
+It multiplies each distinct selection by its original judge-choice
+multiplicity. This is not an unweighted deduplication: e.g. three judges
+with one triplet and two with another still contribute weights three
+and two. It computes twice-median integer contrasts internally,
+converting final bounds to exact fractions only when reporting.
+
+The input bounds, output schema, permitted coupling policies and
+interpretation of counts are unchanged. It does not infer a scoring
+policy, estimate probabilities, or permit choosing favorable judges.
+
+```sh
+cd pilots/ablation-threshold
+python -S -B -m unittest test_coupled_scorecards
+python -S -B benchmark_coupled_scorecards.py
+```
+
+With six fictional judges, five blocks, and 7,776 original whole-block
+judge selections per panel, an independent exhaustive median oracle
+matched every reported bound and selection count. A single local timing
+pass measured approximately 151× faster for two distinct complete
+prototype cards, 102× for three, and 2.4× for six. The improvement
+depends on repetition; these are synthetic calibration timings, not a
+claim about real judge frequency or scientific validity. The existing
+4,096 binary panels and 64 additional seeded duplicate-card panels also
+cross-check the exact complete-card and whole-block policies.
+
+[Observed timings and exact oracle outputs](coupled-scorecard-performance-observed.json).

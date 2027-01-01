@@ -1,0 +1,131 @@
+[
+  {
+    "crossing_choices": 5103,
+    "distinct_prototypes": 2,
+    "exhaustive_seconds": 0.10821493799994641,
+    "feasible_choices": 7776,
+    "report": {
+      "whole_block": {
+        "A-C_bounds": [
+          "-1",
+          "6"
+        ],
+        "B-C_bounds": [
+          "-2",
+          "4"
+        ],
+        "crossing_selections": 5103,
+        "either_arm_bounds": [
+          "-1",
+          "6"
+        ],
+        "either_arm_cutoff": "undetermined",
+        "feasible_selections": 7776
+      },
+      "whole_scorecard": {
+        "A-C_bounds": [
+          "0",
+          "6"
+        ],
+        "B-C_bounds": [
+          "0",
+          "3"
+        ],
+        "crossing_selections": 3,
+        "either_arm_bounds": [
+          "0",
+          "6"
+        ],
+        "either_arm_cutoff": "undetermined",
+        "feasible_selections": 6
+      }
+    },
+    "weighted_seconds": 0.0007179379999797675
+  },
+  {
+    "crossing_choices": 896,
+    "distinct_prototypes": 3,
+    "exhaustive_seconds": 0.10091726799998924,
+    "feasible_choices": 7776,
+    "report": {
+      "whole_block": {
+        "A-C_bounds": [
+          "-6",
+          "5"
+        ],
+        "B-C_bounds": [
+          "-6",
+          "4"
+        ],
+        "crossing_selections": 896,
+        "either_arm_bounds": [
+          "-6",
+          "5"
+        ],
+        "either_arm_cutoff": "undetermined",
+        "feasible_selections": 7776
+      },
+      "whole_scorecard": {
+        "A-C_bounds": [
+          "-5",
+          "1"
+        ],
+        "B-C_bounds": [
+          "-5",
+          "1"
+        ],
+        "crossing_selections": 0,
+        "either_arm_bounds": [
+          "-5",
+          "1"
+        ],
+        "either_arm_cutoff": "never_crosses",
+        "feasible_selections": 6
+      }
+    },
+    "weighted_seconds": 0.000988751000022603
+  },
+  {
+    "crossing_choices": 5326,
+    "distinct_prototypes": 6,
+    "exhaustive_seconds": 0.0994529470000316,
+    "feasible_choices": 7776,
+    "report": {
+      "whole_block": {
+        "A-C_bounds": [
+          "-5",
+          "7"
+        ],
+        "B-C_bounds": [
+          "-6",
+          "7"
+        ],
+        "crossing_selections": 5326,
+        "either_arm_bounds": [
+          "-4",
+          "7"
+        ],
+        "either_arm_cutoff": "undetermined",
+        "feasible_selections": 7776
+      },
+      "whole_scorecard": {
+        "A-C_bounds": [
+          "0",
+          "3"
+        ],
+        "B-C_bounds": [
+          "-2",
+          "6"
+        ],
+        "crossing_selections": 6,
+        "either_arm_bounds": [
+          "3",
+          "6"
+        ],
+        "either_arm_cutoff": "always_crosses",
+        "feasible_selections": 6
+      }
+    },
+    "weighted_seconds": 0.041315670000017235
+  }
+]

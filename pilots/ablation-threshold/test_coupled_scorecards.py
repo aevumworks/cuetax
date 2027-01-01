@@ -23,3 +23,15 @@ class CoupledScorecards(unittest.TestCase):
     def test_refuses_missing_or_misaligned(self):
         for cards in ([],[[[1,2,None]]],[[[1,2,3]],[[1,2,3],[2,3,4]]],[[[True,2,3]]]):
             with self.assertRaises(ValueError):audit(cards)
+
+    def test_weighted_duplicate_scorecards_oracle(self):
+        import random
+        from benchmark_coupled_scorecards import exhaustive
+        rng=random.Random(27)
+        for j in (2,3,4,6):
+            for n in (1,2,3,5):
+                for k in range(4):
+                    pool=[[[rng.randrange(9) for _ in range(3)] for _ in range(n)] for _ in range(max(1,j//2))]
+                    cards=[pool[i%len(pool)] for i in range(j)]
+                    actual=audit(cards)
+                    for name,reference in exhaustive(cards,2).items():self.assertEqual(actual[name],reference)
