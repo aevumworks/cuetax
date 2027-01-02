@@ -1,0 +1,42 @@
+{
+  "approved": [
+    {
+      "id": "yes",
+      "matches": true
+    },
+    {
+      "id": "no",
+      "matches": false
+    },
+    {
+      "id": "long",
+      "matches": true
+    }
+  ],
+  "observed": [
+    {
+      "id": "yes",
+      "matches": true
+    },
+    {
+      "id": "yes",
+      "matches": false
+    },
+    {
+      "id": "no",
+      "matches": false
+    },
+    {
+      "id": "yes",
+      "matches": true
+    },
+    {
+      "id": "long",
+      "matches": true
+    },
+    {
+      "id": "long",
+      "matches": false
+    }
+  ]
+}

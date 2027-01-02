@@ -1,0 +1,965 @@
+{
+  "version": "5.1.2",
+  "rows": [
+    {
+      "pattern": "hello",
+      "flags": "",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "i",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "i",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "i",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "i",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "g",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "g",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "g",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "g",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "y",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "y",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "y",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "y",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "gi",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "gi",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "gi",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "hello",
+      "flags": "gi",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "i",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "i",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "i",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "i",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "g",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "g",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "g",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "g",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "y",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "y",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "y",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "y",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "gi",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "gi",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "gi",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "^ab",
+      "flags": "gi",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 2,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "i",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "i",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "i",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "i",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 0,
+      "inconsistent": 0,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "g",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "g",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 1,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "g",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "g",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 1,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "y",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "y",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 1,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "y",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "y",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 1,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "gi",
+      "inverse": false,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "gi",
+      "inverse": false,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 1,
+      "inconsistent": 1,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "gi",
+      "inverse": true,
+      "order": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "disagreements": 2,
+      "inconsistent": 2,
+      "control_matches": true
+    },
+    {
+      "pattern": "[0-9]+",
+      "flags": "gi",
+      "inverse": true,
+      "order": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "disagreements": 1,
+      "inconsistent": 1,
+      "control_matches": true
+    }
+  ]
+}
