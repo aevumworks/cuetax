@@ -1,0 +1,31 @@
+name: Native HandoffCut adapter cross-check
+on:
+  push:
+    paths: ['pilots/genai-context-order/**','.github/workflows/genai-handoffcut-adapter.yml']
+  pull_request:
+    paths: ['pilots/genai-context-order/**','.github/workflows/genai-handoffcut-adapter.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '3.11.1'
+            capture: '3111'
+          - version: '3.12.0'
+            capture: '3120'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install google-genai==${{ matrix.version }} httpx2==2.18.2 google-auth==2.63.7 pydantic==2.14.4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/aevumworks/handoffcut/4fab937e7057c49cfb78ec3d2f33fe815b8cb83a/gemini_content_boundary.py -o adapter.py
+          python -B pilots/genai-context-order/handoffcut_adapter_replay.py adapter.py > actual.json
+          cmp actual.json pilots/genai-context-order/handoffcut-adapter-${{ matrix.capture }}.json

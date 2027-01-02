@@ -285,3 +285,26 @@ python -S -B -m unittest discover -s pilots/genai-context-order -p test_flat_imp
 
 [Recorded native read observations](flat-import-read-observed.json).
 No Gemini model or paid API is called; no change to upstream.
+
+## Cross-library adapter acceptance
+
+The separate [HandoffCut content-boundary adapter](https://github.com/aevumworks/handoffcut/blob/4fab937e7057c49cfb78ec3d2f33fe815b8cb83a/GEMINI-CONTENT-BOUNDARY.md)
+converts explicit turn dictionaries using the public Content validator.
+Unlike the earlier local SDK candidate patch, this adapter leaves the
+SDK source unchanged. We tested its exact published source in this
+existing public-request mock harness on actual SDK 3.11.1 and 3.12.0,
+each with 24 invocations (36 captured request bodies): all 48 first
+requests and all 24 automatic-tool continuations match the independent
+approved context, including full nested tool payloads. No live requests.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/aevumworks/handoffcut/4fab937e7057c49cfb78ec3d2f33fe815b8cb83a/gemini_content_boundary.py -o adapter.py
+python -B pilots/genai-context-order/handoffcut_adapter_replay.py adapter.py
+```
+
+The script checks the exact adapter SHA-256 before loading this source.
+It changes only the test harness's input construction, not the SDK,
+mock transport, or independent acceptance contract. Native captures:
+`handoffcut-adapter-3111.json`, `handoffcut-adapter-3120.json`.
+This is compatibility evidence for these mock fixtures, not a promise of
+all API paths or a hosted-model result.
