@@ -5,3 +5,9 @@ pilots/memory-candidate-budget/visibility-*.json text eol=lf
 /examples/pattern-map-*.json -text
 
 /examples/go-config-schema-*.json -text
+
+/strict_map_cli.py -text
+/closed_integer_map.py -text
+/closed_object_receipt.py -text
+/strict-map-demo/*.json -text
+/strict-map-demo/*.pyz binary

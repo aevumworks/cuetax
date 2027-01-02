@@ -2,6 +2,7 @@
 > Does a repository instruction belong in the starting prompt, behind an optional lookup, or in CI feedback?
 
 This offline **qualification evaluator**, not a completed agent study, uses a tiny, practical change on an MIT-licensed HandoffCut snapshot. It gives the same objective feedback to any condition. No model API, network, dependency installation or candidate-code execution.
+[Portable strict-map handoff](STRICT-MAP-KIT.md): inspect closed declarations and verify exact integer-map handoffs in an 8.2 KB dependency-free application.
 
 [Harmony primitive display check](HARMONY-PRIMITIVE-RECEIPT.md): prepare a restricted declaration without replacing its independent runtime validator.
 
