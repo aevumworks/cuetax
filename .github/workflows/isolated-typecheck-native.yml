@@ -1,0 +1,27 @@
+name: Native isolated project compiler review
+on:
+  push:
+    paths: ['isolated_typecheck*.mjs','isolated-typecheck*.json','ISOLATED-TYPECHECK-RECEIPT.md','.github/workflows/isolated-typecheck-native.yml']
+  pull_request:
+    paths: ['isolated_typecheck*.mjs','isolated-typecheck*.json','ISOLATED-TYPECHECK-RECEIPT.md','.github/workflows/isolated-typecheck-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          root="$(mktemp -d)"
+          curl -fsSL --max-time 30 https://codeload.github.com/maschwenk/vitest-shared-build-info/zip/45270f748fec9ff758363a45e169c913b86ad14c -o "$root/source.zip"
+          unzip -q "$root/source.zip" -d "$root"
+          fixture="$root/vitest-shared-build-info-45270f748fec9ff758363a45e169c913b86ad14c"
+          (cd "$fixture"; npm ci --ignore-scripts --no-audit --no-fund)
+          node isolated_typecheck_native.mjs "$fixture" > actual.json
+          cmp actual.json isolated-typecheck-observed.json

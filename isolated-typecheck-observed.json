@@ -1,0 +1,54 @@
+{
+  "typescript": "5.9.3",
+  "vitest": "5.1.1",
+  "initial_b_pass": false,
+  "result": {
+    "all_pass": false,
+    "all_agree": false,
+    "projects": [
+      {
+        "id": "project-a",
+        "runner_passed": true,
+        "status": "pass",
+        "error_count": 0,
+        "codes": [],
+        "runner_agrees": true
+      },
+      {
+        "id": "project-b",
+        "runner_passed": true,
+        "status": "type_errors",
+        "error_count": 1,
+        "codes": [
+          2322
+        ],
+        "runner_agrees": false
+      }
+    ]
+  },
+  "source_unchanged": true,
+  "cli_exact": true,
+  "controls": [
+    {
+      "case": "ordinary",
+      "status": "pass",
+      "cache_absent": true
+    },
+    {
+      "case": "type-mismatch",
+      "status": "type_errors",
+      "codes": [
+        2322
+      ],
+      "cache_absent": true
+    },
+    {
+      "case": "composite",
+      "status": "unsupported_project"
+    },
+    {
+      "case": "incomplete-config",
+      "status": "config_error"
+    }
+  ]
+}
