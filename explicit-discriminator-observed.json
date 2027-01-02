@@ -1,0 +1,62 @@
+{
+  "pydantic": "2.13.4",
+  "results": [
+    {
+      "accepted_roundtrips": [
+        {
+          "kind": "a"
+        },
+        {
+          "kind": null
+        },
+        {
+          "kind": "b"
+        }
+      ],
+      "baseline": "discriminator-needs-literal",
+      "case": "nullable",
+      "invalid_rejected": 5
+    },
+    {
+      "accepted_roundtrips": [
+        {
+          "kind": "a",
+          "other": "a"
+        },
+        {
+          "kind": "d"
+        }
+      ],
+      "baseline": "discriminator-needs-literal",
+      "case": "alias",
+      "invalid_rejected": 5
+    },
+    {
+      "accepted_roundtrips": [
+        {
+          "kind": "t"
+        },
+        {
+          "kind": "u"
+        }
+      ],
+      "baseline": "discriminator-needs-literal",
+      "case": "typed-dict",
+      "invalid_rejected": 5
+    },
+    {
+      "accepted_roundtrips": [
+        {
+          "kind": "r",
+          "other": "r"
+        },
+        {
+          "kind": "s"
+        }
+      ],
+      "baseline": "discriminator-needs-literal",
+      "case": "root-ref",
+      "invalid_rejected": 5
+    }
+  ]
+}

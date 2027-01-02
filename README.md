@@ -5,6 +5,8 @@ This offline **qualification evaluator**, not a completed agent study, uses a ti
 
 [Harmony primitive display check](HARMONY-PRIMITIVE-RECEIPT.md): prepare a restricted declaration without replacing its independent runtime validator.
 
+[Explicit discriminator routing](EXPLICIT-DISCRIMINATOR.md): verify nullable and aliased literal union routing without changing wire values.
+
 [Per-use schema annotation receipt](SCHEMA-ANNOTATION-RECEIPT.md) checks converted property descriptions, titles and defaults against an independently selected contract.
 
 [Notebook output provenance receipt](pilots/notebook-output-provenance/README.md): explicit dependency and output evidence, calibrated against 20 actual IPython partial-run controls.
