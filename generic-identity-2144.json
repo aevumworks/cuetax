@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "case": "list",
+      "construction": "direct_first",
+      "equal_payload": true,
+      "equal_schema": true,
+      "registered_retained": true,
+      "retained": true,
+      "same_class": true
+    },
+    {
+      "case": "list",
+      "construction": "staged_first",
+      "equal_payload": true,
+      "equal_schema": true,
+      "registered_retained": true,
+      "retained": true,
+      "same_class": true
+    },
+    {
+      "case": "pair",
+      "construction": "direct_first",
+      "equal_payload": true,
+      "equal_schema": true,
+      "registered_retained": true,
+      "retained": false,
+      "same_class": false
+    },
+    {
+      "case": "pair",
+      "construction": "staged_first",
+      "equal_payload": true,
+      "equal_schema": true,
+      "registered_retained": true,
+      "retained": false,
+      "same_class": false
+    },
+    {
+      "case": "optional",
+      "construction": "direct_first",
+      "equal_payload": true,
+      "equal_schema": true,
+      "registered_retained": true,
+      "retained": true,
+      "same_class": true
+    },
+    {
+      "case": "optional",
+      "construction": "staged_first",
+      "equal_payload": true,
+      "equal_schema": true,
+      "registered_retained": true,
+      "retained": true,
+      "same_class": true
+    },
+    {
+      "case": "none",
+      "construction": "direct_first",
+      "equal_payload": true,
+      "equal_schema": true,
+      "registered_retained": true,
+      "retained": false,
+      "same_class": false
+    },
+    {
+      "case": "none",
+      "construction": "staged_first",
+      "equal_payload": true,
+      "equal_schema": true,
+      "registered_retained": true,
+      "retained": false,
+      "same_class": false
+    },
+    {
+      "case": "nested_none",
+      "construction": "direct_first",
+      "equal_payload": true,
+      "equal_schema": true,
+      "registered_retained": true,
+      "retained": false,
+      "same_class": false
+    },
+    {
+      "case": "nested_none",
+      "construction": "staged_first",
+      "equal_payload": true,
+      "equal_schema": true,
+      "registered_retained": true,
+      "retained": false,
+      "same_class": false
+    }
+  ],
+  "pydantic": "2.14.4"
+}

@@ -448,3 +448,5 @@ See the [actual replay](pilots/tool-output-identity/replay.mjs) and
 tests 128 native key-partition arrays with independent scalar markers. A
 correct-looking table may omit values; exact key-set routing preserves
 the markers in all tested controls.
+
+[Explicit generic model identity](GENERIC-IDENTITY-RECEIPT.md): equal JSON schemas can conceal different class objects; retain one declared specialization across local consumers.
